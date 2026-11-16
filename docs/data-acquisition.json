@@ -1,0 +1,144 @@
+{
+  "source_url": "https://raw.githubusercontent.com/The-Atticus-Project/cuad/main/data.zip",
+  "source_page": "https://huggingface.co/datasets/theatticusproject/cuad",
+  "publisher": "The Atticus Project",
+  "license_declared": "CC BY 4.0; retain attribution and review underlying source terms before redistribution",
+  "download_verified_at": "2026-11-16T00:06:43.584480+00:00",
+  "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+  "archive_bytes": 18309308,
+  "release_contract_count": 510,
+  "candidate_count": 25,
+  "selection": "Filename contains service, hosting, or outsourcing; manual suitability review required.",
+  "candidates": [
+    {
+      "title": "CENTRACKINTERNATIONALINC_10_29_1999-EX-10.3-WEB SITE HOSTING AGREEMENT",
+      "characters": 15176,
+      "questions": 41
+    },
+    {
+      "title": "IntegrityFunds_20200121_485BPOS_EX-99.E UNDR CONTR_11948727_EX-99.E UNDR CONTR_Service Agreement",
+      "characters": 23845,
+      "questions": 41
+    },
+    {
+      "title": "Freecook_20180605_S-1_EX-10.3_11233807_EX-10.3_Hosting Agreement",
+      "characters": 6341,
+      "questions": 41
+    },
+    {
+      "title": "OPERALTD_04_30_2020-EX-4.14-SERVICE AGREEMENT",
+      "characters": 20983,
+      "questions": 41
+    },
+    {
+      "title": "CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT",
+      "characters": 62324,
+      "questions": 41
+    },
+    {
+      "title": "BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT",
+      "characters": 32680,
+      "questions": 41
+    },
+    {
+      "title": "NICELTD_06_26_2003-EX-4.5-OUTSOURCING AGREEMENT",
+      "characters": 148163,
+      "questions": 41
+    },
+    {
+      "title": "GALACTICOMMTECHNOLOGIESINC_11_07_1997-EX-10.46-WEB HOSTING AGREEMENT",
+      "characters": 1660,
+      "questions": 41
+    },
+    {
+      "title": "VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement",
+      "characters": 289615,
+      "questions": 41
+    },
+    {
+      "title": "WPPPLC_04_30_2020-EX-4.28-SERVICE AGREEMENT",
+      "characters": 65547,
+      "questions": 41
+    },
+    {
+      "title": "FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_SECONDAMENDMENT",
+      "characters": 5466,
+      "questions": 41
+    },
+    {
+      "title": "DRAGONSYSTEMSINC_01_08_1999-EX-10.17-OUTSOURCING AGREEMENT",
+      "characters": 8599,
+      "questions": 41
+    },
+    {
+      "title": "ImperialGardenResortInc_20161028_DRS (on F-1)_EX-10.13_9963189_EX-10.13_Outsourcing Agreement",
+      "characters": 12260,
+      "questions": 41
+    },
+    {
+      "title": "ASPIRITYHOLDINGSLLC_05_07_2012-EX-10.6-OUTSOURCING AGREEMENT",
+      "characters": 67111,
+      "questions": 41
+    },
+    {
+      "title": "OASYSMOBILE,INC_07_05_2001-EX-10.17-OUTSOURCING AGREEMENT",
+      "characters": 58860,
+      "questions": 41
+    },
+    {
+      "title": "ABILITYINC_06_15_2020-EX-4.25-SERVICES AGREEMENT",
+      "characters": 26346,
+      "questions": 41
+    },
+    {
+      "title": "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+      "characters": 57041,
+      "questions": 41
+    },
+    {
+      "title": "WEBHELPCOMINC_03_22_2000-EX-10.8-HOSTING AGREEMENT",
+      "characters": 19257,
+      "questions": 41
+    },
+    {
+      "title": "FerroglobePlc_20150624_F-4A_EX-10.20_9154746_EX-10.20_Outsourcing Agreement",
+      "characters": 30309,
+      "questions": 41
+    },
+    {
+      "title": "PrecheckHealthServicesInc_20200320_8-K_EX-99.2_12070169_EX-99.2_Distributor Agreement",
+      "characters": 6320,
+      "questions": 41
+    },
+    {
+      "title": "INKTOMICORP_06_08_1998-EX-10.14-SOFTWARE HOSTING AGREEMENT",
+      "characters": 70664,
+      "questions": 41
+    },
+    {
+      "title": "OAKTREECAPITALGROUP,LLC_03_02_2020-EX-10.8-Services Agreement",
+      "characters": 20133,
+      "questions": 41
+    },
+    {
+      "title": "BANGIINC_05_25_2005-EX-10-Premium Managed Hosting Agreement",
+      "characters": 2010,
+      "questions": 41
+    },
+    {
+      "title": "HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT (1)",
+      "characters": 148691,
+      "questions": 41
+    },
+    {
+      "title": "ATMOSENERGYCORP_11_22_2002-EX-10.17-TRANSPORTATION SERVICE AGREEMENT",
+      "characters": 24151,
+      "questions": 41
+    }
+  ],
+  "limitations": [
+    "This archive provides annotations/text; original PDFs need separate acquisition for page-coordinate verification.",
+    "CUAD extraction annotations are not termination claim-verification labels.",
+    "Public benchmark contamination cannot be ruled out."
+  ]
+}

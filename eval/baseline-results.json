@@ -1,0 +1,97 @@
+{
+  "name": "Synthetic keyword evidence baseline",
+  "case_count": 12,
+  "correct_candidate_presence": 10,
+  "support_classification": "Not assessed; no model or qualified legal evaluation performed.",
+  "known_limitations": [
+    "Keyword overlap can retrieve irrelevant evidence.",
+    "Alternative phrasing can be missed.",
+    "This tiny development fixture is not a held-out legal benchmark."
+  ],
+  "cases": [
+    {
+      "id": "convenience",
+      "expected_candidate": true,
+      "actual_candidate": true,
+      "correct": true,
+      "support_assessed": false
+    },
+    {
+      "id": "non-renewal",
+      "expected_candidate": true,
+      "actual_candidate": true,
+      "correct": true,
+      "support_assessed": false
+    },
+    {
+      "id": "breach",
+      "expected_candidate": true,
+      "actual_candidate": true,
+      "correct": true,
+      "support_assessed": false
+    },
+    {
+      "id": "cure",
+      "expected_candidate": true,
+      "actual_candidate": true,
+      "correct": true,
+      "support_assessed": false
+    },
+    {
+      "id": "fee",
+      "expected_candidate": true,
+      "actual_candidate": true,
+      "correct": true,
+      "support_assessed": false
+    },
+    {
+      "id": "survival",
+      "expected_candidate": true,
+      "actual_candidate": true,
+      "correct": true,
+      "support_assessed": false
+    },
+    {
+      "id": "notice",
+      "expected_candidate": true,
+      "actual_candidate": true,
+      "correct": true,
+      "support_assessed": false
+    },
+    {
+      "id": "amendment",
+      "expected_candidate": true,
+      "actual_candidate": true,
+      "correct": true,
+      "support_assessed": false
+    },
+    {
+      "id": "unrelated",
+      "expected_candidate": false,
+      "actual_candidate": false,
+      "correct": true,
+      "support_assessed": false
+    },
+    {
+      "id": "non-renewal-is-not-convenience",
+      "expected_candidate": false,
+      "actual_candidate": false,
+      "correct": true,
+      "support_assessed": false
+    },
+    {
+      "id": "alternate-phrasing-miss",
+      "expected_candidate": true,
+      "actual_candidate": false,
+      "correct": false,
+      "support_assessed": false
+    },
+    {
+      "id": "irrelevant-notice-match",
+      "expected_candidate": false,
+      "actual_candidate": true,
+      "correct": false,
+      "support_assessed": false
+    }
+  ]
+}

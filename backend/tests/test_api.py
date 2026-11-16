@@ -2,6 +2,16 @@ import os
 os.environ['DATABASE_URL'] = os.environ.get('TEST_DATABASE_URL','postgresql:///clausetrace_test?host=/private/tmp&port=55439')
 from fastapi.testclient import TestClient
 from clausetrace.api import app
+import pytest
+
+@pytest.fixture(autouse=True)
+def finish_prior_test_jobs():
+    from clausetrace.db import initialize
+    from clausetrace.worker import run_once
+    initialize()
+    while run_once():
+        pass
+
 
 
 def test_end_to_end_review_correction_and_isolation():
@@ -66,3 +76,28 @@ def test_sample_citations_resolve_and_labels_are_reference_only():
             for c in f['citations']:
                 assert c['quote'] in blocks[c['block_id']]
         assert client.post('/api/bundles/sample-northstar/reviews',json={'mode':'extractive'}).status_code==409
+
+
+def test_new_document_blocks_decisions_on_stale_report():
+    from clausetrace.worker import run_once
+    with TestClient(app) as client:
+        bid=client.post('/api/bundles',json={'title':'Stale evidence test'}).json()['id']
+        client.post(f'/api/bundles/{bid}/documents',files={'file':('one.html',b'<p>Either party may terminate for a material breach after notice.</p>')})
+        run_once()
+        client.post(f'/api/bundles/{bid}/reviews',json={'mode':'extractive'});run_once()
+        review=client.get(f'/api/bundles/{bid}').json()['review']
+        client.post(f'/api/bundles/{bid}/documents',files={'file':('two.html',b'<p>This amendment changes all notice periods to forty-five days.</p>')})
+        response=client.post(f"/api/bundles/{bid}/findings/{review['findings'][0]['id']}/events",json={'review_id':review['id'],'action':'accepted'})
+        assert response.status_code==409
+        run_once()
+
+
+def test_original_download_is_scoped_to_its_bundle():
+    with TestClient(app) as client:
+        bid=client.post('/api/bundles',json={'title':'Unrelated bundle'}).json()['id']
+        assert client.get(f'/api/bundles/{bid}/documents/sample-msa/original').status_code==404
+        original=client.get('/api/bundles/sample-northstar/documents/sample-msa/original')
+        assert original.status_code==200
+        assert 'attachment' in original.headers['content-disposition']
+        assert original.headers['content-type']=='application/octet-stream'
+        assert b'Customer may terminate' in original.content

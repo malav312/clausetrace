@@ -38,3 +38,14 @@ def test_citations_reject_wrong_document_and_false_quotes():
     assert not validate_citations([{'block_id':'doc-b:0','quote':'Thirty days notice.'}],blocks)
     assert not validate_citations([{'block_id':'doc-a:0','quote':'No fee applies.'}],blocks)
     assert not validate_citations([{'block_id':'doc-a:0','quote':''}],blocks)
+
+
+def test_nested_html_retains_parent_text_and_document_order():
+    data=b'<body>Opening term.<div>Customer may terminate without cause.<p>Notice must be in writing.</p>A two-month termination fee applies.</div>Closing term.</body>'
+    blocks=extract_document(data,'mixed.html')
+    assert [b['text'] for b in blocks]==['Opening term.','Customer may terminate without cause.','Notice must be in writing.','A two-month termination fee applies.','Closing term.']
+
+
+def test_inline_formatting_is_preserved_without_duplicate_text():
+    blocks=extract_document(b'<div><p>Customer <b>may terminate</b> upon notice.</p><p>Fees <span>still apply</span>.</p></div>','inline.html')
+    assert [b['text'] for b in blocks]==['Customer may terminate upon notice.','Fees still apply.']

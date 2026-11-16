@@ -134,6 +134,8 @@ def review_event(bid: str,fid: str,data: EventInput):
         if not review: raise HTTPException(404,'Review not found.')
         if review['id']!=data.review_id: raise HTTPException(409,'The review changed. Refresh before recording a decision.')
         if not any(f['id']==fid for f in review['findings']): raise HTTPException(404,'Finding not found in this review.')
+        if conn.execute('SELECT 1 FROM documents WHERE bundle_id=%s AND created_at>%s',(bid,review['created_at'])).fetchone():
+            raise HTTPException(409,'Documents changed. Run extraction again before recording decisions.')
         return conn.execute('INSERT INTO review_events(id,bundle_id,review_id,finding_id,action,note) VALUES (%s,%s,%s,%s,%s,%s) RETURNING *',(uid(),bid,review['id'],fid,data.action,data.note.strip())).fetchone()
 
 

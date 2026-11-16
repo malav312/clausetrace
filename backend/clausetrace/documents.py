@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 import pymupdf
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
 MAX_BYTES = 20 * 1024 * 1024
 
@@ -36,11 +36,28 @@ def extract_document(data: bytes, filename: str) -> list[dict]:
         soup = BeautifulSoup(data, 'html.parser')
         for tag in soup(['script','style','iframe','object','embed','noscript','svg','form']):
             tag.decompose()
-        nodes = soup.find_all(['h1','h2','h3','h4','p','li','td','div'])
-        # Pick leaf text containers to avoid duplicating nested paragraphs.
-        texts = [n.get_text(' ',strip=True) for n in nodes if not n.find(['h1','h2','h3','h4','p','li','td','div'])]
-        if not texts:
-            texts = [soup.get_text(' ',strip=True)]
+        for head in soup.find_all('head'):
+            head.decompose()
+        block_tags={'h1','h2','h3','h4','h5','h6','p','li','td','th','div','section','article','main','header','footer','table','tr','ul','ol','blockquote','pre'}
+        texts=[]
+        pending=[]
+        def flush():
+            text=' '.join(''.join(pending).split())
+            if text: texts.append(text)
+            pending.clear()
+        def walk(node):
+            if isinstance(node,Comment): return
+            if isinstance(node,NavigableString):
+                pending.append(str(node)); return
+            if not isinstance(node,Tag): return
+            if node.name=='br':
+                pending.append(' '); return
+            boundary=node.name in block_tags
+            if boundary: flush()
+            for child in node.children: walk(child)
+            if boundary: flush()
+        walk(soup.body or soup)
+        flush()
         for text in texts:
             if text:
                 blocks.append({'text':text,'page':None,'bbox':None,'locator':f'Paragraph {len(blocks)+1}'})

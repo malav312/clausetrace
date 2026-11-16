@@ -26,36 +26,36 @@ Local single-user/public-data release. No cloud publishing. Never present synthe
 
 Files: backend/clausetrace/documents.py, models.py; backend/tests/test_documents.py; data/synthetic/; scripts/fetch_cuad.py.
 Interface: extract_document(bytes, filename) -> list[Block] with text, locator, page, bbox; validate_citations(findings, blocks) rejects absent IDs or mismatching quotes.
-- [ ] Write tests for sanitized HTML, PDF coordinates, empty/scanned PDFs, unsupported formats, exact quote and bundle isolation.
-- [ ] Observe tests fail for absent behavior.
-- [ ] Implement extraction with bounded subprocess parsing, immutable originals, typed findings, provenance manifests, and labeled synthetic fixtures.
-- [ ] Run pytest tests/test_documents.py; expect all pass.
+- [x] Write tests for sanitized HTML, PDF coordinates, empty/scanned PDFs, unsupported formats, exact quote and bundle isolation.
+- [x] Observe tests fail for absent behavior.
+- [x] Implement extraction with bounded subprocess parsing, immutable originals, typed findings, provenance manifests, and labeled synthetic fixtures.
+- [x] Run pytest tests/test_documents.py; expect all pass.
 
 ## Task 2: Durable review API and worker
 
 Files: backend/clausetrace/db.py, api.py, worker.py, review.py, seed.py; backend/tests/test_api.py; db/schema.sql.
 Interfaces: GET /api/bundles; GET /api/bundles/{id}; POST /api/bundles; POST /api/bundles/{id}/documents; POST /api/bundles/{id}/reviews; GET /api/jobs/{id}; POST /api/bundles/{id}/findings/{finding_id}/events; GET /api/bundles/{id}/export.
-- [ ] Write API tests for ingest/review/reload, immutable corrections, invalid IDs, job idempotency, failed uploads, and explicit non-AI baseline status.
-- [ ] Observe failures, implement transaction-safe PostgreSQL persistence and worker leasing.
-- [ ] Provide a curated annotated demo, an extractive baseline for new files, and optional model pipeline gated by environment configuration. Keep classifications honest.
-- [ ] Run full backend suite against an isolated local PostgreSQL database.
+- [x] Write API tests for ingest/review/reload, immutable corrections, invalid IDs, job idempotency, failed uploads, and explicit non-AI baseline status.
+- [x] Observe failures, implement transaction-safe PostgreSQL persistence and worker leasing.
+- [x] Provide a curated annotated demo and an extractive baseline for new files. Ruling: live model pipeline deferred to the next milestone; no provider or benchmark selected. Keep classifications honest.
+- [x] Run full backend suite against an isolated local PostgreSQL database.
 
 ## Task 3: Review interface
 
 Files: frontend/src/App.tsx, api.ts, types.ts, components/*, styles.css; frontend/src/*.test.tsx.
 Interface: typed API client consumes task 2 routes; evidence source selection navigates to the cited block.
-- [ ] Write behavior tests for filtering, citation selection, and review actions; observe fail.
-- [ ] Build responsive workspace, finding cards, evidence panel, document upload, status polling, persisted decisions, JSON export, glossary and architecture notes.
-- [ ] Run frontend tests, TypeScript check, and production build.
-- [ ] Browser-check source navigation, flags/corrections, upload, empty/error states, and narrow layout.
+- [x] Write behavior tests for filtering, citation selection, and review actions; observe fail.
+- [x] Build responsive workspace, finding cards, evidence panel, document upload, status polling, persisted decisions, JSON export, glossary and architecture notes.
+- [x] Run frontend tests, TypeScript check, and production build.
+- [x] Browser-check source navigation, flags/corrections, upload, empty/error states, and narrow layout.
 
 ## Task 4: Delivery and evaluation
 
 Files: README.md, docs/decisions.md, docs/legal-glossary.md, eval/*, scripts/dev.sh, scripts/check.sh, compose.yaml.
-- [ ] Add reproducible regression evaluation of synthetic cases without calling it a legal accuracy benchmark.
-- [ ] Acquire official CUAD release into ignored data and produce source/hash manifest; inspect representative source, avoid unsupported redistribution claims.
-- [ ] Document commands, dependencies, completed scope, roadmap, and limitations.
-- [ ] Run full checks, obtain one independent code review, address important defects, and record results.
+- [x] Add reproducible regression evaluation of synthetic cases without calling it a legal accuracy benchmark.
+- [x] Acquire official CUAD release into ignored data and produce source/hash manifest; inspect representative source, avoid unsupported redistribution claims.
+- [x] Document commands, dependencies, completed scope, roadmap, and limitations.
+- [x] Run full checks, obtain one independent code review, address important defects, and record results.
 
 ## Deliberate staging
 

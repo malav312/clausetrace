@@ -1,0 +1,18 @@
+services:
+  database:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: clausetrace
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your environment}
+      POSTGRES_DB: clausetrace
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clausetrace"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  database:

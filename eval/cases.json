@@ -1,0 +1,14 @@
+[
+ {"id":"convenience","category":"Termination for convenience","text":"Customer may terminate for convenience upon ninety days written notice.","expect_evidence":true},
+ {"id":"non-renewal","category":"Non-renewal","text":"Either party may prevent renewal with sixty days notice before expiry.","expect_evidence":true},
+ {"id":"breach","category":"Termination for cause","text":"Either party may terminate for a material breach that remains uncured.","expect_evidence":true},
+ {"id":"cure","category":"Cure period","text":"The breaching party has thirty days after receipt to cure the breach.","expect_evidence":true},
+ {"id":"fee","category":"Termination fees","text":"Customer must pay a termination fee equal to two months of recurring charges.","expect_evidence":true},
+ {"id":"survival","category":"Survival","text":"Confidentiality and accrued payment obligations survive termination.","expect_evidence":true},
+ {"id":"notice","category":"Notice mechanics","text":"All notices must be delivered by registered mail and are effective on receipt.","expect_evidence":true},
+ {"id":"amendment","category":"Amendment effects","text":"The parties amend Section 8.1 solely by replacing ninety days with thirty days.","expect_evidence":true},
+ {"id":"unrelated","category":"Termination fees","text":"The Provider will make weekly service availability reports available to Customer.","expect_evidence":false},
+ {"id":"non-renewal-is-not-convenience","category":"Termination for convenience","text":"Either party may prevent automatic renewal by written notice before expiry.","expect_evidence":false},
+ {"id":"alternate-phrasing-miss","category":"Termination for convenience","text":"Customer may end this arrangement at any time for any reason with thirty days advance written notification.","expect_evidence":true},
+ {"id":"irrelevant-notice-match","category":"Notice mechanics","text":"The Provider shall display a copyright notice within its service dashboard.","expect_evidence":false}
+]

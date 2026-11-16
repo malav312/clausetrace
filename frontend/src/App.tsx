@@ -21,6 +21,7 @@ import { api, json } from "./api";
 import type { Bundle, BundleSummary, ReviewEvent } from "./types";
 import { Findings } from "./components/Findings";
 import { Evidence } from "./components/Evidence";
+import { AIReviewControls } from "./components/AIReviewControls";
 import { Modal } from "./components/Modal";
 
 export default function App() {
@@ -131,11 +132,11 @@ export default function App() {
     await refresh();
     setToast("Reviewer decision saved.");
   }
-  async function startReview() {
+  async function startReview(mode: "extractive" | "model" = "extractive") {
     setBusy(true);
     setError("");
     try {
-      await api(`/bundles/${id}/reviews`, json({ mode: "extractive" }));
+      await api(`/bundles/${id}/reviews`, json({ mode }));
       await refresh();
     } catch (e) {
       setError((e as Error).message);
@@ -328,7 +329,7 @@ export default function App() {
             </div>
             <span className="private-label">
               <ShieldCheck size={13} />
-              Local & private
+              Local workspace
             </span>
             <span className="avatar small-avatar">MD</span>
           </div>
@@ -419,18 +420,18 @@ export default function App() {
                       <strong>
                         {bundle.sample
                           ? "A reference review. An inspectable evidence trail."
-                          : "Start with evidence. Assess every conclusion."}
+                          : bundle.review?.mode === "model" ? "AI draft. Review every conclusion." : "Start with evidence. Assess every conclusion."}
                       </strong>
                       <p>
                         {bundle.sample
                           ? "Curated findings on synthetic documents. These labels illustrate the workflow; they are not AI-generated results."
-                          : "Keyword extraction finds candidate passages. Support is not assessed automatically in this first release."}
+                          : bundle.review?.mode === "model" ? "Generated from the supplied documents. Quotations match source passages; semantic support has not been independently verified." : "Keyword extraction finds candidate passages. Run AI review to generate a structured draft."}
                       </p>
                     </div>
                   </div>
                   {bundle.review_stale ? (
                     <div className="error-banner">
-                      Documents changed since this report. Run extraction again
+                      Documents changed since this report. Run review again
                       before reviewing findings.
                     </div>
                   ) : null}
@@ -500,16 +501,16 @@ export default function App() {
                     <div className="error-banner" role="alert">
                       <AlertTriangle size={17} />
                       <span>
-                        Extraction failed:{" "}
+                        Review failed:{" "}
                         {bundle.jobs.find((j) => j.kind === "review")?.error ||
                           "The background worker could not finish."}
                       </span>
                       <button
                         className="btn"
                         disabled={busy || active}
-                        onClick={startReview}
+                        onClick={() => startReview(bundle.jobs.find((j) => j.kind === "review")?.mode || "extractive")}
                       >
-                        Retry extraction
+                        {bundle.jobs.find((j) => j.kind === "review")?.mode === "model" ? "Retry AI review" : "Retry extraction"}
                       </button>
                     </div>
                   ) : null}
@@ -538,12 +539,15 @@ export default function App() {
                           !bundle.documents.length ||
                           bundle.documents.some((d) => d.status !== "ready")
                         }
-                        onClick={startReview}
+                        onClick={() => startReview("extractive")}
                       >
                         <RefreshCw size={14} />
                         Run evidence extraction
                       </button>
                     </div>
+                  ) : null}
+                  {!bundle.sample ? (
+                    <AIReviewControls bundle={bundle} busy={busy} active={Boolean(active)} onRun={startReview} />
                   ) : null}
                   {findings.length ? (
                     <div className="review-grid">

@@ -9,6 +9,8 @@ from pydantic import BaseModel, Field
 from .db import connect,initialize,uid,RUNTIME
 from .documents import MAX_BYTES
 from .seed import seed
+from . import ai_review
+from psycopg.types.json import Jsonb
 
 
 @asynccontextmanager
@@ -22,7 +24,7 @@ class BundleInput(BaseModel):
     title: str = Field(min_length=1,max_length=160)
 
 class ReviewInput(BaseModel):
-    mode: Literal['extractive'] = 'extractive'
+    mode: Literal['extractive','model'] = 'extractive'
 
 class EventInput(BaseModel):
     review_id: str
@@ -39,7 +41,12 @@ def require_bundle(conn,bid,lock=False):
 @app.get('/api/health')
 def health():
     with connect() as conn: conn.execute('SELECT 1')
-    return {'status':'ok','analysis_mode':'extractive','version':'0.1.0'}
+    return {'status':'ok','analysis_modes':['extractive','model'],'version':'0.2.0'}
+
+
+@app.get('/api/capabilities')
+def capabilities():
+    return {'ai':ai_review.capability()}
 
 
 @app.get('/api/bundles')
@@ -62,7 +69,8 @@ def bundle_detail(bid: str):
         bundle=require_bundle(conn,bid)
         bundle['documents']=conn.execute('SELECT id,bundle_id,filename,role,status,error,sha256,blocks,created_at FROM documents WHERE bundle_id=%s ORDER BY created_at,id',(bid,)).fetchall()
         bundle['review']=conn.execute('SELECT * FROM reviews WHERE bundle_id=%s ORDER BY created_at DESC LIMIT 1',(bid,)).fetchone()
-        bundle['jobs']=conn.execute('SELECT id,kind,state,error,created_at FROM jobs WHERE bundle_id=%s ORDER BY created_at DESC',(bid,)).fetchall()
+        bundle['jobs']=conn.execute('SELECT id,kind,mode,state,error,created_at FROM jobs WHERE bundle_id=%s ORDER BY created_at DESC',(bid,)).fetchall()
+        bundle['ai_attempts']=conn.execute('SELECT job_id,state,metadata,error,created_at FROM ai_attempts WHERE bundle_id=%s ORDER BY created_at DESC',(bid,)).fetchall()
         bundle['events']=conn.execute('SELECT * FROM review_events WHERE bundle_id=%s ORDER BY created_at',(bid,)).fetchall()
         bundle['review_stale']=bool(bundle['review'] and any(d['created_at']>bundle['review']['created_at'] for d in bundle['documents']))
         return bundle
@@ -110,12 +118,22 @@ def start_review(bid: str,data: ReviewInput):
     with connect() as conn:
         bundle=require_bundle(conn,bid,True)
         if bundle['sample']: raise HTTPException(409,'The reference sample is fixed. Create a new review for extraction.')
-        docs=conn.execute('SELECT * FROM documents WHERE bundle_id=%s',(bid,)).fetchall()
+        docs=conn.execute('SELECT * FROM documents WHERE bundle_id=%s ORDER BY created_at,id',(bid,)).fetchall()
         if not docs or any(d['status']!='ready' for d in docs):
             raise HTTPException(409,'Every document must finish ingestion successfully before review.')
         existing=conn.execute("SELECT * FROM jobs WHERE bundle_id=%s AND kind='review' AND state IN ('queued','running')",(bid,)).fetchone()
-        if existing: return existing
-        return conn.execute("INSERT INTO jobs(id,bundle_id,kind,mode) VALUES (%s,%s,'review',%s) RETURNING *",(uid(),bid,data.mode)).fetchone()
+        if existing:
+            if existing['mode']!=data.mode: raise HTTPException(409,'A different review mode is already running.')
+            return existing
+        metadata={}
+        if data.mode=='model':
+            capability=ai_review.capability()
+            if not capability['enabled']: raise HTTPException(503,capability['reason'])
+            try:
+                _,metadata=ai_review.prepare_request(docs,ai_review.settings())
+            except ai_review.AIError as exc:
+                raise HTTPException(422,str(exc)) from None
+        return conn.execute("INSERT INTO jobs(id,bundle_id,kind,mode,request_metadata) VALUES (%s,%s,'review',%s,%s) RETURNING *",(uid(),bid,data.mode,Jsonb(metadata))).fetchone()
 
 
 @app.get('/api/jobs/{jid}')

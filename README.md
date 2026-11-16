@@ -2,7 +2,7 @@
 
 An evidence-backed termination review workbench for commercial agreements. Inspect contract findings beside exact source passages, record reviewer decisions, and keep an auditable history.
 
-**Current increment:** a working React/Python/PostgreSQL evidence and human-review foundation. The included Northstar scenario is a **curated synthetic reference**, not model output. Uploaded documents use a **keyword evidence baseline**, with all findings marked **Not assessed**. Live model generation/verification is the next milestone, not implemented or implied by this demo.
+**Current increment:** local evidence review plus optional structured AI termination drafts. The Northstar scenario is a curated synthetic reference. Uploaded documents can use the keyword baseline or an explicitly requested AI review. Exact quotations are validated against supplied passages; semantic support and legal correctness remain unverified.
 
 ## Run locally
 
@@ -71,11 +71,32 @@ Set `TEST_DATABASE_URL` for another dedicated test database. Tests exercise actu
 
 The evaluation in `eval/` is a 12-case synthetic development fixture. The keyword baseline gets 10/12 candidate-presence decisions right, missing an alternative phrasing and retrieving an irrelevant copyright notice. This is useful failure evidence, **not an 83% legal-accuracy claim**, a held-out benchmark, or a claim-support evaluation. Run `.venv/bin/python scripts/evaluate.py` to regenerate the report.
 
+## AI review (Phase 2)
+
+Set `OPENAI_API_KEY` in the ignored project `.env` file (see `.env.example`). Keep the key server-side; do not use a `VITE_` variable or paste it into the app. Environment variables override file values. Then select a development bundle, click **Refresh AI configuration**, and **Run AI review**. This sends the supplied document text to OpenAI. The keyword workflow continues to work without a key.
+
+The pinned model is `gpt-5.4-mini-2026-03-17`. Each draft covers eight termination categories with structured details, explicit missing-information states, and exact citations. Draft conclusions remain unverified even when quotations match. The API rejects oversized bundles rather than truncating documents. A run records source hashes, prompt/model versions, elapsed time, usage, and estimated cost. Failed or uncertain paid requests are never automatically replayed; retrying manually creates a new potentially billable request.
+
+`CLAUSETRACE_MAX_REVIEW_USD` defaults to `0.25` and limits a conservative preflight estimate, not an invoice guarantee. Token-based estimates use the recorded price date; unknown usage is shown as unknown. There is no account-wide spending cap. Provider requests use `store: false`; this is not a promise of zero provider retention.
+
+Plan the five-family development pilot without making model calls:
+
+```bash
+.venv/bin/python scripts/run_ai_pilot.py
+```
+
+After configuring the key and starting the app, execute it explicitly:
+
+```bash
+.venv/bin/python scripts/run_ai_pilot.py --execute
+```
+
+The pilot checks imported source hashes, uses only development families, and stops on its first failed/incomplete job. Reports are saved under ignored `.runtime/ai-pilot-*.json`. Reference labels are included for subsequent manual inspection, never in model prompts. The committed `eval/pilot-plan.json` is an offline plan, not a live result. Live model behavior and legal quality still require validation with a configured key and human review.
+
 ## Next milestones
 
-1. Curate real service agreements, acquire original PDFs, and confirm agreement/amendment families.
-2. Add typed model generation and a separate verifier, with exact-quote checks, explicit abstention, provider/prompt versions, and run budgets.
-3. Compare keyword retrieval with PostgreSQL full-text plus pgvector; retain complexity only if measured results improve.
-4. Build a frozen 50–75-question evaluation set with reviewed evidence labels and group-level train/test separation.
-5. Add PDF coordinate highlighting, revision-aware amendment handling, and a fixed-sample hosted demo.
-6. Validate time saved and willingness to pay with actual reviewers before building paid organization features.
+1. Run and adjudicate the development pilot, then implement separate claim-support verification (Phase 3).
+2. Independently review the frozen draft labels and evaluate on the reserved agreement families.
+3. Compare full-bundle review with retrieval for larger documents; retain complexity only if measured results improve.
+4. Acquire original PDFs, add coordinate highlighting, and strengthen revision-aware amendment handling.
+5. Validate time saved and willingness to pay with actual reviewers before building paid organization features.

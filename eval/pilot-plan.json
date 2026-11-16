@@ -1,0 +1,86 @@
+{
+  "mode": "plan_only",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "families": [
+    {
+      "family_id": "centrack",
+      "label": "Centrack / i-on hosting",
+      "document_ids": [
+        "cuad-003"
+      ],
+      "draft_case_ids": [
+        "centrack-01",
+        "centrack-02",
+        "centrack-03",
+        "centrack-04"
+      ],
+      "estimated_max_cost_usd_canonical_text": 0.054218
+    },
+    {
+      "family_id": "dragon",
+      "label": "Dragon Systems / Modus Media outsourcing",
+      "document_ids": [
+        "cuad-062"
+      ],
+      "draft_case_ids": [
+        "dragon-01",
+        "dragon-02",
+        "dragon-03",
+        "dragon-04"
+      ],
+      "estimated_max_cost_usd_canonical_text": 0.049274
+    },
+    {
+      "family_id": "webhelp",
+      "label": "Webhelp / eGain hosting",
+      "document_ids": [
+        "cuad-081"
+      ],
+      "draft_case_ids": [
+        "webhelp-01",
+        "webhelp-02",
+        "webhelp-03",
+        "webhelp-04"
+      ],
+      "estimated_max_cost_usd_canonical_text": 0.05723
+    },
+    {
+      "family_id": "federated",
+      "label": "Federated adviser services and amendments",
+      "document_ids": [
+        "cuad-160",
+        "cuad-285",
+        "cuad-058"
+      ],
+      "draft_case_ids": [
+        "federated-01",
+        "federated-02",
+        "federated-03",
+        "federated-04",
+        "federated-05",
+        "federated-06"
+      ],
+      "estimated_max_cost_usd_canonical_text": 0.05859
+    },
+    {
+      "family_id": "kubient",
+      "label": "Kubient / Associated Press services and Exhibit B",
+      "document_ids": [
+        "cuad-210",
+        "cuad-179"
+      ],
+      "draft_case_ids": [
+        "kubient-01",
+        "kubient-02",
+        "kubient-03",
+        "kubient-04",
+        "kubient-05",
+        "kubient-06"
+      ],
+      "estimated_max_cost_usd_canonical_text": 0.06833
+    }
+  ],
+  "configured_per_request_limit_usd": 0.25,
+  "maximum_five_request_budget_usd": 1.25,
+  "note": "Actual app requests include extraction locators and are budget-checked separately. No API calls made."
+}

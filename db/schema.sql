@@ -28,3 +28,14 @@ CREATE TABLE IF NOT EXISTS review_events (
 CREATE INDEX IF NOT EXISTS documents_bundle ON documents(bundle_id);
 CREATE INDEX IF NOT EXISTS reviews_bundle ON reviews(bundle_id,created_at DESC);
 CREATE INDEX IF NOT EXISTS jobs_available ON jobs(state,available_at);
+
+ALTER TABLE jobs ADD COLUMN IF NOT EXISTS request_metadata jsonb NOT NULL DEFAULT '{}';
+CREATE TABLE IF NOT EXISTS ai_attempts (
+ job_id text PRIMARY KEY REFERENCES jobs(id),
+ bundle_id text NOT NULL REFERENCES bundles(id),
+ state text NOT NULL DEFAULT 'started',
+ metadata jsonb NOT NULL DEFAULT '{}',
+ error text,
+ created_at timestamptz NOT NULL DEFAULT now(),
+ completed_at timestamptz
+);

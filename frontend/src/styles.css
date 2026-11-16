@@ -1576,3 +1576,15 @@ h1 {
     font-size: 10px;
   }
 }
+
+.ai-controls { margin: 16px 0 24px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: #eef3eb; }
+.ai-controls strong { display: flex; align-items: center; gap: 8px; }
+.ai-controls p { font-size: 12px; line-height: 1.6; margin: 8px 0; }
+.ai-controls small { font-size: 11px; }
+.ai-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.ai-run-meta { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11px; }
+.ai-run-meta strong, .ai-run-meta p { width: 100%; }
+.finding-details { font-size: 12px; line-height: 1.6; }
+.finding-details div { margin: 10px 0; }
+.finding-details dt { font-weight: 600; text-transform: capitalize; }
+.finding-details dd { margin: 2px 0; }

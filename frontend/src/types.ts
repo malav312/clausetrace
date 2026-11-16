@@ -32,6 +32,15 @@ export interface Finding {
   status: Status;
   explanation: string;
   citations: Citation[];
+  answerability?: "answerable" | "ambiguous" | "not_found" | "needs_external_facts";
+  details?: {
+    entitled_party: string | null;
+    trigger: string | null;
+    notice: string | null;
+    cure_period: string | null;
+    fees: string | null;
+    surviving_obligations: string | null;
+  };
 }
 export interface Review {
   id: string;
@@ -62,5 +71,6 @@ export interface Bundle extends BundleSummary {
   review: Review | null;
   events: ReviewEvent[];
   review_stale: boolean;
-  jobs: { id: string; kind: string; state: string; error: string | null }[];
+  jobs: { id: string; kind: string; mode?: "extractive" | "model"; state: string; error: string | null }[];
+  ai_attempts?: { job_id: string; state: string; metadata: Record<string, unknown>; error: string | null }[];
 }

@@ -154,8 +154,16 @@ export function Evidence({
       {finding ? (
         <section className="review-panel">
           <span className="eyebrow">REVIEWER’S DESK</span>
-          <h3>What the evidence establishes</h3>
+          <h3>{bundle.review?.mode === "model" ? "AI evidence rationale · unverified" : "What the evidence establishes"}</h3>
           <p>{finding.explanation}</p>
+          {finding.answerability ? <p className="muted">AI assessment: {finding.answerability.replaceAll("_", " ")}</p> : null}
+          {finding.details ? (
+            <dl className="finding-details">
+              {Object.entries(finding.details).filter(([, value]) => value).map(([key, value]) => (
+                <div key={key}><dt>{key.replaceAll("_", " ")}</dt><dd>{value}</dd></div>
+              ))}
+            </dl>
+          ) : null}
           {event ? (
             <div className="decision-note">
               <Check size={14} />

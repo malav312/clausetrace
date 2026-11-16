@@ -1,0 +1,425 @@
+{
+  "version": "termination-corpus-v1-draft",
+  "source": {
+    "publisher": "The Atticus Project",
+    "release": "CUAD v1",
+    "url": "https://raw.githubusercontent.com/The-Atticus-Project/cuad/main/data.zip",
+    "landing_page": "https://www.atticusprojectai.org/cuad/",
+    "license_declared": "CC BY 4.0",
+    "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a"
+  },
+  "selection": "Purposeful source-inspected commercial service subset; not random or representative.",
+  "offset_convention": "Zero-based Unicode character offsets, end exclusive, in unchanged CUAD context.",
+  "documents": [
+    {
+      "id": "cuad-003",
+      "title": "CENTRACKINTERNATIONALINC_10_29_1999-EX-10.3-WEB SITE HOSTING AGREEMENT",
+      "sha256": "8532356d811b76bd7ae536cf22910742ba61815dc39741fd9b295d7bc80c99f1",
+      "characters": 15176,
+      "representation": "CUADv1 canonical extracted text",
+      "original_filing_url": null,
+      "original_verified": false,
+      "role": "agreement"
+    },
+    {
+      "id": "cuad-023",
+      "title": "Freecook_20180605_S-1_EX-10.3_11233807_EX-10.3_Hosting Agreement",
+      "sha256": "2f6b37b85a74830fdfa7d9aaa4aee2b4806242404fbd8baa5730d15f20fd4933",
+      "characters": 6341,
+      "representation": "CUADv1 canonical extracted text",
+      "original_filing_url": null,
+      "original_verified": false,
+      "role": "agreement"
+    },
+    {
+      "id": "cuad-024",
+      "title": "OPERALTD_04_30_2020-EX-4.14-SERVICE AGREEMENT",
+      "sha256": "579818d20eb50a9cb9893ff4dea109b70d2e74094c06489a994506b2079414fa",
+      "characters": 20983,
+      "representation": "CUADv1 canonical extracted text",
+      "original_filing_url": null,
+      "original_verified": false,
+      "role": "agreement"
+    },
+    {
+      "id": "cuad-031",
+      "title": "CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT",
+      "sha256": "01ce3afc80c5e4c08465c0f361e4c19bf2989d4e9657091af2cb32ecd9aea4c0",
+      "characters": 62324,
+      "representation": "CUADv1 canonical extracted text",
+      "original_filing_url": null,
+      "original_verified": false,
+      "role": "agreement"
+    },
+    {
+      "id": "cuad-037",
+      "title": "BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT",
+      "sha256": "dd81dd4162ec1cdc868071ccd0ccf214d68e24d35a5ff5e3a703f324dd47f4b8",
+      "characters": 32680,
+      "representation": "CUADv1 canonical extracted text",
+      "original_filing_url": null,
+      "original_verified": false,
+      "role": "agreement"
+    },
+    {
+      "id": "cuad-062",
+      "title": "DRAGONSYSTEMSINC_01_08_1999-EX-10.17-OUTSOURCING AGREEMENT",
+      "sha256": "8d8020e5c0bcaafac609fe53a2e7edbe2ecbf15541dc846ed25ac63ec822b37e",
+      "characters": 8599,
+      "representation": "CUADv1 canonical extracted text",
+      "original_filing_url": null,
+      "original_verified": false,
+      "role": "agreement"
+    },
+    {
+      "id": "cuad-075",
+      "title": "ABILITYINC_06_15_2020-EX-4.25-SERVICES AGREEMENT",
+      "sha256": "e335c24cfd77dd661c0c18aa9277ea3f526ac9540b7d3af96ef0deaa0fd2938a",
+      "characters": 26346,
+      "representation": "CUADv1 canonical extracted text",
+      "original_filing_url": null,
+      "original_verified": false,
+      "role": "agreement"
+    },
+    {
+      "id": "cuad-081",
+      "title": "WEBHELPCOMINC_03_22_2000-EX-10.8-HOSTING AGREEMENT",
+      "sha256": "2d4e106b0139dbc3fa27478071905b7edae86ff3d0277c29ebb770a904216e10",
+      "characters": 19257,
+      "representation": "CUADv1 canonical extracted text",
+      "original_filing_url": null,
+      "original_verified": false,
+      "role": "agreement"
+    },
+    {
+      "id": "cuad-104",
+      "title": "BANGIINC_05_25_2005-EX-10-Premium Managed Hosting Agreement",
+      "sha256": "b4b49f7ad4add8c7688611909be42b428ebaa305d9bb5b3a425313a1d318fd10",
+      "characters": 2010,
+      "representation": "CUADv1 canonical extracted text",
+      "original_filing_url": null,
+      "original_verified": false,
+      "role": "agreement"
+    },
+    {
+      "id": "cuad-157",
+      "title": "AMERICASSHOPPINGMALLINC_12_10_1999-EX-10.2-SITE DEVELOPMENT AND HOSTING AGREEMENT",
+      "sha256": "800a8e3e69cecab83863c1f6ff97587419bd873245d7f98b59e460a747f03228",
+      "characters": 19351,
+      "representation": "CUADv1 canonical extracted text",
+      "original_filing_url": null,
+      "original_verified": false,
+      "role": "agreement"
+    },
+    {
+      "id": "cuad-160",
+      "title": "FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT",
+      "sha256": "2dfbd48812ceef61f37176296cc18ac26865a1fda32fd6f7dd42617d37a81b6d",
+      "characters": 11043,
+      "representation": "CUADv1 canonical extracted text",
+      "original_filing_url": null,
+      "original_verified": false,
+      "role": "agreement"
+    },
+    {
+      "id": "cuad-285",
+      "title": "FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_AMENDMENT",
+      "sha256": "87cd114c450d1ae9b93fe66dc277a9d5bdc04b6885e5e90b86de20193a1cbd3f",
+      "characters": 3860,
+      "representation": "CUADv1 canonical extracted text",
+      "original_filing_url": null,
+      "original_verified": false,
+      "role": "amendment"
+    },
+    {
+      "id": "cuad-058",
+      "title": "FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_SECONDAMENDMENT",
+      "sha256": "6947af5e0cc6772b8299809ec4362369562c778568d2e79fce38dae5e398bfcb",
+      "characters": 5466,
+      "representation": "CUADv1 canonical extracted text",
+      "original_filing_url": null,
+      "original_verified": false,
+      "role": "amendment"
+    },
+    {
+      "id": "cuad-210",
+      "title": "KUBIENT,INC_07_02_2020-EX-10.14-MASTER SERVICES AGREEMENT_Part1",
+      "sha256": "6fedeb5bf615d4fb66911bb8e92299535ee320b2f913aa3acd8dabf6c90df986",
+      "characters": 26108,
+      "representation": "CUADv1 canonical extracted text",
+      "original_filing_url": null,
+      "original_verified": false,
+      "role": "agreement"
+    },
+    {
+      "id": "cuad-179",
+      "title": "KUBIENT,INC_07_02_2020-EX-10.14-MASTER SERVICES AGREEMENT_Part2",
+      "sha256": "1145d34d95146782b28cc3959f1cf8a5b57d4745b59589c0ca95afaae636cd42",
+      "characters": 7600,
+      "representation": "CUADv1 canonical extracted text",
+      "original_filing_url": null,
+      "original_verified": false,
+      "role": "supplement"
+    },
+    {
+      "id": "cuad-309",
+      "title": "SOLUTIONSVENDINGINTERNATIONAL,INC_03_31_2020-EX1A-1 UNDR AGMT-SERVICES AGREEMENT",
+      "sha256": "1b7b190b8b9a85de761a9034df7d07a3157afec851b2550c7c176040f958ec57",
+      "characters": 7124,
+      "representation": "CUADv1 canonical extracted text",
+      "original_filing_url": null,
+      "original_verified": false,
+      "role": "agreement"
+    },
+    {
+      "id": "cuad-356",
+      "title": "PAXMEDICA,INC_07_02_2020-EX-10.12-Master Service Agreement",
+      "sha256": "874eb07ae3632c67eb5eacb3f51e5927d112f8d6e7e0ba3c1a39d9614fb14f45",
+      "characters": 16792,
+      "representation": "CUADv1 canonical extracted text",
+      "original_filing_url": null,
+      "original_verified": false,
+      "role": "agreement"
+    },
+    {
+      "id": "cuad-132",
+      "title": "HUBEIMINKANGPHARMACEUTICALLTD_09_19_2006-EX-10.1-OUTSOURCING AGREEMENT",
+      "sha256": "a2b8a190b52643fe2dbfa748acca9ef8d40b455779627306680bd657cb963a98",
+      "characters": 11322,
+      "representation": "CUADv1 canonical extracted text",
+      "original_filing_url": null,
+      "original_verified": false,
+      "role": "agreement"
+    }
+  ],
+  "families": [
+    {
+      "id": "centrack",
+      "label": "Centrack / i-on hosting",
+      "document_ids": [
+        "cuad-003"
+      ],
+      "split": "development",
+      "scope_note": "Hosting; separate development agreements referenced.",
+      "completeness": "Supplied documents only; no claim that all schedules or amendments are present.",
+      "relations": []
+    },
+    {
+      "id": "freecook",
+      "label": "FreeCook / Mitchell website services",
+      "document_ids": [
+        "cuad-023"
+      ],
+      "split": "evaluation",
+      "scope_note": "Customer-service cessation is narrower than ending the whole agreement.",
+      "completeness": "Supplied documents only; no claim that all schedules or amendments are present.",
+      "relations": []
+    },
+    {
+      "id": "opera",
+      "label": "PC Financial / Mobimagic services",
+      "document_ids": [
+        "cuad-024"
+      ],
+      "split": "development",
+      "scope_note": "India governing law; document-only review, not a U.S.-law sample.",
+      "completeness": "Supplied documents only; no claim that all schedules or amendments are present.",
+      "relations": []
+    },
+    {
+      "id": "corio",
+      "label": "Corio / Commerce One license and hosting",
+      "document_ids": [
+        "cuad-031"
+      ],
+      "split": "development",
+      "scope_note": "License and services hybrid; continuing customer rights after termination.",
+      "completeness": "Supplied documents only; no claim that all schedules or amendments are present.",
+      "relations": []
+    },
+    {
+      "id": "bnc",
+      "label": "BNC / TrueLink hosting",
+      "document_ids": [
+        "cuad-037"
+      ],
+      "split": "evaluation",
+      "scope_note": "Blank fees and inconsistent internal section references require qualification.",
+      "completeness": "Supplied documents only; no claim that all schedules or amendments are present.",
+      "relations": []
+    },
+    {
+      "id": "dragon",
+      "label": "Dragon Systems / Modus Media outsourcing",
+      "document_ids": [
+        "cuad-062"
+      ],
+      "split": "development",
+      "scope_note": "Manufacturing services; redacted price schedules.",
+      "completeness": "Supplied documents only; no claim that all schedules or amendments are present.",
+      "relations": []
+    },
+    {
+      "id": "ability",
+      "label": "Ability / Provider services",
+      "document_ids": [
+        "cuad-075"
+      ],
+      "split": "evaluation",
+      "scope_note": "Provider identity and some commercial details redacted.",
+      "completeness": "Supplied documents only; no claim that all schedules or amendments are present.",
+      "relations": []
+    },
+    {
+      "id": "webhelp",
+      "label": "Webhelp / eGain hosting",
+      "document_ids": [
+        "cuad-081"
+      ],
+      "split": "development",
+      "scope_note": "Separate non-renewal, breach cure, and final report conditions.",
+      "completeness": "Supplied documents only; no claim that all schedules or amendments are present.",
+      "relations": []
+    },
+    {
+      "id": "bangi",
+      "label": "AstroNutrition / deep systems hosting",
+      "document_ids": [
+        "cuad-104"
+      ],
+      "split": "evaluation",
+      "scope_note": "Short agreement with no express exit procedure in supplied text.",
+      "completeness": "Supplied documents only; no claim that all schedules or amendments are present.",
+      "relations": []
+    },
+    {
+      "id": "americas",
+      "label": "Deerskin / Hanover site development",
+      "document_ids": [
+        "cuad-157"
+      ],
+      "split": "development",
+      "scope_note": "Termination fee formula and operational effective date; renewal/exit wording needs review.",
+      "completeness": "Supplied documents only; no claim that all schedules or amendments are present.",
+      "relations": []
+    },
+    {
+      "id": "federated",
+      "label": "Federated adviser services and amendments",
+      "document_ids": [
+        "cuad-160",
+        "cuad-285",
+        "cuad-058"
+      ],
+      "split": "development",
+      "scope_note": "Financial-services boundary case; base and two expressly linked amendments.",
+      "completeness": "Supplied documents only; no claim that all schedules or amendments are present.",
+      "relations": [
+        {
+          "type": "amends",
+          "from": "cuad-285",
+          "to": "cuad-160",
+          "evidence": [
+            {
+              "document_id": "cuad-285",
+              "start": 465,
+              "end": 1087,
+              "sha256": "9931f1e4ab19b3d376a0e2dcd126f9eaf5a396a3eee88831bcbcb284d82074f9"
+            }
+          ]
+        },
+        {
+          "type": "amends",
+          "from": "cuad-058",
+          "to": "cuad-160",
+          "evidence": [
+            {
+              "document_id": "cuad-058",
+              "start": 474,
+              "end": 2198,
+              "sha256": "959438213435d33d3628a0c6dc4703badf19be3200c1ae52283c0a7261a2c05d"
+            }
+          ]
+        },
+        {
+          "type": "acknowledges_prior_amendment",
+          "from": "cuad-058",
+          "to": "cuad-285",
+          "evidence": [
+            {
+              "document_id": "cuad-058",
+              "start": 1011,
+              "end": 1659,
+              "sha256": "b81cbcaed6fdf435a4c7894296ab864fba77098ae052825c4e5436d0eeb97b78"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kubient",
+      "label": "Kubient / Associated Press services and Exhibit B",
+      "document_ids": [
+        "cuad-210",
+        "cuad-179"
+      ],
+      "split": "development",
+      "scope_note": "Later exhibit expressly overrides specified payment terms; not a global replacement.",
+      "completeness": "Supplied documents only; no claim that all schedules or amendments are present.",
+      "relations": [
+        {
+          "type": "supplements",
+          "from": "cuad-179",
+          "to": "cuad-210",
+          "evidence": [
+            {
+              "document_id": "cuad-179",
+              "start": 0,
+              "end": 321,
+              "sha256": "ca4512e9d7686854bbcfce818fb0d998461f7358c64783b2771e01de2c7d84a9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "solutions",
+      "label": "Solutions Vending / StartEngine services",
+      "document_ids": [
+        "cuad-309"
+      ],
+      "split": "development",
+      "scope_note": "Payment-service contract; different breach cure periods and overlapping payment default provisions.",
+      "completeness": "Supplied documents only; no claim that all schedules or amendments are present.",
+      "relations": []
+    },
+    {
+      "id": "paxmedica",
+      "label": "Purinix / CRO Consulting research services",
+      "document_ids": [
+        "cuad-356"
+      ],
+      "split": "evaluation",
+      "scope_note": "Clinical research services; payments and third-party costs depend on termination route.",
+      "completeness": "Supplied documents only; no claim that all schedules or amendments are present.",
+      "relations": []
+    },
+    {
+      "id": "hubei",
+      "label": "DGT / Dolphin photo retouching",
+      "document_ids": [
+        "cuad-132"
+      ],
+      "split": "development",
+      "scope_note": "Commercial outsourcing; asymmetric cure periods; no enforceability opinion.",
+      "completeness": "Supplied documents only; no claim that all schedules or amendments are present.",
+      "relations": []
+    }
+  ],
+  "excluded": [
+    {
+      "title": "SCOUTCAMINC_05_12_2020-EX-10.22-SERVICES AGREEMENT",
+      "reason": "CEO individual services; outside commercial vendor scope."
+    }
+  ]
+}

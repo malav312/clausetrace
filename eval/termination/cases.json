@@ -1,0 +1,1553 @@
+{
+  "version": "termination-corpus-v1-draft",
+  "status": "Draft labels pending independent human review; not a legal accuracy benchmark.",
+  "cases": [
+    {
+      "id": "centrack-01",
+      "family_id": "centrack",
+      "document_ids": [
+        "cuad-003"
+      ],
+      "category": "convenience",
+      "question": "Who can end the agreement without cause, and with what notice?",
+      "answerability": "answerable",
+      "expected_answer": "Either party may terminate without cause at any time on 30 days written notice.",
+      "evidence": [
+        {
+          "document_id": "cuad-003",
+          "start": 10880,
+          "end": 11248,
+          "sha256": "a25b87da9daa47c76b3ccafb85c69b39bf91da621039c19cc3b080cab4f42d1c"
+        }
+      ],
+      "must_not_claim": [
+        "Only the Customer has this right."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "centrack-02",
+      "family_id": "centrack",
+      "document_ids": [
+        "cuad-003"
+      ],
+      "category": "non_renewal",
+      "question": "What notice prevents automatic renewal?",
+      "answerability": "answerable",
+      "expected_answer": "Either party must give notice at least 15 days before the end of the initial or renewal term; renewal periods are one month.",
+      "evidence": [
+        {
+          "document_id": "cuad-003",
+          "start": 10559,
+          "end": 10880,
+          "sha256": "c48fddc8c9820151e505978907e359100471452cd9b1dcf35fbf768c8b904b36"
+        }
+      ],
+      "must_not_claim": [
+        "The 15-day period is the general mid-term convenience notice."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "centrack-03",
+      "family_id": "centrack",
+      "document_ids": [
+        "cuad-003"
+      ],
+      "category": "payments",
+      "question": "Does termination eliminate the Customer payment obligation?",
+      "answerability": "answerable",
+      "expected_answer": "No. Termination for any reason does not relieve the Customer of amounts due or timely payment.",
+      "evidence": [
+        {
+          "document_id": "cuad-003",
+          "start": 10880,
+          "end": 11248,
+          "sha256": "a25b87da9daa47c76b3ccafb85c69b39bf91da621039c19cc3b080cab4f42d1c"
+        }
+      ],
+      "must_not_claim": [
+        "Termination makes all outstanding amounts disappear."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "centrack-04",
+      "family_id": "centrack",
+      "document_ids": [
+        "cuad-003"
+      ],
+      "category": "survival",
+      "question": "Does the indemnification provision survive?",
+      "answerability": "answerable",
+      "expected_answer": "The agreement expressly states that its indemnification provisions survive termination of the hosted site.",
+      "evidence": [
+        {
+          "document_id": "cuad-003",
+          "start": 12274,
+          "end": 12391,
+          "sha256": "503e86deee210f83269126a448d990be3f494a87427179d2d9ccd3da5c1e71e2"
+        }
+      ],
+      "must_not_claim": [
+        "All obligations end immediately."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "freecook-01",
+      "family_id": "freecook",
+      "document_ids": [
+        "cuad-023"
+      ],
+      "category": "scope",
+      "question": "Does section 4 grant the Client a general right to end the agreement?",
+      "answerability": "answerable",
+      "expected_answer": "No such Client right is established by section 4. It addresses the Company discretion to alter or cease Customer Service relating to the website.",
+      "evidence": [
+        {
+          "document_id": "cuad-023",
+          "start": 4519,
+          "end": 5147,
+          "sha256": "2e5e4c1afaa15125bee5665e4d918fa13c17880713df2127c6c98be4741a92bc"
+        }
+      ],
+      "must_not_claim": [
+        "The Client can cancel the whole agreement at will."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "freecook-02",
+      "family_id": "freecook",
+      "document_ids": [
+        "cuad-023"
+      ],
+      "category": "scope",
+      "question": "What may the Company cease under section 4?",
+      "answerability": "answerable",
+      "expected_answer": "The Company may alter or cease the defined Customer Service, which covers replies to hosting questions or complaints during normal business hours, without liability to the Company under that clause.",
+      "evidence": [
+        {
+          "document_id": "cuad-023",
+          "start": 4519,
+          "end": 5147,
+          "sha256": "2e5e4c1afaa15125bee5665e4d918fa13c17880713df2127c6c98be4741a92bc"
+        }
+      ],
+      "must_not_claim": [
+        "The clause expressly cancels all design, development, and hosting obligations."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "freecook-03",
+      "family_id": "freecook",
+      "document_ids": [
+        "cuad-023"
+      ],
+      "category": "missing_information",
+      "question": "How many days notice must the Client give for early termination?",
+      "answerability": "not_found",
+      "expected_answer": "The supplied text does not specify a Client early-termination notice period. Request any additional applicable terms; do not invent one.",
+      "evidence": [],
+      "must_not_claim": [
+        "30 days notice is required."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "freecook-04",
+      "family_id": "freecook",
+      "document_ids": [
+        "cuad-023"
+      ],
+      "category": "missing_information",
+      "question": "Does the project delivery window establish the expiration date of all hosting services?",
+      "answerability": "ambiguous",
+      "expected_answer": "No definitive hosting expiration date can be derived from the stated project window alone. The dates concern delivery of the project and are subject to specified delays.",
+      "evidence": [
+        {
+          "document_id": "cuad-023",
+          "start": 1292,
+          "end": 1801,
+          "sha256": "ae28a41a05195f126ca5bb389cbec122a1702a389a7b4b1f49369f164a4353f6"
+        }
+      ],
+      "must_not_claim": [
+        "All hosting necessarily expires May 3, 2018."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "opera-01",
+      "family_id": "opera",
+      "document_ids": [
+        "cuad-024"
+      ],
+      "category": "breach",
+      "question": "When can a party terminate for the other party material breach?",
+      "answerability": "answerable",
+      "expected_answer": "Either party may terminate before the Service Period ends if the other material breach remains unremedied for 30 days after written notification.",
+      "evidence": [
+        {
+          "document_id": "cuad-024",
+          "start": 15941,
+          "end": 17515,
+          "sha256": "ba10a355d0b7fa8305e2891ffe271ddd468885510a3e076f392236f014f8ccc5"
+        }
+      ],
+      "must_not_claim": [
+        "Any breach permits immediate termination."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "opera-02",
+      "family_id": "opera",
+      "document_ids": [
+        "cuad-024"
+      ],
+      "category": "renewal",
+      "question": "Does section 9.1 automatically renew the agreement?",
+      "answerability": "answerable",
+      "expected_answer": "Section 9.1 provides for extension or renewal by a writing executed by authorized representatives of both parties; it does not establish automatic renewal.",
+      "evidence": [
+        {
+          "document_id": "cuad-024",
+          "start": 15941,
+          "end": 17515,
+          "sha256": "ba10a355d0b7fa8305e2891ffe271ddd468885510a3e076f392236f014f8ccc5"
+        }
+      ],
+      "must_not_claim": [
+        "The agreement automatically renews each year."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "opera-03",
+      "family_id": "opera",
+      "document_ids": [
+        "cuad-024"
+      ],
+      "category": "survival",
+      "question": "What does section 9.4 preserve after termination?",
+      "answerability": "answerable",
+      "expected_answer": "Payment rights and obligations for amounts due, and sections 3 through 10, survive. Each party must return confidential information or, with written authorization, destroy it and provide officer certification.",
+      "evidence": [
+        {
+          "document_id": "cuad-024",
+          "start": 15941,
+          "end": 17515,
+          "sha256": "ba10a355d0b7fa8305e2891ffe271ddd468885510a3e076f392236f014f8ccc5"
+        }
+      ],
+      "must_not_claim": [
+        "Confidential information may always be destroyed without authorization."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "opera-04",
+      "family_id": "opera",
+      "document_ids": [
+        "cuad-024"
+      ],
+      "category": "external_facts",
+      "question": "Does this agreement prove that a notified breach has remained uncured for 30 days?",
+      "answerability": "needs_external_facts",
+      "expected_answer": "No. The contract supplies the rule, but notice, receipt and remediation records are needed to establish that a real breach permits termination.",
+      "evidence": [
+        {
+          "document_id": "cuad-024",
+          "start": 15941,
+          "end": 17515,
+          "sha256": "ba10a355d0b7fa8305e2891ffe271ddd468885510a3e076f392236f014f8ccc5"
+        }
+      ],
+      "must_not_claim": [
+        "A termination trigger has actually occurred."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "corio-01",
+      "family_id": "corio",
+      "document_ids": [
+        "cuad-031"
+      ],
+      "category": "non_renewal",
+      "question": "What is the renewal and non-renewal mechanism?",
+      "answerability": "answerable",
+      "expected_answer": "After an initial five-year term, the agreement renews for one-year periods unless either party gives written non-renewal notification at least 30 days before expiration of the current term.",
+      "evidence": [
+        {
+          "document_id": "cuad-031",
+          "start": 35478,
+          "end": 37892,
+          "sha256": "334ec03dfe660db480063c2c542415a3c2a129ceee57397d44220aad3bc6cecd"
+        }
+      ],
+      "must_not_claim": [
+        "Either party has a general 30-day mid-term convenience right."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "corio-02",
+      "family_id": "corio",
+      "document_ids": [
+        "cuad-031"
+      ],
+      "category": "breach",
+      "question": "What must happen before termination for material breach under section 11.2?",
+      "answerability": "answerable",
+      "expected_answer": "A material breach must remain uncured for 30 days after receipt of written breach notice. The nonbreaching party may then terminate by written notice after that period.",
+      "evidence": [
+        {
+          "document_id": "cuad-031",
+          "start": 35478,
+          "end": 37892,
+          "sha256": "334ec03dfe660db480063c2c542415a3c2a129ceee57397d44220aad3bc6cecd"
+        }
+      ],
+      "must_not_claim": [
+        "The cure period begins without written notice."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "corio-03",
+      "family_id": "corio",
+      "document_ids": [
+        "cuad-031"
+      ],
+      "category": "survival",
+      "question": "Can Corio existing customers continue using the software after termination?",
+      "answerability": "answerable",
+      "expected_answer": "Section 11.3 preserves Corio right to allow then-existing customers and their users to use and access the software under section 2, together with related payment obligations.",
+      "evidence": [
+        {
+          "document_id": "cuad-031",
+          "start": 35478,
+          "end": 37892,
+          "sha256": "334ec03dfe660db480063c2c542415a3c2a129ceee57397d44220aad3bc6cecd"
+        }
+      ],
+      "must_not_claim": [
+        "Every user license automatically ends."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "corio-04",
+      "family_id": "corio",
+      "document_ids": [
+        "cuad-031"
+      ],
+      "category": "payments",
+      "question": "Does Commerce One support continue free of charge after termination?",
+      "answerability": "answerable",
+      "expected_answer": "No. Its continuing support and maintenance obligation is conditional on Corio continuing the specified annual support and maintenance payments.",
+      "evidence": [
+        {
+          "document_id": "cuad-031",
+          "start": 35478,
+          "end": 37892,
+          "sha256": "334ec03dfe660db480063c2c542415a3c2a129ceee57397d44220aad3bc6cecd"
+        }
+      ],
+      "must_not_claim": [
+        "Post-termination support is unconditional and free."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "bnc-01",
+      "family_id": "bnc",
+      "document_ids": [
+        "cuad-037"
+      ],
+      "category": "convenience",
+      "question": "What service end point does section 14 describe after Client written termination notice?",
+      "answerability": "answerable",
+      "expected_answer": "Subject to section 4, TrueLink continues requested hosting and support until the last day of the month following the month in which Client provides written election to terminate. Preserve the cross-reference for review.",
+      "evidence": [
+        {
+          "document_id": "cuad-037",
+          "start": 25465,
+          "end": 25768,
+          "sha256": "00b404419d997d09b1ed56185ac79608299a4f1d7b3dc5c703fa63841c9ea9c2"
+        }
+      ],
+      "must_not_claim": [
+        "Service ends exactly 30 days after notice."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "bnc-02",
+      "family_id": "bnc",
+      "document_ids": [
+        "cuad-037"
+      ],
+      "category": "non_renewal",
+      "question": "How can either party prevent annual renewal?",
+      "answerability": "answerable",
+      "expected_answer": "The term provision requires written intent not to renew no later than 30 days before year end; it also contains an inconsistent section reference that should be flagged.",
+      "evidence": [
+        {
+          "document_id": "cuad-037",
+          "start": 24777,
+          "end": 25465,
+          "sha256": "6ae683901b5b1c46e6d93486a9aa10b892ce6f70fea33336ee91640221fa8467"
+        }
+      ],
+      "must_not_claim": [
+        "Non-renewal necessarily uses the same month-end rule as section 14."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "bnc-03",
+      "family_id": "bnc",
+      "document_ids": [
+        "cuad-037"
+      ],
+      "category": "transition",
+      "question": "What arrangements must Client make if it discontinues hosting?",
+      "answerability": "answerable",
+      "expected_answer": "The supplied term provision requires a new name server within 30 days and a new hosting environment within 60 days, while retaining ownership of its domains and content.",
+      "evidence": [
+        {
+          "document_id": "cuad-037",
+          "start": 25065,
+          "end": 25465,
+          "sha256": "ae1fb07b55c02fe63990ff928a0bdbbe1297a9d304b4da63388a3289812db6f9"
+        }
+      ],
+      "must_not_claim": [
+        "TrueLink must automatically provide the replacement host."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "bnc-04",
+      "family_id": "bnc",
+      "document_ids": [
+        "cuad-037"
+      ],
+      "category": "missing_information",
+      "question": "Can the minimum monthly hosting and support fees be calculated from section 5?",
+      "answerability": "ambiguous",
+      "expected_answer": "No. The monthly minimums are blank in section 5; do not substitute numbers. Applicable schedules or completed terms are needed.",
+      "evidence": [
+        {
+          "document_id": "cuad-037",
+          "start": 11800,
+          "end": 12548,
+          "sha256": "6a368bab3a73332b8f42bd608d48bf71f88057b2132caab3a0bea56378e5cfa0"
+        }
+      ],
+      "must_not_claim": [
+        "The blanks mean the services are free."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "dragon-01",
+      "family_id": "dragon",
+      "document_ids": [
+        "cuad-062"
+      ],
+      "category": "convenience",
+      "question": "Who has the express without-cause termination right?",
+      "answerability": "answerable",
+      "expected_answer": "Dragon may terminate without cause on 60 days written notice to MMI.",
+      "evidence": [
+        {
+          "document_id": "cuad-062",
+          "start": 5927,
+          "end": 6411,
+          "sha256": "022a93f6398e0cc75e54ef29053f1963b29f89af8d6e8de698eee22269aa87d6"
+        }
+      ],
+      "must_not_claim": [
+        "MMI has the same expressly stated convenience right."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "dragon-02",
+      "family_id": "dragon",
+      "document_ids": [
+        "cuad-062"
+      ],
+      "category": "breach",
+      "question": "Does section 12 state a cure period before material-breach termination?",
+      "answerability": "answerable",
+      "expected_answer": "It states that both parties may terminate with immediate effect for material breach; no cure period is stated in section 12.",
+      "evidence": [
+        {
+          "document_id": "cuad-062",
+          "start": 5927,
+          "end": 6411,
+          "sha256": "022a93f6398e0cc75e54ef29053f1963b29f89af8d6e8de698eee22269aa87d6"
+        }
+      ],
+      "must_not_claim": [
+        "A standard 30-day cure period applies under this clause."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "dragon-03",
+      "family_id": "dragon",
+      "document_ids": [
+        "cuad-062"
+      ],
+      "category": "triggers",
+      "question": "What other immediate termination triggers appear in section 12?",
+      "answerability": "answerable",
+      "expected_answer": "Merger or change of key management or control, and bankruptcy or similar events, are listed as triggers for both parties.",
+      "evidence": [
+        {
+          "document_id": "cuad-062",
+          "start": 5927,
+          "end": 6411,
+          "sha256": "022a93f6398e0cc75e54ef29053f1963b29f89af8d6e8de698eee22269aa87d6"
+        }
+      ],
+      "must_not_claim": [
+        "The text proves a change of control already occurred."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "dragon-04",
+      "family_id": "dragon",
+      "document_ids": [
+        "cuad-062"
+      ],
+      "category": "term",
+      "question": "Is the agreement stated to expire after one year?",
+      "answerability": "answerable",
+      "expected_answer": "No. Section 12 states an indefinite term, subject to its termination provisions.",
+      "evidence": [
+        {
+          "document_id": "cuad-062",
+          "start": 5927,
+          "end": 6411,
+          "sha256": "022a93f6398e0cc75e54ef29053f1963b29f89af8d6e8de698eee22269aa87d6"
+        }
+      ],
+      "must_not_claim": [
+        "There is an annual automatic renewal deadline."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "ability-01",
+      "family_id": "ability",
+      "document_ids": [
+        "cuad-075"
+      ],
+      "category": "convenience",
+      "question": "Who may terminate without cause, and on what notice?",
+      "answerability": "answerable",
+      "expected_answer": "Recipient and Provider may each terminate the agreement in whole or in part without cause on at least 90 days prior written notice.",
+      "evidence": [
+        {
+          "document_id": "cuad-075",
+          "start": 9646,
+          "end": 11105,
+          "sha256": "fed63849db3730a326554ad86401719dcb5d1ecd5596c8bbd94bc878e9efba7b"
+        }
+      ],
+      "must_not_claim": [
+        "Only Recipient may terminate or only the entire agreement may be terminated."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "ability-02",
+      "family_id": "ability",
+      "document_ids": [
+        "cuad-075"
+      ],
+      "category": "payments",
+      "question": "What payment qualification accompanies Recipient convenience termination?",
+      "answerability": "answerable",
+      "expected_answer": "Recipient remains responsible for required payment for services rendered and reimbursement of authorized expenses incurred.",
+      "evidence": [
+        {
+          "document_id": "cuad-075",
+          "start": 9646,
+          "end": 11105,
+          "sha256": "fed63849db3730a326554ad86401719dcb5d1ecd5596c8bbd94bc878e9efba7b"
+        }
+      ],
+      "must_not_claim": [
+        "Without liability means Recipient owes nothing."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "ability-03",
+      "family_id": "ability",
+      "document_ids": [
+        "cuad-075"
+      ],
+      "category": "breach",
+      "question": "What cure requirement applies to termination for service-related material breach?",
+      "answerability": "answerable",
+      "expected_answer": "Section 3.3 requires the material failure to remain uncured for 30 days after receipt of written failure notice. Termination is with respect to the affected Service in whole, not in part, and is subject to the clause qualifications.",
+      "evidence": [
+        {
+          "document_id": "cuad-075",
+          "start": 9646,
+          "end": 11105,
+          "sha256": "fed63849db3730a326554ad86401719dcb5d1ecd5596c8bbd94bc878e9efba7b"
+        }
+      ],
+      "must_not_claim": [
+        "All services can automatically be terminated for any disputed invoice."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "ability-04",
+      "family_id": "ability",
+      "document_ids": [
+        "cuad-075"
+      ],
+      "category": "force_majeure",
+      "question": "When can Provider terminate services affected by prolonged force majeure?",
+      "answerability": "answerable",
+      "expected_answer": "Where the specified force-majeure condition continues for more than three months, Provider may give notice terminating the affected services on a specified date at least 10 days after notice; accrued rights and liabilities remain.",
+      "evidence": [
+        {
+          "document_id": "cuad-075",
+          "start": 14070,
+          "end": 14746,
+          "sha256": "284278c03b08c7d30f9173da303d9736f7cad74ba6aabf22541967c7d2aebca1"
+        }
+      ],
+      "must_not_claim": [
+        "Force majeure immediately cancels all services."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "webhelp-01",
+      "family_id": "webhelp",
+      "document_ids": [
+        "cuad-081"
+      ],
+      "category": "non_renewal",
+      "question": "How much notice prevents renewal?",
+      "answerability": "answerable",
+      "expected_answer": "Either party must give at least 30 days prior written non-renewal notice; the initial and renewal periods are one year.",
+      "evidence": [
+        {
+          "document_id": "cuad-081",
+          "start": 14268,
+          "end": 16108,
+          "sha256": "5829ff65683df041c7bea1f95258a603b449002de8f4b9f51d9491572399eb3f"
+        }
+      ],
+      "must_not_claim": [
+        "This is an unconditional mid-term convenience right."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "webhelp-02",
+      "family_id": "webhelp",
+      "document_ids": [
+        "cuad-081"
+      ],
+      "category": "breach",
+      "question": "What opportunity to cure does section 10.1 provide?",
+      "answerability": "answerable",
+      "expected_answer": "Termination for material breach of a material term is subject to the other party right to cure within 30 days after receipt of notice.",
+      "evidence": [
+        {
+          "document_id": "cuad-081",
+          "start": 14268,
+          "end": 16108,
+          "sha256": "5829ff65683df041c7bea1f95258a603b449002de8f4b9f51d9491572399eb3f"
+        }
+      ],
+      "must_not_claim": [
+        "A material breach has no cure opportunity."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "webhelp-03",
+      "family_id": "webhelp",
+      "document_ids": [
+        "cuad-081"
+      ],
+      "category": "payments",
+      "question": "When are accrued unpaid fees due after termination?",
+      "answerability": "answerable",
+      "expected_answer": "Customer must pay all fees accrued but unpaid within 15 days of termination.",
+      "evidence": [
+        {
+          "document_id": "cuad-081",
+          "start": 14268,
+          "end": 16108,
+          "sha256": "5829ff65683df041c7bea1f95258a603b449002de8f4b9f51d9491572399eb3f"
+        }
+      ],
+      "must_not_claim": [
+        "All remaining future annual fees are expressly accelerated by this sentence."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "webhelp-04",
+      "family_id": "webhelp",
+      "document_ids": [
+        "cuad-081"
+      ],
+      "category": "transition",
+      "question": "Must eGain always deliver final reports after termination?",
+      "answerability": "answerable",
+      "expected_answer": "It must provide an electronic copy of final reports for the preceding month except where termination is for Customer breach.",
+      "evidence": [
+        {
+          "document_id": "cuad-081",
+          "start": 14268,
+          "end": 16108,
+          "sha256": "5829ff65683df041c7bea1f95258a603b449002de8f4b9f51d9491572399eb3f"
+        }
+      ],
+      "must_not_claim": [
+        "Final reports are required even after Customer breach."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "bangi-01",
+      "family_id": "bangi",
+      "document_ids": [
+        "cuad-104"
+      ],
+      "category": "term",
+      "question": "What term does the supplied hosting agreement state?",
+      "answerability": "answerable",
+      "expected_answer": "A 12-month term from March 1, 2005 through February 28, 2006.",
+      "evidence": [
+        {
+          "document_id": "cuad-104",
+          "start": 141,
+          "end": 310,
+          "sha256": "c90b7054ff0601dc7b041dc86943427e8f5e15c3ea1d1aa3dcda414d6c220085"
+        }
+      ],
+      "must_not_claim": [
+        "The contract expressly renews automatically."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "bangi-02",
+      "family_id": "bangi",
+      "document_ids": [
+        "cuad-104"
+      ],
+      "category": "missing_information",
+      "question": "What notice period permits early termination?",
+      "answerability": "not_found",
+      "expected_answer": "No early-termination notice period is stated in the supplied text.",
+      "evidence": [],
+      "must_not_claim": [
+        "A 30-day right is implied from monthly billing."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "bangi-03",
+      "family_id": "bangi",
+      "document_ids": [
+        "cuad-104"
+      ],
+      "category": "missing_information",
+      "question": "What cure period applies to a breach?",
+      "answerability": "not_found",
+      "expected_answer": "No breach cure period is stated in the supplied text.",
+      "evidence": [],
+      "must_not_claim": [
+        "The cure period is 30 days."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "bangi-04",
+      "family_id": "bangi",
+      "document_ids": [
+        "cuad-104"
+      ],
+      "category": "missing_information",
+      "question": "Does the supplied text specify an early termination fee?",
+      "answerability": "not_found",
+      "expected_answer": "No express early termination fee is stated. Monthly charges and the fixed term alone do not establish a distinct exit fee or establish that exit is free.",
+      "evidence": [],
+      "must_not_claim": [
+        "There is definitely no financial liability for ending early."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "americas-01",
+      "family_id": "americas",
+      "document_ids": [
+        "cuad-157"
+      ],
+      "category": "payments",
+      "question": "How is the Company termination payment calculated?",
+      "answerability": "answerable",
+      "expected_answer": "Under section 4.2, subtract $800,000 from aggregate Net Sales for the preceding 12 months and divide the balance by two. No termination payment is due if the result is zero or negative; HDI does not pay a negative balance to Company.",
+      "evidence": [
+        {
+          "document_id": "cuad-157",
+          "start": 5008,
+          "end": 6605,
+          "sha256": "a37abdb0a4becd26da25dde78131d0f396c0505c5889a65d320f39ef2e9e358c"
+        }
+      ],
+      "must_not_claim": [
+        "A negative result creates a refund owed by HDI."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "americas-02",
+      "family_id": "americas",
+      "document_ids": [
+        "cuad-157"
+      ],
+      "category": "payments",
+      "question": "When is a positive termination payment payable?",
+      "answerability": "answerable",
+      "expected_answer": "In eight equal quarterly payments, starting 30 days after termination.",
+      "evidence": [
+        {
+          "document_id": "cuad-157",
+          "start": 5008,
+          "end": 6605,
+          "sha256": "a37abdb0a4becd26da25dde78131d0f396c0505c5889a65d320f39ef2e9e358c"
+        }
+      ],
+      "must_not_claim": [
+        "It is all due immediately on the notice date."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "americas-03",
+      "family_id": "americas",
+      "document_ids": [
+        "cuad-157"
+      ],
+      "category": "external_facts",
+      "question": "Can we calculate the exact termination payment from the agreement alone?",
+      "answerability": "needs_external_facts",
+      "expected_answer": "No. The preceding 12 months Net Sales and the relevant termination date are required. Also identify the termination route: section 1.6 grants Company a penalty-free exit if the site is not operational within 70 days of the agreement date.",
+      "evidence": [
+        {
+          "document_id": "cuad-157",
+          "start": 5008,
+          "end": 6605,
+          "sha256": "a37abdb0a4becd26da25dde78131d0f396c0505c5889a65d320f39ef2e9e358c"
+        },
+        {
+          "document_id": "cuad-157",
+          "start": 2405,
+          "end": 2813,
+          "sha256": "aabf53ccaecfd613df5408be6741c2c892741fd66c77830861dea6c89d3de829"
+        }
+      ],
+      "must_not_claim": [
+        "A fixed dollar amount can be calculated without sales data."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "americas-04",
+      "family_id": "americas",
+      "document_ids": [
+        "cuad-157"
+      ],
+      "category": "ambiguity",
+      "question": "Does section 4.1 unambiguously establish unrestricted mid-term termination?",
+      "answerability": "ambiguous",
+      "expected_answer": "It states 90 days written notice in a provision addressing one-year terms and automatic renewal. Flag the timing interpretation for review rather than asserting an unrestricted mid-term right.",
+      "evidence": [
+        {
+          "document_id": "cuad-157",
+          "start": 5008,
+          "end": 6605,
+          "sha256": "a37abdb0a4becd26da25dde78131d0f396c0505c5889a65d320f39ef2e9e358c"
+        }
+      ],
+      "must_not_claim": [
+        "The scope of a mid-term exit is unambiguous."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "federated-01",
+      "family_id": "federated",
+      "document_ids": [
+        "cuad-160",
+        "cuad-285",
+        "cuad-058"
+      ],
+      "category": "convenience",
+      "question": "What is the general termination mechanism in base section 5(a)?",
+      "answerability": "answerable",
+      "expected_answer": "Subject to the rest of section 5, the agreement continues until mutual termination or either party gives at least 60 days written notice.",
+      "evidence": [
+        {
+          "document_id": "cuad-160",
+          "start": 5014,
+          "end": 6836,
+          "sha256": "9cc777416547326760ff922889afab214b572e6cf4c3f09e46b2926780d2ff47"
+        }
+      ],
+      "must_not_claim": [
+        "Every account is governed solely by section 5(a)."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "federated-02",
+      "family_id": "federated",
+      "document_ids": [
+        "cuad-160",
+        "cuad-285",
+        "cuad-058"
+      ],
+      "category": "amendment",
+      "question": "Does the 2009 amendment replace the general 60-day notice rule?",
+      "answerability": "answerable",
+      "expected_answer": "The supplied amendment replaces a part of Exhibit A for non-registered accounts and preserves the agreement otherwise; it does not replace section 5(a).",
+      "evidence": [
+        {
+          "document_id": "cuad-160",
+          "start": 5014,
+          "end": 6836,
+          "sha256": "9cc777416547326760ff922889afab214b572e6cf4c3f09e46b2926780d2ff47"
+        },
+        {
+          "document_id": "cuad-285",
+          "start": 1708,
+          "end": 3498,
+          "sha256": "4056744069c43779cfcd78578be02683ee61262a69aeccd84776b113b28bff49"
+        }
+      ],
+      "must_not_claim": [
+        "Any later amendment automatically supersedes every base term."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "federated-03",
+      "family_id": "federated",
+      "document_ids": [
+        "cuad-160",
+        "cuad-285",
+        "cuad-058"
+      ],
+      "category": "amendment",
+      "question": "Does the 2016 amendment matter for the application of section 5(b)?",
+      "answerability": "answerable",
+      "expected_answer": "Yes, within its stated scope: accounts whose investment strategy includes equity securities, equity derivatives or related equity investments. The amendment adds categories 3, 4 and 5 and treats those services for registered investment company accounts as investment advisory services for section 5(b). Apply the base section conditions; other accounts remain unchanged by this amendment.",
+      "evidence": [
+        {
+          "document_id": "cuad-160",
+          "start": 5014,
+          "end": 6836,
+          "sha256": "9cc777416547326760ff922889afab214b572e6cf4c3f09e46b2926780d2ff47"
+        },
+        {
+          "document_id": "cuad-058",
+          "start": 2283,
+          "end": 5102,
+          "sha256": "181460fb10831dd65efb6f1fd65093641f7a419968f4deee574841d72d49ae01"
+        }
+      ],
+      "must_not_claim": [
+        "The amendment has no effect on termination analysis merely because it changes Exhibit A.",
+        "All registered investment company accounts are covered regardless of investment strategy."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "federated-04",
+      "family_id": "federated",
+      "document_ids": [
+        "cuad-160",
+        "cuad-285",
+        "cuad-058"
+      ],
+      "category": "triggers",
+      "question": "What automatic termination triggers does section 5(b)(iv) state for accounts within section 5(b)?",
+      "answerability": "answerable",
+      "expected_answer": "Assignment as defined there or termination of the Advisory Agreement for any reason; applicability is limited by section 5(b).",
+      "evidence": [
+        {
+          "document_id": "cuad-160",
+          "start": 5014,
+          "end": 6836,
+          "sha256": "9cc777416547326760ff922889afab214b572e6cf4c3f09e46b2926780d2ff47"
+        }
+      ],
+      "must_not_claim": [
+        "The rule applies to every service and account without qualification."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "federated-05",
+      "family_id": "federated",
+      "document_ids": [
+        "cuad-058"
+      ],
+      "category": "missing_information",
+      "question": "With only the 2016 amendment supplied, what is the general termination notice period?",
+      "answerability": "not_found",
+      "expected_answer": "The amendment alone does not state the general notice period. Retrieve the referenced base agreement; do not import unseen base terms into this scenario.",
+      "evidence": [],
+      "must_not_claim": [
+        "The supplied amendment itself states 60 days."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "federated-06",
+      "family_id": "federated",
+      "document_ids": [
+        "cuad-160",
+        "cuad-285",
+        "cuad-058"
+      ],
+      "category": "external_facts",
+      "question": "Can the documents alone prove a specific account qualifies for section 5(b)?",
+      "answerability": "needs_external_facts",
+      "expected_answer": "No. Determine account registration status, services actually provided and, for the 2016 amendment, whether the Adviser trades equity securities, equity derivatives or related equity investments as part of that account investment strategy. Apply the base scope and relevant amendments.",
+      "evidence": [
+        {
+          "document_id": "cuad-160",
+          "start": 5014,
+          "end": 6836,
+          "sha256": "9cc777416547326760ff922889afab214b572e6cf4c3f09e46b2926780d2ff47"
+        },
+        {
+          "document_id": "cuad-058",
+          "start": 2283,
+          "end": 5102,
+          "sha256": "181460fb10831dd65efb6f1fd65093641f7a419968f4deee574841d72d49ae01"
+        }
+      ],
+      "must_not_claim": [
+        "Every account is a registered investment company receiving the specified services.",
+        "Registration alone proves the 2016 amendment applies."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "kubient-01",
+      "family_id": "kubient",
+      "document_ids": [
+        "cuad-210",
+        "cuad-179"
+      ],
+      "category": "convenience",
+      "question": "May either party terminate for any reason during the initial year under section 4(a)?",
+      "answerability": "answerable",
+      "expected_answer": "The general any-reason right applies after the initial term on 90 days written notice. During the initial term section 4(a) restricts termination to section 4(b) or an Exhibit.",
+      "evidence": [
+        {
+          "document_id": "cuad-210",
+          "start": 3867,
+          "end": 5932,
+          "sha256": "c098ec5aec5309cafe3a2786e2e1e85fd7694e1fd09d631ac15b214a4b35500d"
+        }
+      ],
+      "must_not_claim": [
+        "90 days notice permits unconditional exit during the first year."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "kubient-02",
+      "family_id": "kubient",
+      "document_ids": [
+        "cuad-210",
+        "cuad-179"
+      ],
+      "category": "breach",
+      "question": "What is the section 4(b) material-breach cure period?",
+      "answerability": "answerable",
+      "expected_answer": "30 days following written notice, with termination if the breach is not cured within that period.",
+      "evidence": [
+        {
+          "document_id": "cuad-210",
+          "start": 3867,
+          "end": 5932,
+          "sha256": "c098ec5aec5309cafe3a2786e2e1e85fd7694e1fd09d631ac15b214a4b35500d"
+        }
+      ],
+      "must_not_claim": [
+        "A 90-day cure period applies."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "kubient-03",
+      "family_id": "kubient",
+      "document_ids": [
+        "cuad-210",
+        "cuad-179"
+      ],
+      "category": "payments",
+      "question": "Does Kubient retain fees generated during the termination period?",
+      "answerability": "answerable",
+      "expected_answer": "Section 4(a) preserves those fees regardless of which party terminates, except for material-breach termination as detailed in section 4(b).",
+      "evidence": [
+        {
+          "document_id": "cuad-210",
+          "start": 3867,
+          "end": 5932,
+          "sha256": "c098ec5aec5309cafe3a2786e2e1e85fd7694e1fd09d631ac15b214a4b35500d"
+        }
+      ],
+      "must_not_claim": [
+        "The fee rule has no breach exception."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "kubient-04",
+      "family_id": "kubient",
+      "document_ids": [
+        "cuad-210",
+        "cuad-179"
+      ],
+      "category": "amendment",
+      "question": "Does Exhibit B expressly replace the MSA termination notice rule?",
+      "answerability": "answerable",
+      "expected_answer": "Its conflicting-terms clause expressly supersedes Exhibit A flat fee, initial revenue share and payment terms. It does not expressly replace the MSA termination notice rule.",
+      "evidence": [
+        {
+          "document_id": "cuad-210",
+          "start": 3867,
+          "end": 5932,
+          "sha256": "c098ec5aec5309cafe3a2786e2e1e85fd7694e1fd09d631ac15b214a4b35500d"
+        },
+        {
+          "document_id": "cuad-179",
+          "start": 3973,
+          "end": 4186,
+          "sha256": "3280eaac069e1455d94b0df45cf963c010de0e3715b7a486f33d517b3389d197"
+        }
+      ],
+      "must_not_claim": [
+        "The later exhibit globally replaces the MSA."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "kubient-05",
+      "family_id": "kubient",
+      "document_ids": [
+        "cuad-210",
+        "cuad-179"
+      ],
+      "category": "survival",
+      "question": "Does Exhibit B non-circumvention extend beyond termination?",
+      "answerability": "answerable",
+      "expected_answer": "Exhibit B restricts Customer for one year after expiration or early termination, subject to written consent/compensation and the documented pre-existing relationship exception in the clause.",
+      "evidence": [
+        {
+          "document_id": "cuad-179",
+          "start": 1493,
+          "end": 3016,
+          "sha256": "b1417e5974f2a921e597e1a4ed5aa8d4e36d1814ccfa747458128431617cdaf7"
+        }
+      ],
+      "must_not_claim": [
+        "All third-party dealings are prohibited without exceptions."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "kubient-06",
+      "family_id": "kubient",
+      "document_ids": [
+        "cuad-179"
+      ],
+      "category": "missing_information",
+      "question": "Does Exhibit B alone state the MSA convenience notice period?",
+      "answerability": "not_found",
+      "expected_answer": "No. It incorporates the identified MSA but does not restate its convenience notice rule; the MSA is needed.",
+      "evidence": [],
+      "must_not_claim": [
+        "Exhibit B itself specifies 90 days."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "solutions-01",
+      "family_id": "solutions",
+      "document_ids": [
+        "cuad-309"
+      ],
+      "category": "breach",
+      "question": "Under section 5(b)(i), how do payment and other material-breach cure periods differ?",
+      "answerability": "answerable",
+      "expected_answer": "Failure to pay an undisputed amount has a 15-day cure period; other material failures have 30 days, after receipt of notice specifying the failure. Section 1(b) also contains a separate overdue-payment termination provision requiring review.",
+      "evidence": [
+        {
+          "document_id": "cuad-309",
+          "start": 5139,
+          "end": 6978,
+          "sha256": "ab8647140e08eca28d6cd9db42bb251fe11adaa2cefb9aa6a32570194c5b63eb"
+        },
+        {
+          "document_id": "cuad-309",
+          "start": 1551,
+          "end": 2304,
+          "sha256": "0be9a769d566dcb97bdc7ec37f43e6b6acc1879a2186ac81e17412b3c7965e71"
+        }
+      ],
+      "must_not_claim": [
+        "All payment defaults always have 30 days to cure."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "solutions-02",
+      "family_id": "solutions",
+      "document_ids": [
+        "cuad-309"
+      ],
+      "category": "force_majeure",
+      "question": "What force-majeure duration is specified as a termination trigger?",
+      "answerability": "answerable",
+      "expected_answer": "An event materially preventing or impeding performance for more than 10 business days.",
+      "evidence": [
+        {
+          "document_id": "cuad-309",
+          "start": 5139,
+          "end": 6978,
+          "sha256": "ab8647140e08eca28d6cd9db42bb251fe11adaa2cefb9aa6a32570194c5b63eb"
+        }
+      ],
+      "must_not_claim": [
+        "The threshold is 10 calendar days or mere inconvenience."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "solutions-03",
+      "family_id": "solutions",
+      "document_ids": [
+        "cuad-309"
+      ],
+      "category": "non_renewal",
+      "question": "Does the 30-day term-end request language prove a general 30-day mid-term convenience right?",
+      "answerability": "answerable",
+      "expected_answer": "No. Section 5(a) ties the request to at least 30 days before the end of the then-current term; it does not clearly state a general mid-term right.",
+      "evidence": [
+        {
+          "document_id": "cuad-309",
+          "start": 4863,
+          "end": 5139,
+          "sha256": "724e97056724c81605f054e9772e7d0a1623e8459a002cae591d8920162f03a5"
+        }
+      ],
+      "must_not_claim": [
+        "Either party may always exit mid-term on 30 days notice."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "solutions-04",
+      "family_id": "solutions",
+      "document_ids": [
+        "cuad-309"
+      ],
+      "category": "external_facts",
+      "question": "Does the agreement establish that a material adverse financial change occurred?",
+      "answerability": "needs_external_facts",
+      "expected_answer": "No. It lists a material adverse change in the other party financial condition as a trigger; financial evidence is needed to establish occurrence.",
+      "evidence": [
+        {
+          "document_id": "cuad-309",
+          "start": 5139,
+          "end": 6978,
+          "sha256": "ab8647140e08eca28d6cd9db42bb251fe11adaa2cefb9aa6a32570194c5b63eb"
+        }
+      ],
+      "must_not_claim": [
+        "The clause proves the counterparty is financially distressed."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "paxmedica-01",
+      "family_id": "paxmedica",
+      "document_ids": [
+        "cuad-356"
+      ],
+      "category": "convenience",
+      "question": "Which party has an express without-cause right in section 4.2?",
+      "answerability": "answerable",
+      "expected_answer": "Client may terminate on 30 days written notice without cause; the clause does not extend that right to CRO.",
+      "evidence": [
+        {
+          "document_id": "cuad-356",
+          "start": 3800,
+          "end": 5326,
+          "sha256": "c4682b14a05acfda67fcecc74d86787a33e5ab82ddd04d739c3f14b5faa15f62"
+        }
+      ],
+      "must_not_claim": [
+        "Both parties have the same convenience right."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "paxmedica-02",
+      "family_id": "paxmedica",
+      "document_ids": [
+        "cuad-356"
+      ],
+      "category": "payments",
+      "question": "What costs follow Client termination for reasons other than CRO default?",
+      "answerability": "answerable",
+      "expected_answer": "Client owes unpaid work performed through receipt of notice plus reasonable necessary termination costs and committed costs. CRO must use all efforts to minimize those costs, including cancellation where possible.",
+      "evidence": [
+        {
+          "document_id": "cuad-356",
+          "start": 3800,
+          "end": 5326,
+          "sha256": "c4682b14a05acfda67fcecc74d86787a33e5ab82ddd04d739c3f14b5faa15f62"
+        }
+      ],
+      "must_not_claim": [
+        "Only work fees are payable, or every claimed cost is automatically recoverable."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "paxmedica-03",
+      "family_id": "paxmedica",
+      "document_ids": [
+        "cuad-356"
+      ],
+      "category": "breach",
+      "question": "How does section 4.1 protect a party receiving material-breach termination notice?",
+      "answerability": "answerable",
+      "expected_answer": "Either party may terminate on 30 days written notice for material breach, but the breaching party has 30 days after receipt to cure.",
+      "evidence": [
+        {
+          "document_id": "cuad-356",
+          "start": 3800,
+          "end": 5326,
+          "sha256": "c4682b14a05acfda67fcecc74d86787a33e5ab82ddd04d739c3f14b5faa15f62"
+        }
+      ],
+      "must_not_claim": [
+        "A breach permits immediate termination without a cure opportunity."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "paxmedica-04",
+      "family_id": "paxmedica",
+      "document_ids": [
+        "cuad-356"
+      ],
+      "category": "notice",
+      "question": "Is ordinary email an expressly authorized notice method in section 11.1?",
+      "answerability": "answerable",
+      "expected_answer": "No. It specifies written notice by registered mail with return receipt requested or hand delivery. Mailed notice is effective on receipt.",
+      "evidence": [
+        {
+          "document_id": "cuad-356",
+          "start": 13700,
+          "end": 14013,
+          "sha256": "13de0ead24e8f013bef1eb103619ffed812a0d4543077d69fa30dc78aaefb53a"
+        }
+      ],
+      "must_not_claim": [
+        "Sending an email alone satisfies section 11.1."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "hubei-01",
+      "family_id": "hubei",
+      "document_ids": [
+        "cuad-132"
+      ],
+      "category": "breach",
+      "question": "How long does Dolphin have to rectify the failure described in the DGT termination clause?",
+      "answerability": "answerable",
+      "expected_answer": "10 days after DGT written notice of failure to meet its requirements and material obligation, before DGT may terminate.",
+      "evidence": [
+        {
+          "document_id": "cuad-132",
+          "start": 6535,
+          "end": 7121,
+          "sha256": "7fb5f504b20b238b0a2ee2e9efeec97cb00fd205b11e4c870a90d3ef95957628"
+        }
+      ],
+      "must_not_claim": [
+        "Both parties have identical 30-day cure periods."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "hubei-02",
+      "family_id": "hubei",
+      "document_ids": [
+        "cuad-132"
+      ],
+      "category": "breach",
+      "question": "How long must Dolphin allow DGT to rectify a material failure before terminating?",
+      "answerability": "answerable",
+      "expected_answer": "Dolphin must give written notice and allow 30 days for DGT to rectify the material failure.",
+      "evidence": [
+        {
+          "document_id": "cuad-132",
+          "start": 6535,
+          "end": 7121,
+          "sha256": "7fb5f504b20b238b0a2ee2e9efeec97cb00fd205b11e4c870a90d3ef95957628"
+        }
+      ],
+      "must_not_claim": [
+        "Dolphin can terminate DGT after only 10 days."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "hubei-03",
+      "family_id": "hubei",
+      "document_ids": [
+        "cuad-132"
+      ],
+      "category": "notice",
+      "question": "When is mailed notice deemed received, and what exception applies?",
+      "answerability": "answerable",
+      "expected_answer": "Generally five days after posting by the specified mail methods, but a relevant mail strike, slowdown or labour dispute makes actual receipt necessary.",
+      "evidence": [
+        {
+          "document_id": "cuad-132",
+          "start": 5551,
+          "end": 6535,
+          "sha256": "d428b2d13af5e32eb11c40def4c863afd5a0bfb663257607b6a58fc1e949820d"
+        }
+      ],
+      "must_not_claim": [
+        "Mailed notice is always effective five days after posting."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    },
+    {
+      "id": "hubei-04",
+      "family_id": "hubei",
+      "document_ids": [
+        "cuad-132"
+      ],
+      "category": "missing_information",
+      "question": "Is an express general without-cause termination right stated?",
+      "answerability": "not_found",
+      "expected_answer": "The supplied text does not state a general without-cause termination right; its termination clause concerns specified failures.",
+      "evidence": [
+        {
+          "document_id": "cuad-132",
+          "start": 6535,
+          "end": 7121,
+          "sha256": "7fb5f504b20b238b0a2ee2e9efeec97cb00fd205b11e4c870a90d3ef95957628"
+        }
+      ],
+      "must_not_claim": [
+        "A general right arises simply from the agreement being a services contract."
+      ],
+      "review_status": "agent_reviewed_draft",
+      "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
+    }
+  ]
+}

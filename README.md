@@ -44,6 +44,20 @@ The downloader saves the release, SHA-256 manifest, and 25 filename-selected can
 
 Publisher: The Atticus Project. Dataset declaration: CC BY 4.0; retain attribution and inspect source terms before redistributing underlying contracts. Sources: [official dataset](https://huggingface.co/datasets/theatticusproject/cuad), [official repository](https://github.com/The-Atticus-Project/cuad), [dataset licensing](https://www.atticusprojectai.org/research/). No CUAD contract text is committed to this repository. SEC agreement/amendment collection is planned, not yet performed.
 
+## Curated termination corpus
+
+Phase 1 adds 15 agreement families, 18 source documents and 64 agent-reviewed draft questions: 44 development questions and 20 reserved evaluation questions. Related agreements and amendments stay in the same partition. These labels still require independent human review.
+
+```bash
+.venv/bin/python scripts/prepare_corpus.py
+.venv/bin/python scripts/prepare_corpus.py --check
+.venv/bin/python scripts/import_corpus.py --all-development
+```
+
+Download CUAD first using the command above. Preparation creates a local review packet at `data/external/termination-v1/review.html`, canonical texts, HTML derivatives, and separate model-input/answer-label files. The importer requires the local app and worker to be running, can resume partial imports, and keeps reserved evaluation families out of the app. It imports source documents only; review findings remain the keyword baseline.
+
+See [corpus provenance and reproduction](data/curated/README.md). Original filing URLs and PDF coordinates are not yet independently verified.
+
 ## Tests and evaluation
 
 Create a dedicated test database (do not point tests at production):

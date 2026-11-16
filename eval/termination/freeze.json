@@ -1,0 +1,8 @@
+{
+  "version": "termination-corpus-v1-draft",
+  "status": "Frozen draft selection and labels, not human-validated ground truth.",
+  "files": {
+    "data/curated/manifest.json": "8fe1dfff3759f025509bc201ef17a03cc5d5b563a5c4638714cb658f9ba90328",
+    "eval/termination/cases.json": "429b0647143d9b107080dd6f348cfaca31d0fecdf208e7873f629fb247db2723"
+  }
+}

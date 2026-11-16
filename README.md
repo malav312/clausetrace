@@ -29,7 +29,6 @@ For an existing database, export `DATABASE_URL` before launching. A Docker Compo
 - Durable background ingestion and extraction jobs with retries, expiring leases, and fenced writes.
 - Finding filters, source navigation, accept/flag/correct actions, persistent history, and JSON export.
 - Server-side bundle scoping, exact-citation validator, file/page limits, visible extraction failures, and detection of stale reports.
-- A legal field guide and in-product architecture notes.
 
 ## Data
 
@@ -58,20 +57,6 @@ Set `TEST_DATABASE_URL` for another dedicated test database. Tests exercise actu
 
 The evaluation in `eval/` is a 12-case synthetic development fixture. The keyword baseline gets 10/12 candidate-presence decisions right, missing an alternative phrasing and retrieving an irrelevant copyright notice. This is useful failure evidence, **not an 83% legal-accuracy claim**, a held-out benchmark, or a claim-support evaluation. Run `.venv/bin/python scripts/evaluate.py` to regenerate the report.
 
-## System boundaries
-
-```text
-React workspace → FastAPI → PostgreSQL: bundles, documents, jobs, reviews, events
-                                  ↓
-                            Python worker → isolated parser → immutable local files
-                                  ↓
-                           candidate passages → human review
-```
-
-Database jobs use `FOR UPDATE SKIP LOCKED`, a 90-second lease and a fencing token. Parser work is bounded to 30 seconds and 20 CPU seconds. Review completion is transactional and unique by job ID. The baseline is fast enough to fit within a lease; a future model pipeline requires heartbeat renewal and per-attempt usage accounting.
-
-Originals and extracted evidence are separate from findings. Corrections append events rather than overwrite findings. Sample classifications are authored fixtures, while keyword extraction explicitly abstains from classifying support.
-
 ## Next milestones
 
 1. Curate real service agreements, acquire original PDFs, and confirm agreement/amendment families.
@@ -80,5 +65,3 @@ Originals and extracted evidence are separate from findings. Corrections append 
 4. Build a frozen 50–75-question evaluation set with reviewed evidence labels and group-level train/test separation.
 5. Add PDF coordinate highlighting, revision-aware amendment handling, and a fixed-sample hosted demo.
 6. Validate time saved and willingness to pay with actual reviewers before building paid organization features.
-
-The approved long-term design is in `docs/superpowers/specs/clausetrace-design.md`; the staged implementation and deviations are in `docs/progress.md`. Architecture rationale is in `docs/decisions.md`.

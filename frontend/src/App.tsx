@@ -4,8 +4,6 @@ import {
   LayoutDashboard,
   Files,
   History,
-  BookOpen,
-  ArrowUpRight,
   Plus,
   ChevronRight,
   Download,
@@ -16,7 +14,6 @@ import {
   LoaderCircle,
   FileText,
   Upload,
-  GitBranch,
   X,
   RefreshCw,
 } from "lucide-react";
@@ -25,7 +22,6 @@ import type { Bundle, BundleSummary, ReviewEvent } from "./types";
 import { Findings } from "./components/Findings";
 import { Evidence } from "./components/Evidence";
 import { Modal } from "./components/Modal";
-import { glossary, decisions } from "./content";
 
 export default function App() {
   const [bundles, setBundles] = useState<BundleSummary[]>([]);
@@ -296,16 +292,6 @@ export default function App() {
             <strong>Evidence before conclusions.</strong>
             <p>Every finding deserves a source you can inspect.</p>
           </div>
-          <button onClick={() => setModal("glossary")}>
-            <BookOpen size={16} />
-            Legal field guide
-            <ArrowUpRight size={13} />
-          </button>
-          <button onClick={() => setModal("architecture")}>
-            <GitBranch size={16} />
-            Architecture decisions
-            <ArrowUpRight size={13} />
-          </button>
           <div className="version">
             <span className="live-dot" />
             Local prototype<span>v0.1</span>
@@ -338,13 +324,6 @@ export default function App() {
               </select>
               <button className="btn" onClick={() => setModal("reviews")}>
                 Reviews
-              </button>
-              <button
-                className="icon-button"
-                aria-label="Open legal field guide"
-                onClick={() => setModal("glossary")}
-              >
-                <BookOpen size={16} />
               </button>
             </div>
             <span className="private-label">
@@ -448,10 +427,6 @@ export default function App() {
                           : "Keyword extraction finds candidate passages. Support is not assessed automatically in this first release."}
                       </p>
                     </div>
-                    <button onClick={() => setModal("architecture")}>
-                      How it works
-                      <ArrowRight size={15} />
-                    </button>
                   </div>
                   {bundle.review_stale ? (
                     <div className="error-banner">
@@ -858,47 +833,6 @@ export default function App() {
               </button>
             </div>
           </form>
-        </Modal>
-      ) : null}
-      {modal === "glossary" ? (
-        <Modal title="Legal field guide" onClose={() => setModal("")}>
-          <p className="modal-intro">
-            The legal concepts behind the interface. Actual agreement language
-            controls the analysis.
-          </p>
-          <div className="guide-list">
-            {glossary.map(([term, meaning, why]) => (
-              <section key={term}>
-                <h3>{term}</h3>
-                <p>{meaning}</p>
-                <small>
-                  <ArrowRight size={12} />
-                  {why}
-                </small>
-              </section>
-            ))}
-          </div>
-        </Modal>
-      ) : null}
-      {modal === "architecture" ? (
-        <Modal
-          title="Decisions behind ClauseTrace"
-          onClose={() => setModal("")}
-        >
-          <p className="modal-intro">
-            An inspectable product should have an inspectable architecture. This
-            first increment establishes the evidence and review workflow.
-          </p>
-          <div className="guide-list">
-            {decisions.map(([n, title, why, cost]) => (
-              <section key={n}>
-                <span className="eyebrow">DECISION {n}</span>
-                <h3>{title}</h3>
-                <p>{why}</p>
-                <small>{cost}</small>
-              </section>
-            ))}
-          </div>
         </Modal>
       ) : null}
       {modal === "reviews" ? (

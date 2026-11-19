@@ -92,6 +92,17 @@ Deterministic scorers: answerability accuracy and confusion matrix; abstention o
 
 Safeguards: one attempt per request with no automatic retries; a preflight cost bound per request and a hard `--max-usd` cap per run; no refusal fallback to a different model, so refusals count against the model under test; the corpus freeze lock is checked before every run; reserved-split runs require `--confirm-reserved` and are appended to `eval/reserved-runs.jsonl`. Labels are agent-reviewed drafts, so scores describe agreement with those drafts, not legal accuracy.
 
+### Label review
+
+```bash
+.venv/bin/python scripts/review_labels.py            # http://127.0.0.1:8765
+.venv/bin/python scripts/review_labels.py --split reserved
+```
+
+A local page for human adjudication of the draft labels. Each question shows its label, expected answer and `must_not_claim` items, with gold evidence washed in the contract text and each model's cited spans ruled beneath it. Cases where models disagree with the label come first, then cases where every model cites under 15% of the gold span. For each case you confirm or change the answerability class, judge the evidence span and expected answer, and optionally grade each model answer (correct / partial / incorrect, plus any `must_not_claim` violations). These grades are the human reference for calibrating a future LLM judge.
+
+Decisions are appended to `eval/termination/adjudications.jsonl` (latest per case wins). They hold ids, verdicts and your note, never contract text, and carry a hash of the case so later label edits mark the review stale. The frozen corpus is not edited: accepted changes go into a new corpus version. Model answers come from the newest local run per model for the current prompt version (their `outputs.jsonl` must exist). The reserved split is reviewed blind, with no model answers. The server binds to 127.0.0.1 and accepts writes only from its own page.
+
 ## AI review (Phase 2)
 
 Set `OPENAI_API_KEY` in the ignored project `.env` file (see `.env.example`). Keep the key server-side; do not use a `VITE_` variable or paste it into the app. Environment variables override file values. Then select a development bundle, click **Refresh AI configuration**, and **Run AI review**. This sends the supplied document text to OpenAI. The keyword workflow continues to work without a key.

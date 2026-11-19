@@ -71,6 +71,27 @@ Set `TEST_DATABASE_URL` for another dedicated test database. Tests exercise actu
 
 The evaluation in `eval/` is a 12-case synthetic development fixture. The keyword baseline gets 10/12 candidate-presence decisions right, missing an alternative phrasing and retrieving an irrelevant copyright notice. This is useful failure evidence, **not an 83% legal-accuracy claim**, a held-out benchmark, or a claim-support evaluation. Run `.venv/bin/python scripts/evaluate.py` to regenerate the report.
 
+## Eval harness (question-level)
+
+`backend/clausetrace/harness/` evaluates models against the frozen termination corpus one question at a time: each case supplies only its own documents and question, and the model returns an answerability class, a short answer and exact-quote citations. Gold labels never enter the prompt.
+
+```bash
+# Small, capped smoke run (needs ANTHROPIC_API_KEY in .env and the CUAD download)
+.venv/bin/python scripts/run_eval.py --provider anthropic --model claude-haiku-5-5 --limit 3 --max-usd 0.10
+# Full development split
+.venv/bin/python scripts/run_eval.py --provider anthropic --model claude-opus-5-5 --max-usd 3
+# Re-score a recorded run for free from the local response cache
+.venv/bin/python scripts/run_eval.py --provider replay --replay-of anthropic --model claude-opus-5-5
+# Diff two runs
+.venv/bin/python scripts/compare_runs.py eval/runs/<A> eval/runs/<B>
+```
+
+Each run writes `eval/runs/<id>/` with `config.json` (provider, model, effort, prompt and scorer versions, case ids), `scores.jsonl` (per-case numbers, no contract text) and `summary.json` (bootstrap 95% CIs). `outputs.jsonl` quotes contract text and is git-ignored. Responses are cached under `.runtime/eval-cache/` so runs can be replayed.
+
+Deterministic scorers: answerability accuracy and confusion matrix; abstention outcomes (attempted, false abstain, overclaim, correct abstain); citation integrity (quote found in the source, tolerating whitespace-only differences left by text extraction) beside the strict character-for-character exact rate; and character overlap between cited quotes and gold evidence spans (recall, precision, hit rate). **Not yet scored:** answer correctness against `expected_answer`, `must_not_claim` violations and semantic support, which need an LLM judge validated against human labels.
+
+Safeguards: one attempt per request with no automatic retries; a preflight cost bound per request and a hard `--max-usd` cap per run; no refusal fallback to a different model, so refusals count against the model under test; the corpus freeze lock is checked before every run; reserved-split runs require `--confirm-reserved` and are appended to `eval/reserved-runs.jsonl`. Labels are agent-reviewed drafts, so scores describe agreement with those drafts, not legal accuracy.
+
 ## AI review (Phase 2)
 
 Set `OPENAI_API_KEY` in the ignored project `.env` file (see `.env.example`). Keep the key server-side; do not use a `VITE_` variable or paste it into the app. Environment variables override file values. Then select a development bundle, click **Refresh AI configuration**, and **Run AI review**. This sends the supplied document text to OpenAI. The keyword workflow continues to work without a key.

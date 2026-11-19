@@ -9,3 +9,6 @@ __pycache__/
 data/external/
 .superpowers/
 *.tsbuildinfo
+
+# Eval runs: model outputs quote CUAD text; configs, scores and summaries are committable.
+eval/runs/*/outputs.jsonl

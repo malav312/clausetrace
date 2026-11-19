@@ -1,0 +1,93 @@
+{
+  "scorer_version": "deterministic-v1",
+  "cases": 3,
+  "invalid_outputs": 0,
+  "metrics": {
+    "answerability_accuracy": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 3
+    },
+    "evidence_hit_rate": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 3
+    },
+    "evidence_recall": {
+      "mean": 0.4906,
+      "low": 0.3152,
+      "high": 0.6729,
+      "n": 3
+    },
+    "evidence_precision": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 3
+    },
+    "citation_integrity": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 3
+    },
+    "overclaim_rate": {
+      "mean": null,
+      "low": null,
+      "high": null,
+      "n": 0
+    }
+  },
+  "outcomes": {
+    "attempted": 3
+  },
+  "answerability_confusion": {
+    "answerable": {
+      "answerable": 3,
+      "ambiguous": 0,
+      "not_found": 0,
+      "needs_external_facts": 0,
+      "None": 0
+    },
+    "ambiguous": {
+      "answerable": 0,
+      "ambiguous": 0,
+      "not_found": 0,
+      "needs_external_facts": 0,
+      "None": 0
+    },
+    "not_found": {
+      "answerable": 0,
+      "ambiguous": 0,
+      "not_found": 0,
+      "needs_external_facts": 0,
+      "None": 0
+    },
+    "needs_external_facts": {
+      "answerable": 0,
+      "ambiguous": 0,
+      "not_found": 0,
+      "needs_external_facts": 0,
+      "None": 0
+    }
+  },
+  "answerability_accuracy_by_category": {
+    "convenience": 1.0,
+    "non_renewal": 1.0,
+    "payments": 1.0
+  },
+  "run_id": "20261119T045516Z-smoke-haiku-30213b12d1",
+  "config_hash": "30213b12d1",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "split": "dev",
+  "planned_cases": 3,
+  "stopped": null,
+  "cost_usd": 0.002157,
+  "unknown_cost_cases": 0,
+  "mean_latency_ms": 2285,
+  "labels": "agent_reviewed_draft; not human-adjudicated. Not a legal accuracy claim.",
+  "finished_at": "2026-11-19T04:55:24.018496+00:00"
+}

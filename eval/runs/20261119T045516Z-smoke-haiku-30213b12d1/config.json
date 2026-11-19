@@ -1,0 +1,23 @@
+{
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "settings": {
+    "effort": "low",
+    "max_tokens": 16000
+  },
+  "prompt_version": "termination-qa-v1",
+  "prompt_hash": "883c067fc07a9a3af10b6168468e4600e36de5e705ddefc8de60f2a7be23a337",
+  "scorer_version": "deterministic-v1",
+  "split": "dev",
+  "corpus_version": "termination-corpus-v1-draft",
+  "case_ids": [
+    "centrack-01",
+    "centrack-02",
+    "centrack-03"
+  ],
+  "max_usd": 0.1,
+  "pricing_date": "2026-11-18",
+  "run_id": "20261119T045516Z-smoke-haiku-30213b12d1",
+  "config_hash": "30213b12d1",
+  "started_at": "2026-11-19T04:55:16.368033+00:00"
+}

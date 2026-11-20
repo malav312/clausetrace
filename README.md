@@ -92,6 +92,12 @@ Deterministic scorers: answerability accuracy and confusion matrix; abstention o
 
 Safeguards: one attempt per request with no automatic retries; a preflight cost bound per request and a hard `--max-usd` cap per run; no refusal fallback to a different model, so refusals count against the model under test; the corpus freeze lock is checked before every run; reserved-split runs require `--confirm-reserved` and are appended to `eval/reserved-runs.jsonl`. Labels are agent-reviewed drafts, so scores describe agreement with those drafts, not legal accuracy.
 
+### Evaluations view and CI
+
+The app's **Evaluations** tab (`GET /api/evals`) reads the committed run files. It shows the latest complete development run per model for the current prompt and scorer, each metric with its 95% interval, a per-question grid of which models matched the label, and every run's history. It needs no API key or CUAD download.
+
+`scripts/check_runs.py` checks committed runs: required files present, cases known, no unexpected (possibly text) fields in scores, summaries that recompute from their scores, and no committed `outputs.jsonl`. GitHub Actions (`.github/workflows/ci.yml`) runs the backend tests against a Postgres 18 service, this run check, a keyword-baseline drift check, and the frontend tests and build. CI never calls a model and holds no API keys; re-scoring from the response cache stays local because cached responses quote contract text.
+
 ### Label review
 
 ```bash

@@ -101,3 +101,11 @@ def test_original_download_is_scoped_to_its_bundle():
         assert 'attachment' in original.headers['content-disposition']
         assert original.headers['content-type']=='application/octet-stream'
         assert b'Customer may terminate' in original.content
+
+
+def test_evals_lists_committed_runs_without_contract_text():
+    with TestClient(app) as client:
+        body = client.get('/api/evals').json()
+    assert body['runs'] and all('scores' in r and 'metrics' in r for r in body['runs'])
+    assert {'question', 'answerability'} <= set(next(iter(body['cases'].values())))
+    assert all('quote' not in s for r in body['runs'] for s in r['scores'].values())

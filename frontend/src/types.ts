@@ -74,3 +74,52 @@ export interface Bundle extends BundleSummary {
   jobs: { id: string; kind: string; mode?: "extractive" | "model"; state: string; error: string | null }[];
   ai_attempts?: { job_id: string; state: string; metadata: Record<string, unknown>; error: string | null }[];
 }
+export interface Interval {
+  mean: number | null;
+  low: number | null;
+  high: number | null;
+  n: number;
+}
+export interface CaseScore {
+  gold_answerability: string;
+  pred_answerability: string | null;
+  answerability_exact: boolean;
+  outcome: string;
+  evidence_recall: number | null;
+  evidence_precision: number | null;
+  citation_integrity: number | null;
+}
+export interface EvalRun {
+  run_id: string;
+  model: string;
+  provider: string;
+  split: string;
+  effort: string | null;
+  prompt_version: string | null;
+  scorer_version: string | null;
+  corpus_version: string | null;
+  started_at: string | null;
+  cases: number;
+  planned_cases: number;
+  cost_usd: number | null;
+  mean_latency_ms: number | null;
+  metrics: Record<string, Interval>;
+  outcomes: Record<string, number>;
+  stopped: string | null;
+  current: boolean;
+  scores: Record<string, CaseScore>;
+}
+export interface EvalCase {
+  question: string;
+  category: string;
+  answerability: string;
+  family_id: string;
+  expected_answer: string;
+}
+export interface EvalOverview {
+  runs: EvalRun[];
+  cases: Record<string, EvalCase>;
+  prompt_version: string;
+  scorer_version: string;
+  labels: string;
+}

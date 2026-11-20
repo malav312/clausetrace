@@ -16,6 +16,7 @@ import {
   Upload,
   X,
   RefreshCw,
+  FlaskConical,
 } from "lucide-react";
 import { api, json } from "./api";
 import type { Bundle, BundleSummary, ReviewEvent } from "./types";
@@ -23,6 +24,7 @@ import { Findings } from "./components/Findings";
 import { Evidence } from "./components/Evidence";
 import { AIReviewControls } from "./components/AIReviewControls";
 import { Modal } from "./components/Modal";
+import { Evals } from "./components/Evals";
 
 export default function App() {
   const [bundles, setBundles] = useState<BundleSummary[]>([]);
@@ -259,6 +261,13 @@ export default function App() {
             <History size={17} />
             Decision history
           </button>
+          <button
+            className={view === "evals" ? "active" : ""}
+            onClick={() => setView("evals")}
+          >
+            <FlaskConical size={17} />
+            Evaluations
+          </button>
         </nav>
         <div className="reviews-nav">
           <div className="nav-label">
@@ -309,7 +318,9 @@ export default function App() {
                 ? "Contract review"
                 : view === "documents"
                   ? "Source library"
-                  : "Decision history"}
+                  : view === "evals"
+                    ? "Evaluations"
+                    : "Decision history"}
             </strong>
           </div>
           <div className="topbar-right">
@@ -322,6 +333,7 @@ export default function App() {
                 <option value="review">Review</option>
                 <option value="documents">Sources</option>
                 <option value="history">History</option>
+                <option value="evals">Evaluations</option>
               </select>
               <button className="btn" onClick={() => setModal("reviews")}>
                 Reviews
@@ -346,30 +358,36 @@ export default function App() {
                   ? "Termination review"
                   : view === "documents"
                     ? "Source library"
-                    : "Decision history"}
+                    : view === "evals"
+                      ? "Evaluations"
+                      : "Decision history"}
               </h1>
               <p>
                 {view === "review"
                   ? "Understand the right to exit. Follow every finding to its source."
                   : view === "documents"
                     ? "Original documents, extraction status, and traceable passages."
-                    : "Your review decisions, preserved alongside the original findings."}
+                    : view === "evals"
+                      ? "How models answer the frozen termination questions, scored against the draft labels."
+                      : "Your review decisions, preserved alongside the original findings."}
               </p>
             </div>
-            <div className="heading-actions">
-              <button
-                className="btn"
-                disabled={!bundle?.review}
-                onClick={exportReview}
-              >
-                <Download size={15} />
-                Export review
-              </button>
-              <button className="btn primary" onClick={() => setModal("new")}>
-                <Plus size={16} />
-                New review
-              </button>
-            </div>
+            {view !== "evals" ? (
+              <div className="heading-actions">
+                <button
+                  className="btn"
+                  disabled={!bundle?.review}
+                  onClick={exportReview}
+                >
+                  <Download size={15} />
+                  Export review
+                </button>
+                <button className="btn primary" onClick={() => setModal("new")}>
+                  <Plus size={16} />
+                  New review
+                </button>
+              </div>
+            ) : null}
           </div>
           {error ? (
             <div className="error-banner" role="alert">
@@ -385,7 +403,9 @@ export default function App() {
               </button>
             </div>
           ) : null}
-          {loading ? (
+          {view === "evals" ? (
+            <Evals />
+          ) : loading ? (
             <div className="loading">
               <LoaderCircle className="spin" />
               Loading your review…

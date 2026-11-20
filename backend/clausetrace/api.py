@@ -49,6 +49,16 @@ def capabilities():
     return {'ai':ai_review.capability()}
 
 
+@app.get('/api/evals')
+def evals():
+    """Committed eval runs (text-free scores) with case metadata; needs no database or CUAD download."""
+    import json
+    from .harness import runs
+    from .harness.runner import ROOT, RUNS_DIR
+    cases = json.loads((ROOT / 'eval/termination/cases.json').read_text())['cases']
+    return runs.overview(RUNS_DIR, cases)
+
+
 @app.get('/api/bundles')
 def bundles():
     with connect() as conn:

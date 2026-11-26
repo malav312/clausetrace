@@ -1,0 +1,108 @@
+{
+  "scorer_version": "deterministic-v2",
+  "cases": 20,
+  "invalid_outputs": 0,
+  "metrics": {
+    "answerability_accuracy": {
+      "mean": 0.9,
+      "low": 0.75,
+      "high": 1.0,
+      "n": 20
+    },
+    "evidence_hit_rate": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 16
+    },
+    "evidence_recall": {
+      "mean": 0.3509,
+      "low": 0.2496,
+      "high": 0.4587,
+      "n": 16
+    },
+    "evidence_precision": {
+      "mean": 0.9632,
+      "low": 0.9002,
+      "high": 1.0,
+      "n": 16
+    },
+    "citation_integrity": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 17
+    },
+    "citation_exact_rate": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 17
+    },
+    "overclaim_rate": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 4
+    }
+  },
+  "outcomes": {
+    "attempted": 14,
+    "correct_abstain": 4,
+    "false_abstain": 2
+  },
+  "answerability_confusion": {
+    "answerable": {
+      "answerable": 14,
+      "ambiguous": 0,
+      "not_found": 0,
+      "needs_external_facts": 0,
+      "None": 0
+    },
+    "ambiguous": {
+      "answerable": 0,
+      "ambiguous": 0,
+      "not_found": 2,
+      "needs_external_facts": 0,
+      "None": 0
+    },
+    "not_found": {
+      "answerable": 0,
+      "ambiguous": 0,
+      "not_found": 4,
+      "needs_external_facts": 0,
+      "None": 0
+    },
+    "needs_external_facts": {
+      "answerable": 0,
+      "ambiguous": 0,
+      "not_found": 0,
+      "needs_external_facts": 0,
+      "None": 0
+    }
+  },
+  "answerability_accuracy_by_category": {
+    "breach": 1.0,
+    "convenience": 1.0,
+    "force_majeure": 1.0,
+    "missing_information": 0.6667,
+    "non_renewal": 1.0,
+    "notice": 1.0,
+    "payments": 1.0,
+    "scope": 1.0,
+    "term": 1.0,
+    "transition": 1.0
+  },
+  "run_id": "20261126T020157Z-reserved-sonnet-e5bcaa5fa4",
+  "config_hash": "e5bcaa5fa4",
+  "provider": "anthropic",
+  "model": "claude-sonnet-5-5",
+  "split": "reserved",
+  "planned_cases": 20,
+  "stopped": null,
+  "cost_usd": 0.313206,
+  "unknown_cost_cases": 0,
+  "mean_latency_ms": 2740,
+  "labels": "agent_reviewed_draft; not human-adjudicated. Not a legal accuracy claim.",
+  "finished_at": "2026-11-26T02:02:52.800773+00:00"
+}

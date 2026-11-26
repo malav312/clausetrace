@@ -60,9 +60,12 @@ def main():
     provider = (providers.ReplayProvider(CACHE_DIR, live.name, live.model, live.settings)
                 if args.provider == "replay" else live)
 
-    out, summary = run_eval(manifest, cases, texts, provider, split=args.split, case_ids=args.cases,
-                            limit=args.limit, max_usd=args.max_usd, corpus_version=lock["version"],
-                            label=args.label)
+    try:
+        out, summary = run_eval(manifest, cases, texts, provider, split=args.split, case_ids=args.cases,
+                                limit=args.limit, max_usd=args.max_usd, corpus_version=lock["version"],
+                                label=args.label)
+    except ValueError as exc:
+        raise SystemExit(str(exc))
     m = summary["metrics"]
     print(f"\nRun {summary['run_id']}  ({summary['cases']}/{summary['planned_cases']} cases, "
           f"${summary['cost_usd']:.4f})")

@@ -1,0 +1,114 @@
+{
+  "scorer_version": "deterministic-v2",
+  "cases": 44,
+  "invalid_outputs": 0,
+  "metrics": {
+    "answerability_accuracy": {
+      "mean": 0.8864,
+      "low": 0.7727,
+      "high": 0.9773,
+      "n": 44
+    },
+    "evidence_hit_rate": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 42
+    },
+    "evidence_recall": {
+      "mean": 0.4857,
+      "low": 0.3796,
+      "high": 0.5964,
+      "n": 42
+    },
+    "evidence_precision": {
+      "mean": 0.9061,
+      "low": 0.8441,
+      "high": 0.9609,
+      "n": 42
+    },
+    "citation_integrity": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 43
+    },
+    "citation_exact_rate": {
+      "mean": 0.907,
+      "low": 0.814,
+      "high": 0.9767,
+      "n": 43
+    },
+    "overclaim_rate": {
+      "mean": 0.2857,
+      "low": 0.0,
+      "high": 0.5714,
+      "n": 7
+    }
+  },
+  "outcomes": {
+    "attempted": 36,
+    "correct_abstain": 5,
+    "false_abstain": 1,
+    "overclaim": 2
+  },
+  "answerability_confusion": {
+    "answerable": {
+      "answerable": 34,
+      "ambiguous": 1,
+      "not_found": 0,
+      "needs_external_facts": 1,
+      "None": 0
+    },
+    "ambiguous": {
+      "answerable": 1,
+      "ambiguous": 0,
+      "not_found": 0,
+      "needs_external_facts": 0,
+      "None": 0
+    },
+    "not_found": {
+      "answerable": 2,
+      "ambiguous": 0,
+      "not_found": 1,
+      "needs_external_facts": 0,
+      "None": 0
+    },
+    "needs_external_facts": {
+      "answerable": 0,
+      "ambiguous": 0,
+      "not_found": 0,
+      "needs_external_facts": 4,
+      "None": 0
+    }
+  },
+  "answerability_accuracy_by_category": {
+    "ambiguity": 0.0,
+    "amendment": 1.0,
+    "breach": 1.0,
+    "convenience": 1.0,
+    "external_facts": 1.0,
+    "force_majeure": 1.0,
+    "missing_information": 0.3333,
+    "non_renewal": 1.0,
+    "notice": 1.0,
+    "payments": 0.6667,
+    "renewal": 1.0,
+    "survival": 1.0,
+    "term": 1.0,
+    "transition": 1.0,
+    "triggers": 1.0
+  },
+  "run_id": "20261126T001626Z-dev-haiku-c2-ac76afe358",
+  "config_hash": "ac76afe358",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "split": "dev",
+  "planned_cases": 44,
+  "stopped": null,
+  "cost_usd": 0.045194,
+  "unknown_cost_cases": 0,
+  "mean_latency_ms": 2460,
+  "labels": "agent_reviewed_draft; not human-adjudicated. Not a legal accuracy claim.",
+  "finished_at": "2026-11-26T00:16:26.708689+00:00"
+}

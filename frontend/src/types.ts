@@ -107,6 +107,7 @@ export interface EvalRun {
   outcomes: Record<string, number>;
   stopped: string | null;
   current: boolean;
+  replay: boolean;
   scores: Record<string, CaseScore>;
 }
 export interface EvalCase {
@@ -115,11 +116,13 @@ export interface EvalCase {
   answerability: string;
   family_id: string;
   expected_answer: string;
+  review_status: string | null;
 }
 export interface EvalOverview {
   runs: EvalRun[];
   cases: Record<string, EvalCase>;
   prompt_version: string;
   scorer_version: string;
+  corpus_version: string | null;
   labels: string;
 }

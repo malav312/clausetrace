@@ -20,8 +20,28 @@ NOTE_LIMIT = 2000
 LOW_RECALL = 0.15
 
 
+# What a reviewer actually judged. Review metadata (review_status, label_origin) is excluded so that
+# promoting a case to human_reviewed does not mark the decision that promoted it stale.
+LABEL_FIELDS = ("id", "family_id", "document_ids", "category", "question", "answerability",
+                "expected_answer", "evidence", "must_not_claim")
+
+
 def case_hash(case: dict) -> str:
-    return hashlib.sha256(json.dumps(case, sort_keys=True).encode()).hexdigest()[:16]
+    content = {k: case[k] for k in LABEL_FIELDS}
+    return hashlib.sha256(json.dumps(content, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def confirms(decision: dict | None, case: dict) -> bool:
+    """True if a current (not stale) decision accepts the label, evidence span and expected answer as they are."""
+    return bool(decision and decision["case_hash"] == case_hash(case)
+                and decision["label"]["verdict"] == "confirm"
+                and decision["evidence"] == "ok" and decision["expected_answer"] == "ok")
+
+
+def review_statuses(cases: list[dict], decisions: dict) -> dict:
+    """case_id -> the review_status the adjudication log supports."""
+    return {c["id"]: "human_reviewed" if confirms(decisions.get(c["id"]), c) else "agent_reviewed_draft"
+            for c in cases}
 
 
 def latest_runs(runs_dir: Path, split: str = "dev", prompt_version: str = qa.PROMPT_VERSION) -> list[dict]:

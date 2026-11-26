@@ -22,7 +22,7 @@ def main():
     if problems:
         print("\n".join(problems))
         raise SystemExit(f"{len(problems)} problem(s) in {len(loaded)} run(s).")
-    current = runs.current_run_ids(loaded)
+    current = runs.current_run_ids(loaded, version)
     print(f"{len(loaded)} run(s) OK; current comparison set: {', '.join(sorted(current)) or 'none'}")
 
 

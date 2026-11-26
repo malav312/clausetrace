@@ -46,6 +46,8 @@ jobs:
         run: ../.venv/bin/pytest -q
       - name: Committed eval runs are consistent and text-free
         run: .venv/bin/python scripts/check_runs.py
+      - name: Corpus review statuses match the adjudication log
+        run: .venv/bin/python scripts/version_corpus.py --check
       - name: Keyword baseline report is up to date
         run: |
           .venv/bin/python scripts/evaluate.py > /dev/null

@@ -31,24 +31,33 @@ def load_runs(runs_dir: Path) -> list[dict]:
     return runs
 
 
-def current_run_ids(runs: list[dict]) -> set[str]:
-    """Latest complete, non-replay dev run per model on the current prompt and scorer versions."""
-    latest = {}
+def is_replay(run: dict) -> bool:
+    """A re-score from the response cache: every case was served from cache, so it cost nothing."""
+    return bool(run["scores"]) and all(r.get("cached") for r in run["scores"])
+
+
+def current_run_ids(runs: list[dict], corpus_version: str | None = None) -> set[str]:
+    """Per model, the latest complete dev run on the current prompt and scorer, preferring runs scored
+    against the current corpus version. A replay counts: it re-scores the same answers on newer labels."""
+    best = {}
     for run in runs:
         c, s = run["config"], run["summary"]
-        if (c.get("split") == "dev" and c.get("provider") != "replay" and not s.get("stopped")
+        if (c.get("split") == "dev" and not s.get("stopped")
                 and c.get("prompt_version") == qa.PROMPT_VERSION
                 and s.get("scorer_version") == scorers.SCORER_VERSION
                 and s.get("cases") == s.get("planned_cases") and s.get("cases", 0) > 3):
-            latest[c["model"]] = c["run_id"]
-    return set(latest.values())
+            rank = (c.get("corpus_version") == corpus_version, c.get("started_at") or "", c["run_id"])
+            if c["model"] not in best or rank > best[c["model"]][0]:
+                best[c["model"]] = (rank, c["run_id"])
+    return {run_id for _, run_id in best.values()}
 
 
-def overview(runs_dir: Path, cases: list[dict]) -> dict:
+def overview(runs_dir: Path, cases: list[dict], corpus_version: str | None = None) -> dict:
     """API payload for the Evals view: run summaries, per-case scores and case metadata."""
     runs = load_runs(runs_dir)
-    current = current_run_ids(runs)
-    case_meta = {c["id"]: {k: c[k] for k in ("question", "category", "answerability", "family_id", "expected_answer")}
+    current = current_run_ids(runs, corpus_version)
+    case_meta = {c["id"]: {k: c.get(k) for k in ("question", "category", "answerability", "family_id",
+                                                 "expected_answer", "review_status")}
                  for c in cases}
     out = []
     for run in runs:
@@ -60,12 +69,13 @@ def overview(runs_dir: Path, cases: list[dict]) -> dict:
             "started_at": c.get("started_at"), "cases": s.get("cases"), "planned_cases": s.get("planned_cases"),
             "cost_usd": s.get("cost_usd"), "mean_latency_ms": s.get("mean_latency_ms"),
             "metrics": s.get("metrics", {}), "outcomes": s.get("outcomes", {}), "stopped": s.get("stopped"),
-            "current": c["run_id"] in current,
+            "current": c["run_id"] in current, "replay": is_replay(run),
             "scores": {r["case_id"]: {k: r.get(k) for k in SCORE_FIELDS if k != "case_id"} for r in run["scores"]}})
     out.sort(key=lambda r: r["started_at"] or "", reverse=True)
     return {"runs": out, "cases": case_meta, "prompt_version": qa.PROMPT_VERSION,
-            "scorer_version": scorers.SCORER_VERSION,
-            "labels": "agent_reviewed_draft; scores measure agreement with draft labels, not legal accuracy."}
+            "scorer_version": scorers.SCORER_VERSION, "corpus_version": corpus_version,
+            "labels": "Scores measure agreement with the corpus labels, not legal accuracy. Human-reviewed "
+                      "labels were confirmed by one reviewer; the rest are agent-reviewed drafts."}
 
 
 def check_runs(runs_dir: Path, cases: list[dict], corpus_version: str) -> list[str]:

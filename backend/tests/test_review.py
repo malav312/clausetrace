@@ -88,6 +88,7 @@ def test_decision_round_trip_and_staleness(tmp_path):
     cases[0]["expected_answer"] = "Edited."
     q1 = next(c for c in review.build_state(manifest, cases, [], path)["cases"] if c["id"] == "q1")
     assert q1["stale"] is True
+    assert q1["changed"] == ["expected answer"]
 
 
 @pytest.mark.parametrize("over,error", [

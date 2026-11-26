@@ -97,6 +97,7 @@
   #status { color: var(--ink-2); }
   #status.error { color: var(--bad); }
   .stale { color: var(--bad); }
+  .gold-count { background: var(--wash); padding: 0 5px; margin-right: 6px; border-radius: 3px; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -166,7 +167,7 @@ function renderQueue() {
   document.getElementById("progress").textContent = `${done} / ${state.cases.length} reviewed`;
   const list = document.getElementById("cases");
   list.replaceChildren(...visibleCases().map((c) => {
-    const glyph = c.stale ? h("span", { class: "glyph stale", title: "Label changed since review" }, "◐")
+    const glyph = c.stale ? h("span", { class: "glyph stale", title: "Changed since your review" }, "◐")
       : c.decision ? h("span", { class: "glyph", style: "color:var(--ok)", title: "Reviewed" }, "●")
       : h("span", { class: "glyph meta", title: "Not reviewed" }, "○");
     return h("li", {}, h("button", { "aria-current": String(c.id === current?.id), onclick: () => select(c.id) },
@@ -192,7 +193,9 @@ async function renderDoc(scroll) {
   const c = current;
   document.getElementById("tabs").replaceChildren(...c.documents.map((d) =>
     h("button", { role: "tab", "aria-selected": String(d.id === docId), title: d.title,
-                  onclick: () => { docId = d.id; renderDoc(true); } }, `${label(d.role)} · ${d.title}`)));
+                  onclick: () => { docId = d.id; renderDoc(true); } },
+      (() => { const n = c.evidence.filter((e) => e.document_id === d.id).length;
+               return [n ? h("span", { class: "gold-count" }, `${n} gold`) : "", `${label(d.role)} · ${d.title}`]; })())));
   const legend = [h("span", {}, h("span", { class: "swatch", style: "background:var(--wash)" }), " gold evidence")];
   for (const a of c.answers) {
     const color = modelColor(a.model);
@@ -276,7 +279,9 @@ function renderPanel() {
     h("div", { class: "row meta" }, h("span", { class: "mono" }, c.id), "·", c.family_label, "·", h("span", { class: "caps" }, label(c.category))),
     h("h2", {}, c.question),
     c.reasons.map((r) => h("div", { class: "reason" }, "⚑ ", r)),
-    c.stale ? h("div", { class: "stale" }, "The label changed after your last review. Review it again.") : "",
+    c.stale ? h("div", { class: "stale" }, c.changed.includes("unknown")
+      ? "This case changed after your last review. Review it again."
+      : `Changed since your last review: ${c.changed.join(", ")}. Everything else is as you saw it.`) : "",
     h("h3", { class: "caps" }, "draft label"),
     h("div", { class: "row" }, h("span", { class: "verdict" }, label(c.answerability)),
       h("button", { class: "cite", type: "button", style: "border:0;background:none;color:var(--accent);cursor:pointer;text-decoration:underline",

@@ -31,6 +31,26 @@ def case_hash(case: dict) -> str:
     return hashlib.sha256(json.dumps(content, sort_keys=True).encode()).hexdigest()[:16]
 
 
+def field_hashes(case: dict) -> dict:
+    """Per-field fingerprints, so the page can say which part of a case changed since a review."""
+    return {k: hashlib.sha256(json.dumps(case[k], sort_keys=True).encode()).hexdigest()[:12] for k in LABEL_FIELDS}
+
+
+FIELD_NAMES = {"question": "question", "document_ids": "supplied documents", "answerability": "answerability label",
+               "expected_answer": "expected answer", "evidence": "gold evidence span",
+               "must_not_claim": "must-not-claim list", "category": "category", "family_id": "family", "id": "id"}
+
+
+def changed_fields(decision: dict | None, case: dict) -> list[str]:
+    if not decision or decision["case_hash"] == case_hash(case):
+        return []
+    before = decision.get("field_hashes")
+    if not before:
+        return ["unknown"]
+    now = field_hashes(case)
+    return [FIELD_NAMES[k] for k in LABEL_FIELDS if before.get(k) != now[k]]
+
+
 def confirms(decision: dict | None, case: dict) -> bool:
     """True if a current (not stale) decision accepts the label, evidence span and expected answer as they are."""
     return bool(decision and decision["case_hash"] == case_hash(case)
@@ -105,7 +125,8 @@ def build_state(manifest: dict, cases: list[dict], runs: list[dict], decisions_p
             "hash": case_hash(case), "answers": model_answers,
             "priority": 2 * disagreements + (1 if "every model" in " ".join(reasons) else 0),
             "reasons": reasons, "decision": decision,
-            "stale": bool(decision and decision["case_hash"] != case_hash(case))})
+            "stale": bool(decision and decision["case_hash"] != case_hash(case)),
+            "changed": changed_fields(decision, case)})
     rows.sort(key=lambda r: (-r["priority"], r["id"]))
     return {"split": split, "runs": [{"run_id": r["run_id"], "model": r["model"]} for r in runs],
             "cases": rows, "prompt_version": qa.PROMPT_VERSION}
@@ -150,7 +171,8 @@ def validate_decision(payload: dict, cases_by_id: dict, answer_keys: dict) -> di
     note = payload.get("note") or ""
     if not isinstance(note, str) or len(note) > NOTE_LIMIT:
         raise ValueError(f"Note must be text under {NOTE_LIMIT} characters.")
-    return {"case_id": case["id"], "case_hash": case_hash(case), "gold_answerability": case["answerability"],
+    return {"case_id": case["id"], "case_hash": case_hash(case), "field_hashes": field_hashes(case),
+            "gold_answerability": case["answerability"],
             "label": {"verdict": label["verdict"], "answerability": proposed},
             "evidence": payload["evidence"], "expected_answer": payload["expected_answer"],
             "grades": grades, "note": note.strip(), "at": datetime.now(timezone.utc).isoformat()}

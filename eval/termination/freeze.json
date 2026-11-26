@@ -1,9 +1,9 @@
 {
-  "version": "termination-corpus-v2-draft",
-  "status": "22 labels confirmed by one human reviewer; 42 remain agent-reviewed drafts. Not a legal accuracy benchmark.",
+  "version": "termination-corpus-v3-draft",
+  "status": "37 labels confirmed by one human reviewer; 27 remain agent-reviewed drafts. Not a legal accuracy benchmark.",
   "files": {
-    "data/curated/manifest.json": "48dca91f6870118202160ce66aa01f57d14376d0ca46aff15b741f8908077943",
-    "eval/termination/cases.json": "3c9f5b19c4a8621c491923a1dab6ea8025080e598e7b96ee9c410196211cea34"
+    "data/curated/manifest.json": "f963d5afc22bd949d71762c8ca4d05365b4d3d5274ebf0dcbe515ebd0d48890c",
+    "eval/termination/cases.json": "9a2cd99899a3ccccada42390fe1f3526b2441bb071508226805667f898b3dec7"
   },
   "history": [
     {
@@ -17,6 +17,15 @@
       "review_status": {
         "human_reviewed": 22,
         "agent_reviewed_draft": 42
+      }
+    },
+    {
+      "version": "termination-corpus-v3-draft",
+      "date": "2026-11-25",
+      "note": "Second review pass confirmed 37 of 44 development cases in full (label, evidence span, expected answer). Applied the remaining span verdicts: extended corio-03, webhelp-03 and americas-04 by the next sentence; narrowed kubient-01, solutions-01, federated-03 and federated-02 (agent-drafted, pending reviewer confirmation). Reserved split unchanged.",
+      "review_status": {
+        "human_reviewed": 37,
+        "agent_reviewed_draft": 27
       }
     }
   ]

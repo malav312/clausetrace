@@ -1,6 +1,6 @@
 {
-  "version": "termination-corpus-v2-draft",
-  "status": "22 labels confirmed by one human reviewer; 42 remain agent-reviewed drafts. Not a legal accuracy benchmark.",
+  "version": "termination-corpus-v3-draft",
+  "status": "37 labels confirmed by one human reviewer; 27 remain agent-reviewed drafts. Not a legal accuracy benchmark.",
   "cases": [
     {
       "id": "centrack-01",
@@ -208,7 +208,7 @@
       "must_not_claim": [
         "Any breach permits immediate termination."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -256,7 +256,7 @@
       "must_not_claim": [
         "Confidential information may always be destroyed without authorization."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -304,7 +304,7 @@
       "must_not_claim": [
         "Either party has a general 30-day mid-term convenience right."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -328,7 +328,7 @@
       "must_not_claim": [
         "The cure period begins without written notice."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -345,8 +345,8 @@
         {
           "document_id": "cuad-031",
           "start": 36992,
-          "end": 37276,
-          "sha256": "2d558cbce3d9795f02a0539851395078630cf72c78ed896a4c493ac99b07d87c"
+          "end": 37577,
+          "sha256": "4253bb226f087dd7d3f5b2a6155f743a16ed1df7d99d2190eee02d06486ed8b5"
         }
       ],
       "must_not_claim": [
@@ -376,7 +376,7 @@
       "must_not_claim": [
         "Post-termination support is unconditional and free."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -688,7 +688,7 @@
       "must_not_claim": [
         "This is an unconditional mid-term convenience right."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -729,8 +729,8 @@
         {
           "document_id": "cuad-081",
           "start": 15790,
-          "end": 15926,
-          "sha256": "01c64a2d1400ec8fb13e8c570b78e2c0c0ec6d26b55cdd5cbe800f5422edab6c"
+          "end": 16106,
+          "sha256": "f821871f9d9ae1a9082a4d88b9413b185b72112c7c0273c54056f9f5a423549a"
         }
       ],
       "must_not_claim": [
@@ -930,8 +930,8 @@
         {
           "document_id": "cuad-157",
           "start": 5093,
-          "end": 5646,
-          "sha256": "09bfa66b25556bb7f987fe768f5acc336d22365e3c0520094ca9cc69ccf5b77d"
+          "end": 6036,
+          "sha256": "279e713f0325617daeb2b46a6c6bd30aae26a7c0a31946e9ce0b6c0b746b3265"
         }
       ],
       "must_not_claim": [
@@ -963,7 +963,7 @@
       "must_not_claim": [
         "Every account is governed solely by section 5(a)."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -981,15 +981,21 @@
       "evidence": [
         {
           "document_id": "cuad-160",
-          "start": 5014,
-          "end": 6836,
-          "sha256": "9cc777416547326760ff922889afab214b572e6cf4c3f09e46b2926780d2ff47"
+          "start": 5044,
+          "end": 5346,
+          "sha256": "0ad896f55a67f79ae0dd75e7e305fec8398f756f8f0e4e154c8dbc586ae0ff76"
         },
         {
           "document_id": "cuad-285",
-          "start": 1708,
-          "end": 3498,
-          "sha256": "4056744069c43779cfcd78578be02683ee61262a69aeccd84776b113b28bff49"
+          "start": 1757,
+          "end": 2031,
+          "sha256": "dffff4278ea57be5af4bdb601ebc292fd843f5dd5bbbb7c3b333fbcdae19ca02"
+        },
+        {
+          "document_id": "cuad-285",
+          "start": 2815,
+          "end": 3155,
+          "sha256": "0d130427402453021c01d3f7ef5e3e9ccd58128575f93d2665f3ef12ce6ccb5b"
         }
       ],
       "must_not_claim": [
@@ -1011,12 +1017,6 @@
       "answerability": "answerable",
       "expected_answer": "Yes, within its stated scope: accounts whose investment strategy includes equity securities, equity derivatives or related equity investments. The amendment adds categories 3, 4 and 5 and treats those services for registered investment company accounts as investment advisory services for section 5(b). Apply the base section conditions; other accounts remain unchanged by this amendment.",
       "evidence": [
-        {
-          "document_id": "cuad-160",
-          "start": 5352,
-          "end": 5768,
-          "sha256": "5e8d2c494a13ad4a8a136a451c40836ac8c9af1fbebb161607154d9ab612594c"
-        },
         {
           "document_id": "cuad-058",
           "start": 3715,
@@ -1060,7 +1060,7 @@
       "must_not_claim": [
         "The rule applies to every service and account without qualification."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -1110,7 +1110,7 @@
         "Every account is a registered investment company receiving the specified services.",
         "Registration alone proves the 2016 amendment applies."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -1127,15 +1127,15 @@
       "evidence": [
         {
           "document_id": "cuad-210",
-          "start": 3867,
-          "end": 5932,
-          "sha256": "c098ec5aec5309cafe3a2786e2e1e85fd7694e1fd09d631ac15b214a4b35500d"
+          "start": 4211,
+          "end": 4472,
+          "sha256": "a331d0741952c6054b30d3e3330c80b094c609665241abdf6fa935e871a9afe3"
         }
       ],
       "must_not_claim": [
         "90 days notice permits unconditional exit during the first year."
       ],
-      "review_status": "human_reviewed",
+      "review_status": "agent_reviewed_draft",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -1185,7 +1185,7 @@
       "must_not_claim": [
         "The fee rule has no breach exception."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -1216,7 +1216,7 @@
       "must_not_claim": [
         "The later exhibit globally replaces the MSA."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -1258,7 +1258,7 @@
       "must_not_claim": [
         "Exhibit B itself specifies 90 days."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -1274,9 +1274,9 @@
       "evidence": [
         {
           "document_id": "cuad-309",
-          "start": 5139,
+          "start": 5220,
           "end": 5557,
-          "sha256": "042dd61fb1b03f9160599b3833b6e666de1baffcab3949e23ee2fef236dd07c8"
+          "sha256": "f6412f145e265abda8ef8ee2f73b81191160b9f0e4dd769555791a04392dca56"
         },
         {
           "document_id": "cuad-309",
@@ -1312,7 +1312,7 @@
       "must_not_claim": [
         "The threshold is 10 calendar days or mere inconvenience."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -1336,7 +1336,7 @@
       "must_not_claim": [
         "Either party may always exit mid-term on 30 days notice."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -1366,7 +1366,7 @@
       "must_not_claim": [
         "The clause proves the counterparty is financially distressed."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -1534,7 +1534,7 @@
       "must_not_claim": [
         "Mailed notice is always effective five days after posting."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {

@@ -56,7 +56,8 @@ def evals():
     from .harness import runs
     from .harness.runner import ROOT, RUNS_DIR
     cases = json.loads((ROOT / 'eval/termination/cases.json').read_text())['cases']
-    return runs.overview(RUNS_DIR, cases)
+    version = json.loads((ROOT / 'eval/termination/freeze.json').read_text())['version']
+    return runs.overview(RUNS_DIR, cases, version)
 
 
 @app.get('/api/bundles')

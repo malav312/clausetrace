@@ -51,10 +51,12 @@ export function Evals() {
     () => (data?.runs.filter((r) => r.current) ?? []).sort((a, b) => (a.cost_usd ?? 0) - (b.cost_usd ?? 0)),
     [data],
   );
-  const caseIds = useMemo(() => {
-    const ids = [...new Set(current.flatMap((r) => Object.keys(r.scores)))];
-    return ids.filter((id) => !missesOnly || current.some((r) => r.scores[id] && !r.scores[id].answerability_exact));
-  }, [current, missesOnly]);
+  const devIds = useMemo(() => [...new Set(current.flatMap((r) => Object.keys(r.scores)))], [current]);
+  const caseIds = useMemo(
+    () => devIds.filter((id) => !missesOnly || current.some((r) => r.scores[id] && !r.scores[id].answerability_exact)),
+    [devIds, current, missesOnly],
+  );
+  const reviewed = devIds.filter((id) => data?.cases[id]?.review_status === "human_reviewed").length;
 
   if (error)
     return (
@@ -74,8 +76,9 @@ export function Evals() {
   return (
     <div className="ev">
       <p className="ev-caveat">
-        <AlertTriangle size={14} /> Scores measure agreement with agent-drafted labels on the development split,
-        not legal accuracy. Ranges are bootstrap 95% intervals.
+        <AlertTriangle size={14} /> Scores measure agreement with the corpus labels on the development split, not
+        legal accuracy. {reviewed} of {devIds.length} of these labels are confirmed by one human reviewer; the rest
+        are agent drafts. Ranges are bootstrap 95% intervals.
       </p>
 
       <section className="ev-section">
@@ -83,8 +86,8 @@ export function Evals() {
           <h2>Model comparison</h2>
         </div>
         <p className="ev-muted">
-          Latest complete development run per model · prompt <code>{data.prompt_version}</code> · scorer{" "}
-          <code>{data.scorer_version}</code>
+          Latest complete development run per model · corpus <code>{data.corpus_version}</code> · prompt{" "}
+          <code>{data.prompt_version}</code> · scorer <code>{data.scorer_version}</code>
         </p>
         {current.length ? (
           <div className="ev-scroll">
@@ -175,7 +178,10 @@ export function Evals() {
                             <span>{c?.question}</span>
                           </button>
                         </th>
-                        <td className="ev-label">{label(c?.answerability ?? null)}</td>
+                        <td className="ev-label">
+                          {label(c?.answerability ?? null)}
+                          {c?.review_status === "human_reviewed" ? <small>human reviewed</small> : null}
+                        </td>
                         {current.map((r) => {
                           const s = r.scores[id];
                           if (!s) return <td key={r.run_id} className="ev-muted">—</td>;
@@ -227,6 +233,7 @@ export function Evals() {
               <tr>
                 <th scope="col">Run</th>
                 <th scope="col">Model</th>
+                <th scope="col">Corpus</th>
                 <th scope="col">Prompt</th>
                 <th scope="col">Scorer</th>
                 <th scope="col">Questions</th>
@@ -240,9 +247,10 @@ export function Evals() {
                   <td>
                     <code>{r.run_id}</code>
                     {r.current ? <span className="ev-tag">compared</span> : null}
-                    {r.provider === "replay" ? <span className="ev-tag muted">replay</span> : null}
+                    {r.replay ? <span className="ev-tag muted">re-score</span> : null}
                   </td>
                   <td>{modelName(r.model)}</td>
+                  <td><code>{r.corpus_version?.replace("termination-corpus-", "")}</code></td>
                   <td><code>{r.prompt_version}</code></td>
                   <td><code>{r.scorer_version}</code></td>
                   <td className="ev-num">
@@ -250,7 +258,7 @@ export function Evals() {
                     {r.cases !== r.planned_cases ? ` of ${r.planned_cases}` : ""}
                   </td>
                   <td className="ev-num">{fmt(r.metrics.answerability_accuracy?.mean)}</td>
-                  <td className="ev-num">{r.provider === "replay" ? "free" : `$${fmt(r.cost_usd, 4)}`}</td>
+                  <td className="ev-num">{r.replay ? "free" : `$${fmt(r.cost_usd, 4)}`}</td>
                 </tr>
               ))}
             </tbody>

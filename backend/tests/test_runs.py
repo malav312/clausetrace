@@ -83,3 +83,23 @@ def test_label_changes_in_a_new_corpus_version_do_not_fail_old_runs(tmp_path):
     out, cases = make_run(tmp_path)
     cases[0]["answerability"] = "not_found"
     assert runs.check_runs(tmp_path, cases, "v2") == []
+
+
+def test_current_set_prefers_the_current_corpus_and_counts_cache_rescores(tmp_path):
+    old, _ = make_run(tmp_path, corpus_version="v1")
+    new, cases = make_run(tmp_path, corpus_version="v2")
+    edit_scores(new / "scores.jsonl", lambda rows: [r.update(cached=True) for r in rows])
+    loaded = runs.load_runs(tmp_path)
+    assert runs.current_run_ids(loaded, "v2") == {new.name}
+    assert runs.current_run_ids(loaded, "v1") == {old.name}
+    view = {r["run_id"]: r for r in runs.overview(tmp_path, cases, "v2")["runs"]}
+    assert view[new.name]["replay"] is True and view[old.name]["replay"] is False
+
+
+def test_replay_with_mismatched_settings_refuses_before_writing_a_run(tmp_path):
+    from clausetrace.harness.providers import ReplayProvider
+    manifest, cases, texts = corpus()
+    replay = ReplayProvider(tmp_path / "cache", "anthropic", "claude-sonnet-5-5", {"effort": "medium"})
+    with pytest.raises(ValueError, match="no recorded response for 5 of 5"):
+        runner.run_eval(manifest, cases, texts, replay, runs_dir=tmp_path / "runs", log=lambda *_: None)
+    assert not (tmp_path / "runs").exists()

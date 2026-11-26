@@ -107,6 +107,23 @@ def test_invalid_decisions_rejected(tmp_path, over, error):
         review.validate_decision(valid_payload(**over), {c["id"]: c for c in cases}, keys_for(state))
 
 
+def test_promotion_needs_a_current_confirmation_of_label_span_and_answer(tmp_path):
+    manifest, cases, _ = corpus()
+    write_run(tmp_path, "run", "m-sonnet", [("q1", "answerable", True, 1.0)])
+    path = tmp_path / "d.jsonl"
+    keys = keys_for(review.build_state(manifest, cases, review.latest_runs(tmp_path), path))
+    by_id = {c["id"]: c for c in cases}
+    review.append_decision(path, review.validate_decision(valid_payload(), by_id, keys))  # evidence too_broad
+    assert review.review_statuses(cases, review.latest_decisions(path))["q1"] == "agent_reviewed_draft"
+    review.append_decision(path, review.validate_decision(valid_payload(evidence="ok"), by_id, keys))
+    statuses = review.review_statuses(cases, review.latest_decisions(path))
+    assert statuses == {"q1": "human_reviewed", "q2": "agent_reviewed_draft", "r1": "agent_reviewed_draft"}
+    cases[0]["review_status"] = "human_reviewed"  # promotion itself does not make the decision stale
+    assert review.review_statuses(cases, review.latest_decisions(path))["q1"] == "human_reviewed"
+    cases[0]["evidence"] = [{"document_id": "d1", "start": 0, "end": 20}]  # a span edit does
+    assert review.review_statuses(cases, review.latest_decisions(path))["q1"] == "agent_reviewed_draft"
+
+
 # --- server -----------------------------------------------------------------------
 
 def load_script():

@@ -16,13 +16,13 @@ const run = (model: string, cost: number, scores: EvalRun["scores"], current = t
   run_id: `run-${model}`, model, provider: "anthropic", split: "dev", effort: "low",
   prompt_version: "termination-qa-v2", scorer_version: "deterministic-v2", corpus_version: "v1",
   started_at: "2026-11-19T05:00:00Z", cases: 2, planned_cases: 2, cost_usd: cost, mean_latency_ms: 2900,
-  metrics: { answerability_accuracy: ci(cost > 1 ? 1 : 0.5) }, outcomes: {}, stopped: null, current, scores,
+  metrics: { answerability_accuracy: ci(cost > 1 ? 1 : 0.5) }, outcomes: {}, stopped: null, current, replay: false, scores,
 });
 const overview: EvalOverview = {
-  prompt_version: "termination-qa-v2", scorer_version: "deterministic-v2", labels: "draft",
+  prompt_version: "termination-qa-v2", scorer_version: "deterministic-v2", corpus_version: "termination-corpus-v2", labels: "draft",
   cases: {
-    q1: { question: "Who may terminate?", category: "convenience", answerability: "answerable", family_id: "f", expected_answer: "Either party." },
-    q2: { question: "Is a cure period stated?", category: "cure", answerability: "answerable", family_id: "f", expected_answer: "Yes." },
+    q1: { question: "Who may terminate?", category: "convenience", answerability: "answerable", family_id: "f", expected_answer: "Either party.", review_status: "human_reviewed" },
+    q2: { question: "Is a cure period stated?", category: "cure", answerability: "answerable", family_id: "f", expected_answer: "Yes.", review_status: "agent_reviewed_draft" },
   },
   runs: [
     run("claude-opus-5-5", 1.75, { q1: score("answerable"), q2: score("answerable") }),
@@ -49,6 +49,8 @@ it("compares current runs cheapest first and lists only missed questions by defa
   await user.click(screen.getByRole("button", { name: /Is a cure period stated/ }));
   expect(screen.getByText("Yes.")).toBeInTheDocument();
   expect(screen.getAllByText("compared")).toHaveLength(2);
+  expect(screen.getByText(/1 of 2 of these labels are confirmed by one human reviewer/)).toBeInTheDocument();
+  expect(screen.getAllByText("human reviewed")).toHaveLength(1);
 });
 
 it("shows the API error", async () => {

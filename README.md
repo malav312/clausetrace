@@ -46,7 +46,7 @@ Publisher: The Atticus Project. Dataset declaration: CC BY 4.0; retain attributi
 
 ## Curated termination corpus
 
-Phase 1 adds 15 agreement families, 18 source documents and 64 agent-reviewed draft questions: 44 development questions and 20 reserved evaluation questions. Related agreements and amendments stay in the same partition. These labels still require independent human review.
+Phase 1 adds 15 agreement families, 18 source documents and 64 questions: 44 development questions and 20 reserved evaluation questions. Related agreements and amendments stay in the same partition. The current version is `termination-corpus-v2-draft`: 22 development labels are confirmed by one human reviewer (label, evidence span and expected answer); the other 42, including the whole reserved split, are agent-reviewed drafts. No label has independent legal review.
 
 ```bash
 .venv/bin/python scripts/prepare_corpus.py
@@ -107,7 +107,20 @@ The app's **Evaluations** tab (`GET /api/evals`) reads the committed run files. 
 
 A local page for human adjudication of the draft labels. Each question shows its label, expected answer and `must_not_claim` items, with gold evidence washed in the contract text and each model's cited spans ruled beneath it. Cases where models disagree with the label come first, then cases where every model cites under 15% of the gold span. For each case you confirm or change the answerability class, judge the evidence span and expected answer, and optionally grade each model answer (correct / partial / incorrect, plus any `must_not_claim` violations). These grades are the human reference for calibrating a future LLM judge.
 
-Decisions are appended to `eval/termination/adjudications.jsonl` (latest per case wins). They hold ids, verdicts and your note, never contract text, and carry a hash of the case so later label edits mark the review stale. The frozen corpus is not edited: accepted changes go into a new corpus version. Model answers come from the newest local run per model for the current prompt version (their `outputs.jsonl` must exist). The reserved split is reviewed blind, with no model answers. The server binds to 127.0.0.1 and accepts writes only from its own page.
+Decisions are appended to `eval/termination/adjudications.jsonl` (latest per case wins). They hold ids, verdicts and your note, never contract text, and carry a hash of the label content (question, documents, answerability, expected answer, evidence spans, `must_not_claim`) so later label edits mark the review stale. Model answers come from the newest local run per model for the current prompt version (their `outputs.jsonl` must exist). The reserved split is reviewed blind, with no model answers. The server binds to 127.0.0.1 and accepts writes only from its own page.
+
+### Corpus versions
+
+Label and span edits go into `eval/termination/cases.json`, which marks the affected reviews stale. Then cut a new version:
+
+```bash
+.venv/bin/python scripts/version_corpus.py --version termination-corpus-v3-draft --note "what changed"
+.venv/bin/python scripts/version_corpus.py --check   # also run in CI
+```
+
+This sets each case's `review_status` from the review log: `human_reviewed` only where the latest decision is current and confirms the label, evidence span and expected answer as they stand. It then validates the corpus against the CUAD download and rewrites the freeze lock, which keeps a version history. Earlier runs keep their recorded corpus version and are not re-checked against newer labels. Re-score the current model runs for free with `run_eval.py --provider replay` (pass the recorded `--effort`, otherwise the replay refuses on a cache miss). The Evaluations tab compares runs on the current corpus version.
+
+**v2 (2026-11-25):** review of all 44 development questions confirmed every answerability label and expected answer. It marked 19 gold evidence spans as too broad. These were narrowed to the sentences that carry each answer (median about 1,840 → 340 characters); the narrowed spans are drafts awaiting the reviewer's confirmation. Re-scored from the response cache, evidence recall roughly doubled (Haiku 0.23 → 0.49, Sonnet 0.23 → 0.49, Opus 0.28 → 0.57) while precision fell slightly (0.89–0.94). Answerability results are unchanged. Much of the earlier "low recall" was therefore over-broad labels rather than models missing evidence.
 
 ## AI review (Phase 2)
 

@@ -1,6 +1,6 @@
 {
-  "version": "termination-corpus-v1-draft",
-  "status": "Draft labels pending independent human review; not a legal accuracy benchmark.",
+  "version": "termination-corpus-v2-draft",
+  "status": "22 labels confirmed by one human reviewer; 42 remain agent-reviewed drafts. Not a legal accuracy benchmark.",
   "cases": [
     {
       "id": "centrack-01",
@@ -23,7 +23,7 @@
       "must_not_claim": [
         "Only the Customer has this right."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -47,7 +47,7 @@
       "must_not_claim": [
         "The 15-day period is the general mid-term convenience notice."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -71,7 +71,7 @@
       "must_not_claim": [
         "Termination makes all outstanding amounts disappear."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -95,7 +95,7 @@
       "must_not_claim": [
         "All obligations end immediately."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -200,9 +200,9 @@
       "evidence": [
         {
           "document_id": "cuad-024",
-          "start": 15941,
-          "end": 17515,
-          "sha256": "ba10a355d0b7fa8305e2891ffe271ddd468885510a3e076f392236f014f8ccc5"
+          "start": 16379,
+          "end": 16707,
+          "sha256": "bded8bdc04ceab2468783b8a847f62cff5312f89fc213d95fe8bc9100a25a85f"
         }
       ],
       "must_not_claim": [
@@ -232,7 +232,7 @@
       "must_not_claim": [
         "The agreement automatically renews each year."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -248,9 +248,9 @@
       "evidence": [
         {
           "document_id": "cuad-024",
-          "start": 15941,
-          "end": 17515,
-          "sha256": "ba10a355d0b7fa8305e2891ffe271ddd468885510a3e076f392236f014f8ccc5"
+          "start": 17030,
+          "end": 17514,
+          "sha256": "12b56f8161943885498507720e44ece5ab69e14c8ec8b6d8251d2890014325ba"
         }
       ],
       "must_not_claim": [
@@ -280,7 +280,7 @@
       "must_not_claim": [
         "A termination trigger has actually occurred."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -296,9 +296,9 @@
       "evidence": [
         {
           "document_id": "cuad-031",
-          "start": 35478,
-          "end": 37892,
-          "sha256": "334ec03dfe660db480063c2c542415a3c2a129ceee57397d44220aad3bc6cecd"
+          "start": 35492,
+          "end": 36014,
+          "sha256": "4bb930c37c1ab78108f3a409a916ca8ebd665318b22972b9895d38983eebd574"
         }
       ],
       "must_not_claim": [
@@ -320,9 +320,9 @@
       "evidence": [
         {
           "document_id": "cuad-031",
-          "start": 35478,
-          "end": 37892,
-          "sha256": "334ec03dfe660db480063c2c542415a3c2a129ceee57397d44220aad3bc6cecd"
+          "start": 36037,
+          "end": 36376,
+          "sha256": "a7c0369b02945549d950f856d5c1db62c0483c3533112d71622fb5545ebcd7a3"
         }
       ],
       "must_not_claim": [
@@ -344,9 +344,9 @@
       "evidence": [
         {
           "document_id": "cuad-031",
-          "start": 35478,
-          "end": 37892,
-          "sha256": "334ec03dfe660db480063c2c542415a3c2a129ceee57397d44220aad3bc6cecd"
+          "start": 36992,
+          "end": 37276,
+          "sha256": "2d558cbce3d9795f02a0539851395078630cf72c78ed896a4c493ac99b07d87c"
         }
       ],
       "must_not_claim": [
@@ -368,9 +368,9 @@
       "evidence": [
         {
           "document_id": "cuad-031",
-          "start": 35478,
-          "end": 37892,
-          "sha256": "334ec03dfe660db480063c2c542415a3c2a129ceee57397d44220aad3bc6cecd"
+          "start": 37285,
+          "end": 37577,
+          "sha256": "31f36c3b26d54e070708e0fd15f6b91fad7fd29d46f73d8b7bf0a7e32c456a50"
         }
       ],
       "must_not_claim": [
@@ -496,7 +496,7 @@
       "must_not_claim": [
         "MMI has the same expressly stated convenience right."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -520,7 +520,7 @@
       "must_not_claim": [
         "A standard 30-day cure period applies under this clause."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -544,7 +544,7 @@
       "must_not_claim": [
         "The text proves a change of control already occurred."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -568,7 +568,7 @@
       "must_not_claim": [
         "There is an annual automatic renewal deadline."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -680,9 +680,9 @@
       "evidence": [
         {
           "document_id": "cuad-081",
-          "start": 14268,
-          "end": 16108,
-          "sha256": "5829ff65683df041c7bea1f95258a603b449002de8f4b9f51d9491572399eb3f"
+          "start": 14322,
+          "end": 14666,
+          "sha256": "972401b26c3ead0d3dd29f113a2f69bffd4087cd5daa78a81d04b3699351d71f"
         }
       ],
       "must_not_claim": [
@@ -712,7 +712,7 @@
       "must_not_claim": [
         "A material breach has no cure opportunity."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -728,9 +728,9 @@
       "evidence": [
         {
           "document_id": "cuad-081",
-          "start": 14268,
-          "end": 16108,
-          "sha256": "5829ff65683df041c7bea1f95258a603b449002de8f4b9f51d9491572399eb3f"
+          "start": 15790,
+          "end": 15926,
+          "sha256": "01c64a2d1400ec8fb13e8c570b78e2c0c0ec6d26b55cdd5cbe800f5422edab6c"
         }
       ],
       "must_not_claim": [
@@ -760,7 +760,7 @@
       "must_not_claim": [
         "Final reports are required even after Customer breach."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -859,7 +859,7 @@
       "must_not_claim": [
         "A negative result creates a refund owed by HDI."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -883,7 +883,7 @@
       "must_not_claim": [
         "It is all due immediately on the notice date."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -913,7 +913,7 @@
       "must_not_claim": [
         "A fixed dollar amount can be calculated without sales data."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -929,9 +929,9 @@
       "evidence": [
         {
           "document_id": "cuad-157",
-          "start": 5008,
-          "end": 6605,
-          "sha256": "a37abdb0a4becd26da25dde78131d0f396c0505c5889a65d320f39ef2e9e358c"
+          "start": 5093,
+          "end": 5646,
+          "sha256": "09bfa66b25556bb7f987fe768f5acc336d22365e3c0520094ca9cc69ccf5b77d"
         }
       ],
       "must_not_claim": [
@@ -955,9 +955,9 @@
       "evidence": [
         {
           "document_id": "cuad-160",
-          "start": 5014,
-          "end": 6836,
-          "sha256": "9cc777416547326760ff922889afab214b572e6cf4c3f09e46b2926780d2ff47"
+          "start": 5044,
+          "end": 5346,
+          "sha256": "0ad896f55a67f79ae0dd75e7e305fec8398f756f8f0e4e154c8dbc586ae0ff76"
         }
       ],
       "must_not_claim": [
@@ -1013,15 +1013,21 @@
       "evidence": [
         {
           "document_id": "cuad-160",
-          "start": 5014,
-          "end": 6836,
-          "sha256": "9cc777416547326760ff922889afab214b572e6cf4c3f09e46b2926780d2ff47"
+          "start": 5352,
+          "end": 5768,
+          "sha256": "5e8d2c494a13ad4a8a136a451c40836ac8c9af1fbebb161607154d9ab612594c"
         },
         {
           "document_id": "cuad-058",
-          "start": 2283,
-          "end": 5102,
-          "sha256": "181460fb10831dd65efb6f1fd65093641f7a419968f4deee574841d72d49ae01"
+          "start": 3715,
+          "end": 3962,
+          "sha256": "17bc7118806132b85ba414a4c0bbc962cdc99b6414ccbdc55ff1a741a3cb4527"
+        },
+        {
+          "document_id": "cuad-058",
+          "start": 4121,
+          "end": 4739,
+          "sha256": "42a2ffe0558f000101b8500baa3d186f3630201613b6914093aa30b4d8f50d90"
         }
       ],
       "must_not_claim": [
@@ -1046,9 +1052,9 @@
       "evidence": [
         {
           "document_id": "cuad-160",
-          "start": 5014,
-          "end": 6836,
-          "sha256": "9cc777416547326760ff922889afab214b572e6cf4c3f09e46b2926780d2ff47"
+          "start": 6664,
+          "end": 6834,
+          "sha256": "f745ced6a42bffe5e1c8f281fcb780e357a87b520b0ccc99023577fbdf0b93f2"
         }
       ],
       "must_not_claim": [
@@ -1071,7 +1077,7 @@
       "must_not_claim": [
         "The supplied amendment itself states 60 days."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -1089,15 +1095,15 @@
       "evidence": [
         {
           "document_id": "cuad-160",
-          "start": 5014,
-          "end": 6836,
-          "sha256": "9cc777416547326760ff922889afab214b572e6cf4c3f09e46b2926780d2ff47"
+          "start": 5352,
+          "end": 5768,
+          "sha256": "5e8d2c494a13ad4a8a136a451c40836ac8c9af1fbebb161607154d9ab612594c"
         },
         {
           "document_id": "cuad-058",
-          "start": 2283,
-          "end": 5102,
-          "sha256": "181460fb10831dd65efb6f1fd65093641f7a419968f4deee574841d72d49ae01"
+          "start": 4121,
+          "end": 4739,
+          "sha256": "42a2ffe0558f000101b8500baa3d186f3630201613b6914093aa30b4d8f50d90"
         }
       ],
       "must_not_claim": [
@@ -1129,7 +1135,7 @@
       "must_not_claim": [
         "90 days notice permits unconditional exit during the first year."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -1154,7 +1160,7 @@
       "must_not_claim": [
         "A 90-day cure period applies."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -1171,9 +1177,9 @@
       "evidence": [
         {
           "document_id": "cuad-210",
-          "start": 3867,
-          "end": 5932,
-          "sha256": "c098ec5aec5309cafe3a2786e2e1e85fd7694e1fd09d631ac15b214a4b35500d"
+          "start": 4473,
+          "end": 4675,
+          "sha256": "b59f93cd3d3ebfb5e3e71b7b51d90cb401aedd5b283088aac0918a76ba224f67"
         }
       ],
       "must_not_claim": [
@@ -1196,15 +1202,15 @@
       "evidence": [
         {
           "document_id": "cuad-210",
-          "start": 3867,
-          "end": 5932,
-          "sha256": "c098ec5aec5309cafe3a2786e2e1e85fd7694e1fd09d631ac15b214a4b35500d"
+          "start": 4332,
+          "end": 4472,
+          "sha256": "79151eeab1d4dff53c7bf64ae47d23b38b929dc26c70774073ef9a15f979ac79"
         },
         {
           "document_id": "cuad-179",
           "start": 3973,
-          "end": 4186,
-          "sha256": "3280eaac069e1455d94b0df45cf963c010de0e3715b7a486f33d517b3389d197"
+          "end": 4185,
+          "sha256": "1df4fde02d713d4fc3d740daf4f1b67859f4628a87e8553407cffd1c6168b566"
         }
       ],
       "must_not_claim": [
@@ -1235,7 +1241,7 @@
       "must_not_claim": [
         "All third-party dealings are prohibited without exceptions."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -1269,14 +1275,14 @@
         {
           "document_id": "cuad-309",
           "start": 5139,
-          "end": 6978,
-          "sha256": "ab8647140e08eca28d6cd9db42bb251fe11adaa2cefb9aa6a32570194c5b63eb"
+          "end": 5557,
+          "sha256": "042dd61fb1b03f9160599b3833b6e666de1baffcab3949e23ee2fef236dd07c8"
         },
         {
           "document_id": "cuad-309",
-          "start": 1551,
-          "end": 2304,
-          "sha256": "0be9a769d566dcb97bdc7ec37f43e6b6acc1879a2186ac81e17412b3c7965e71"
+          "start": 1928,
+          "end": 2182,
+          "sha256": "e3658deb7eae8d0a5ba9758017e81747a96d8307ab5df6374515741542f330e8"
         }
       ],
       "must_not_claim": [
@@ -1298,9 +1304,9 @@
       "evidence": [
         {
           "document_id": "cuad-309",
-          "start": 5139,
-          "end": 6978,
-          "sha256": "ab8647140e08eca28d6cd9db42bb251fe11adaa2cefb9aa6a32570194c5b63eb"
+          "start": 6813,
+          "end": 6977,
+          "sha256": "d215c06332792ce8de8a569cac538b8c6f1d319349593f6d2524a7512b5536b1"
         }
       ],
       "must_not_claim": [
@@ -1347,8 +1353,14 @@
         {
           "document_id": "cuad-309",
           "start": 5139,
-          "end": 6978,
-          "sha256": "ab8647140e08eca28d6cd9db42bb251fe11adaa2cefb9aa6a32570194c5b63eb"
+          "end": 5219,
+          "sha256": "1e3c7ba7c342892118d5bacaebd9072b3ba8bb6b2c55a984bbc2f16a4fd11f96"
+        },
+        {
+          "document_id": "cuad-309",
+          "start": 6707,
+          "end": 6812,
+          "sha256": "4be4488b151e04b611770419cf00e5ad6574a9087e38396f115c5f2a092bd747"
         }
       ],
       "must_not_claim": [
@@ -1474,7 +1486,7 @@
       "must_not_claim": [
         "Both parties have identical 30-day cure periods."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -1498,7 +1510,7 @@
       "must_not_claim": [
         "Dolphin can terminate DGT after only 10 days."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -1514,9 +1526,9 @@
       "evidence": [
         {
           "document_id": "cuad-132",
-          "start": 5551,
-          "end": 6535,
-          "sha256": "d428b2d13af5e32eb11c40def4c863afd5a0bfb663257607b6a58fc1e949820d"
+          "start": 6126,
+          "end": 6532,
+          "sha256": "6d7268e8b51f6b318a5d3404d49d53bc77fa135674cb3d54d1c846fcc8d335b1"
         }
       ],
       "must_not_claim": [
@@ -1546,7 +1558,7 @@
       "must_not_claim": [
         "A general right arises simply from the agreement being a services contract."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     }
   ]

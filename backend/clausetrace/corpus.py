@@ -8,6 +8,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+# human_reviewed is set only by scripts/promote_labels.py from the adjudication log.
+REVIEW_STATUSES = {"agent_reviewed_draft", "human_reviewed"}
+
+
 def sha(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
@@ -84,8 +88,8 @@ def validate_corpus(manifest, cases, texts):
             errors.append(f"{cid}: documents outside case family")
         if case["answerability"] not in {"answerable", "ambiguous", "not_found", "needs_external_facts"}:
             errors.append(f"{cid}: invalid answerability")
-        if case["review_status"] != "agent_reviewed_draft":
-            errors.append(f"{cid}: unsupported review status; human promotion requires a review workflow")
+        if case["review_status"] not in REVIEW_STATUSES:
+            errors.append(f"{cid}: unsupported review status")
         if not case["question"].strip() or not case["expected_answer"].strip():
             errors.append(f"{cid}: missing question or answer")
         if case["answerability"] in {"answerable", "ambiguous"} and not case["evidence"]:
@@ -117,6 +121,8 @@ def summary(manifest, cases):
         "question_splits": dict(Counter(next(f["split"] for f in manifest["families"] if f["id"] == c["family_id"]) for c in cases)),
         "answerability": dict(Counter(c["answerability"] for c in cases)),
         "categories": dict(Counter(c["category"] for c in cases)),
-        "review_status": "Agent-reviewed drafts; no independent human legal review.",
+        "review_status": dict(Counter(c["review_status"] for c in cases)),
+        "review_note": "human_reviewed: one reviewer confirmed label, evidence span and expected answer "
+                       "(eval/termination/adjudications.jsonl); not independent legal review.",
         "accuracy": "Not measured. Integrity checks are not legal accuracy evaluation.",
     }

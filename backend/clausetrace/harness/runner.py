@@ -36,6 +36,14 @@ def run_eval(manifest, cases, texts, provider, *, split="dev", case_ids=None, li
     if not chosen:
         raise ValueError("No cases selected.")
     documents = {d["id"]: d for d in manifest["documents"]}
+    if isinstance(provider, providers.ReplayProvider):
+        # A replay with the wrong model or settings would score every case as invalid; refuse instead.
+        missing = [c["id"] for c in chosen if not (Path(provider.cache_dir) / f"""{qa.request_key(
+            provider.name, provider.model, provider.settings, qa.build_request(c, documents, texts))}.json""").exists()]
+        if missing:
+            raise ValueError(f"Replay cache has no recorded response for {len(missing)} of {len(chosen)} cases "
+                             f"(first: {missing[0]}) with settings {provider.settings}; check --model and --effort "
+                             "match the recorded run.")
     started = datetime.now(timezone.utc)
     config = {"provider": provider.name, "model": provider.model, "settings": provider.settings,
               "prompt_version": qa.PROMPT_VERSION, "prompt_hash": qa.digest(qa.INSTRUCTIONS),

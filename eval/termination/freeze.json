@@ -1,8 +1,23 @@
 {
-  "version": "termination-corpus-v1-draft",
-  "status": "Frozen draft selection and labels, not human-validated ground truth.",
+  "version": "termination-corpus-v2-draft",
+  "status": "22 labels confirmed by one human reviewer; 42 remain agent-reviewed drafts. Not a legal accuracy benchmark.",
   "files": {
-    "data/curated/manifest.json": "8fe1dfff3759f025509bc201ef17a03cc5d5b563a5c4638714cb658f9ba90328",
-    "eval/termination/cases.json": "429b0647143d9b107080dd6f348cfaca31d0fecdf208e7873f629fb247db2723"
-  }
+    "data/curated/manifest.json": "48dca91f6870118202160ce66aa01f57d14376d0ca46aff15b741f8908077943",
+    "eval/termination/cases.json": "3c9f5b19c4a8621c491923a1dab6ea8025080e598e7b96ee9c410196211cea34"
+  },
+  "history": [
+    {
+      "version": "termination-corpus-v1-draft",
+      "note": "Frozen draft selection and labels, not human-validated ground truth."
+    },
+    {
+      "version": "termination-corpus-v2-draft",
+      "date": "2026-11-25",
+      "note": "Narrowed 19 development gold evidence spans the reviewer marked too broad to the sentences that carry each answer (agent-drafted; pending reviewer confirmation). Development labels and expected answers confirmed by human review; reserved split unchanged.",
+      "review_status": {
+        "human_reviewed": 22,
+        "agent_reviewed_draft": 42
+      }
+    }
+  ]
 }

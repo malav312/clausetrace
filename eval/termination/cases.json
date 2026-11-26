@@ -1,6 +1,6 @@
 {
-  "version": "termination-corpus-v3-draft",
-  "status": "37 labels confirmed by one human reviewer; 27 remain agent-reviewed drafts. Not a legal accuracy benchmark.",
+  "version": "termination-corpus-v4-draft",
+  "status": "44 labels confirmed by one human reviewer; 20 remain agent-reviewed drafts. Not a legal accuracy benchmark.",
   "cases": [
     {
       "id": "centrack-01",
@@ -352,7 +352,7 @@
       "must_not_claim": [
         "Every user license automatically ends."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -736,7 +736,7 @@
       "must_not_claim": [
         "All remaining future annual fees are expressly accelerated by this sentence."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -937,7 +937,7 @@
       "must_not_claim": [
         "The scope of a mid-term exit is unambiguous."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -1001,7 +1001,7 @@
       "must_not_claim": [
         "Any later amendment automatically supersedes every base term."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -1034,7 +1034,7 @@
         "The amendment has no effect on termination analysis merely because it changes Exhibit A.",
         "All registered investment company accounts are covered regardless of investment strategy."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -1135,7 +1135,7 @@
       "must_not_claim": [
         "90 days notice permits unconditional exit during the first year."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -1288,7 +1288,7 @@
       "must_not_claim": [
         "All payment defaults always have 30 days to cure."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {

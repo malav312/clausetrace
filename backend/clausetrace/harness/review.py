@@ -107,7 +107,11 @@ def build_state(manifest: dict, cases: list[dict], runs: list[dict], decisions_p
     for case in cases:
         if families[case["family_id"]]["split"] != split_name:
             continue
-        model_answers = answers.get(case["id"], [])
+        decision = decisions.get(case["id"])
+        # Reserved labels are judged blind: no answers, and no ordering hints derived from them, until the
+        # reviewer has saved a label decision for the case.
+        blind = split == "reserved" and decision is None
+        model_answers = [] if blind else answers.get(case["id"], [])
         disagreements = sum(a["answerability_exact"] is False for a in model_answers)
         recalls = [a["evidence_recall"] for a in model_answers if a["evidence_recall"] is not None]
         reasons = []
@@ -115,7 +119,6 @@ def build_state(manifest: dict, cases: list[dict], runs: list[dict], decisions_p
             reasons.append(f"{disagreements} of {len(model_answers)} models disagree with the label")
         if recalls and max(recalls) < LOW_RECALL:
             reasons.append("every model cites under 15% of the gold evidence")
-        decision = decisions.get(case["id"])
         rows.append({
             **{k: case[k] for k in ("id", "family_id", "category", "question", "answerability",
                                     "expected_answer", "must_not_claim", "evidence", "document_ids")},
@@ -124,7 +127,7 @@ def build_state(manifest: dict, cases: list[dict], runs: list[dict], decisions_p
                           for d in case["document_ids"]],
             "hash": case_hash(case), "answers": model_answers,
             "priority": 2 * disagreements + (1 if "every model" in " ".join(reasons) else 0),
-            "reasons": reasons, "decision": decision,
+            "reasons": reasons, "decision": decision, "blind": blind,
             "stale": bool(decision and decision["case_hash"] != case_hash(case)),
             "changed": changed_fields(decision, case)})
     rows.sort(key=lambda r: (-r["priority"], r["id"]))

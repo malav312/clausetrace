@@ -46,7 +46,7 @@ Publisher: The Atticus Project. Dataset declaration: CC BY 4.0; retain attributi
 
 ## Curated termination corpus
 
-Phase 1 adds 15 agreement families, 18 source documents and 64 questions: 44 development questions and 20 reserved evaluation questions. Related agreements and amendments stay in the same partition. The current version is `termination-corpus-v3-draft`: 37 of the 44 development labels are confirmed by one human reviewer (label, evidence span and expected answer); the other 27 (7 development spans awaiting confirmation and the whole reserved split) are agent-reviewed drafts. No label has independent legal review.
+Phase 1 adds 15 agreement families, 18 source documents and 64 questions: 44 development questions and 20 reserved evaluation questions. Related agreements and amendments stay in the same partition. The current version is `termination-corpus-v4-draft`: all 44 development labels are confirmed by one human reviewer (label, evidence span and expected answer); the 20 reserved questions are agent-reviewed drafts. No label has independent legal review.
 
 ```bash
 .venv/bin/python scripts/prepare_corpus.py
@@ -88,7 +88,7 @@ The evaluation in `eval/` is a 12-case synthetic development fixture. The keywor
 
 Each run writes `eval/runs/<id>/` with `config.json` (provider, model, effort, prompt and scorer versions, case ids), `scores.jsonl` (per-case numbers, no contract text) and `summary.json` (bootstrap 95% CIs). `outputs.jsonl` quotes contract text and is git-ignored. Responses are cached under `.runtime/eval-cache/` so runs can be replayed.
 
-Deterministic scorers: answerability accuracy and confusion matrix; abstention outcomes (attempted, false abstain, overclaim, correct abstain); citation integrity (quote found in the source, tolerating whitespace-only differences left by text extraction) beside the strict character-for-character exact rate; and character overlap between cited quotes and gold evidence spans (recall, precision, hit rate). **Not yet scored:** answer correctness against `expected_answer`, `must_not_claim` violations and semantic support, which need an LLM judge validated against human labels.
+Deterministic scorers: answerability accuracy and confusion matrix; abstention outcomes (attempted, false abstain, overclaim, correct abstain); citation integrity (quote found in the source, tolerating whitespace-only differences left by text extraction) beside the strict character-for-character exact rate; and character overlap between cited quotes and gold evidence spans (recall, precision, hit rate). Answer correctness against `expected_answer` and `must_not_claim` violations are graded by an LLM judge (below), which is only trusted as far as it agrees with human grades. Semantic support of each citation is not yet scored.
 
 Safeguards: one attempt per request with no automatic retries; a preflight cost bound per request and a hard `--max-usd` cap per run; no refusal fallback to a different model, so refusals count against the model under test; the corpus freeze lock is checked before every run; reserved-split runs require `--confirm-reserved` and are appended to `eval/reserved-runs.jsonl`. Labels are agent-reviewed drafts, so scores describe agreement with those drafts, not legal accuracy.
 
@@ -97,6 +97,18 @@ Safeguards: one attempt per request with no automatic retries; a preflight cost 
 The app's **Evaluations** tab (`GET /api/evals`) reads the committed run files. It shows the latest complete development run per model for the current prompt and scorer, each metric with its 95% interval, a per-question grid of which models matched the label, and every run's history. It needs no API key or CUAD download.
 
 `scripts/check_runs.py` checks committed runs: required files present, cases known, no unexpected (possibly text) fields in scores, summaries that recompute from their scores, and no committed `outputs.jsonl`. GitHub Actions (`.github/workflows/ci.yml`) runs the backend tests against a Postgres 18 service, this run check, a keyword-baseline drift check, and the frontend tests and build. CI never calls a model and holds no API keys; re-scoring from the response cache stays local because cached responses quote contract text.
+
+### LLM judge
+
+```bash
+.venv/bin/python scripts/run_judge.py --model claude-haiku-5-5 --limit 5 --max-usd 0.05   # smoke test
+.venv/bin/python scripts/run_judge.py --model claude-haiku-5-5 --max-usd 0.20
+.venv/bin/python scripts/run_judge.py --replay --model claude-haiku-5-5                    # free, from cache
+```
+
+`backend/clausetrace/harness/judge.py` grades each answer of the current comparison runs as correct, partial or incorrect, and lists the `must_not_claim` items it asserts. The judge sees the question, the label (answerability, expected answer, `must_not_claim`, gold evidence text) and the answer, but not which model wrote it or the full contract. Each run writes `eval/judge/<id>/` with `config.json`, `grades.jsonl` and `summary.json` (ids and verdicts only). The judge's rationales can quote contract text, so they go to the git-ignored `outputs.jsonl`. The summary compares the judge with the human grades from label review: agreement, Cohen's kappa, the human non-correct answers the judge also flags, judge false alarms on human-correct answers, and `must_not_claim` tick overlap, with the list of disagreements.
+
+**Status (2026-11-25): not yet validated.** The human grades contain 126 correct and 4 partial answers, too few non-correct examples to measure a judge. The `answer-judge-v1` prompt on Haiku agreed on 86% (kappa 0.11), flagging 15 human-correct answers. Most flags penalised a different answerability class (already scored separately) or omitted "also review" pointers. `answer-judge-v2` fixes both, but those fixes were tuned on the same grades, so its 93% agreement (kappa ≈ 0, 0/4 partials caught) is in-sample. A Sonnet sample on the contested cases agreed with the Haiku judge, not with the human partials. Judge and human differ mainly on whether true but off-question content makes an answer partial. Several disagreements were grading slips the judge caught; the reviewer corrected them (hubei-02 and kubient-06 now incorrect, federated-03 ticks removed). Against the corrected grades (124 correct, 4 partial, 2 incorrect), Haiku v2 agrees on 95% (kappa 0.34), catches 2 of 6 non-correct answers and flags 3 of 124 correct ones. The remaining gap was mostly rubric: the reviewer marks true but off-question content as partial (dragon-03). `answer-judge-v3` adds that rule and agrees on 92% (kappa 0.42), catching 5 of 6 non-correct answers with 7 false alarms in 124, still in-sample. **v3 is frozen**: it is not tuned further, and its out-of-sample test is the reserved split (`run_judge.py --split reserved`) after those answers are graded by hand. About $0.13 spent on judging in total.
 
 ### Label review
 
@@ -107,7 +119,7 @@ The app's **Evaluations** tab (`GET /api/evals`) reads the committed run files. 
 
 A local page for human adjudication of the draft labels. Each question shows its label, expected answer and `must_not_claim` items, with gold evidence washed in the contract text and each model's cited spans ruled beneath it. Cases where models disagree with the label come first, then cases where every model cites under 15% of the gold span. For each case you confirm or change the answerability class, judge the evidence span and expected answer, and optionally grade each model answer (correct / partial / incorrect, plus any `must_not_claim` violations). These grades are the human reference for calibrating a future LLM judge.
 
-Decisions are appended to `eval/termination/adjudications.jsonl` (latest per case wins). They hold ids, verdicts and your note, never contract text, and carry a hash of the label content (question, documents, answerability, expected answer, evidence spans, `must_not_claim`) so later label edits mark the review stale. Model answers come from the newest local run per model for the current prompt version (their `outputs.jsonl` must exist). The reserved split is reviewed blind, with no model answers. The server binds to 127.0.0.1 and accepts writes only from its own page.
+Decisions are appended to `eval/termination/adjudications.jsonl` (latest per case wins). They hold ids, verdicts and your note, never contract text, and carry a hash of the label content (question, documents, answerability, expected answer, evidence spans, `must_not_claim`) so later label edits mark the review stale. Model answers come from the newest local run per model for the current prompt version (their `outputs.jsonl` must exist). The reserved split is reviewed blind: a case's model answers, and any ordering derived from them, stay hidden until its label decision is saved. The page then reveals them for grading. The server binds to 127.0.0.1 and accepts writes only from its own page.
 
 ### Corpus versions
 

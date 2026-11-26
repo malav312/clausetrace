@@ -151,13 +151,14 @@ const visibleCases = () => {
   return state.cases.filter((c) => f === "all" || (f === "flagged" ? c.reasons.length : !c.decision || c.stale));
 };
 
-async function load() {
+async function load(keepId) {
   const res = await fetch("/api/state");
   state = await res.json();
   document.getElementById("scope").textContent =
     `${state.split} split · prompt ${state.prompt_version} · ` +
     (state.runs.length ? state.runs.map((r) => modelName(r.model)).join(", ") : "labels only, no model answers");
   renderQueue();
+  if (keepId) { select(keepId); return; }
   const first = state.cases.find((c) => !c.decision || c.stale) || state.cases[0];
   if (first) select(first.id);
 }
@@ -290,7 +291,9 @@ function renderPanel() {
     h("blockquote", {}, c.expected_answer),
     c.must_not_claim.length ? [h("div", { class: "meta" }, "Must not claim:"), h("ul", { class: "mnc" }, c.must_not_claim.map((m) => h("li", {}, m)))] : "",
     h("h3", { class: "caps" }, `model answers (${c.answers.length})`),
-    answers.length ? answers : h("p", { class: "meta" }, "No model answers for this split. Labels are reviewed blind."),
+    answers.length ? answers : h("p", { class: "meta" }, c.blind && state.runs.length
+      ? "Model answers stay hidden until you save this label, so it is judged blind."
+      : "No model answers for this split. Labels are reviewed blind."),
     h("h3", { class: "caps" }, "your decision"),
     h("fieldset", {}, h("legend", {}, "Is the answerability label right?"),
       choices("label", [["confirm", "Confirm"], ["change", "Change to…"], ["unsure", "Unsure"]], d.label?.verdict),
@@ -329,6 +332,13 @@ async function save() {
   const body = await res.json();
   if (!res.ok) { status.className = "error"; status.textContent = body.error; return; }
   c.decision = body; c.stale = false;
+  if (c.blind && state.runs.length) {
+    // Reserved split: the label was judged blind; now reveal this case's model answers for grading.
+    await load(c.id);
+    const s = document.getElementById("status");
+    if (s) s.textContent = "Label saved blind. Model answers are now shown: grade them and save again.";
+    return;
+  }
   const list = visibleCases(), i = list.findIndex((x) => x.id === c.id);
   const next = list.slice(i + 1).find((x) => !x.decision || x.stale) || list[i + 1];
   if (next) select(next.id); else { renderQueue(); renderPanel(); }

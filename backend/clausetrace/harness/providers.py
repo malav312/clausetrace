@@ -43,13 +43,13 @@ def cost(model, input_tokens, output_tokens, cached_tokens=0):
     return round(((input_tokens - cached_tokens) * i + cached_tokens * c + output_tokens * o) / 1_000_000, 8)
 
 
-def max_cost(model, request):
+def max_cost(model, request, max_tokens=MAX_OUTPUT_TOKENS):
     """Conservative preflight bound: ~1 token per 3 bytes of input plus the full output cap."""
     price = PRICES.get(model)
     if not price:
         return None
     size = len((request["instructions"] + request["input"] + json.dumps(request["schema"])).encode("utf-8"))
-    return round((size / 3 * price[0] + MAX_OUTPUT_TOKENS * price[2]) / 1_000_000, 6)
+    return round((size / 3 * price[0] + max_tokens * price[2]) / 1_000_000, 6)
 
 
 class OpenAIProvider:
@@ -106,9 +106,9 @@ class AnthropicProvider:
     """
     name = "anthropic"
 
-    def __init__(self, model="claude-opus-5-5", effort="medium", client=None):
-        self.model, self.effort, self._client = model, effort, client
-        self.settings = {"effort": effort, "max_tokens": MAX_OUTPUT_TOKENS}
+    def __init__(self, model="claude-opus-5-5", effort="medium", client=None, max_tokens=MAX_OUTPUT_TOKENS):
+        self.model, self.effort, self._client, self.max_tokens = model, effort, client, max_tokens
+        self.settings = {"effort": effort, "max_tokens": max_tokens}
 
     def _get_client(self):
         if self._client is None:
@@ -123,7 +123,7 @@ class AnthropicProvider:
         started = time.monotonic()
         try:
             response = self._get_client().messages.create(
-                model=self.model, max_tokens=MAX_OUTPUT_TOKENS, system=request["instructions"],
+                model=self.model, max_tokens=self.max_tokens, system=request["instructions"],
                 messages=[{"role": "user", "content": request["input"]}],
                 output_config={"effort": self.effort,
                                "format": {"type": "json_schema", "schema": _anthropic_schema(request["schema"])}},

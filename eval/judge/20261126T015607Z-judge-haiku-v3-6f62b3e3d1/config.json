@@ -1,0 +1,22 @@
+{
+  "judge_version": "answer-judge-v3",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "settings": {
+    "effort": "low",
+    "max_tokens": 4000
+  },
+  "prompt_hash": "381e32b56052991a5b285554314b63a9ccd5ab806424a7464e59c5714ce867e4",
+  "corpus_version": "termination-corpus-v4-draft",
+  "answer_runs": [
+    "20261126T015428Z-dev-haiku-c4-1a132e8c23",
+    "20261126T015428Z-dev-opus-c4-202d16f12f",
+    "20261126T015428Z-dev-sonnet-c4-d8e323bee8"
+  ],
+  "answers": 132,
+  "max_usd": 0.1,
+  "pricing_date": "2026-11-18",
+  "run_id": "20261126T015607Z-judge-haiku-v3-6f62b3e3d1",
+  "config_hash": "6f62b3e3d1",
+  "started_at": "2026-11-26T01:56:07.597927+00:00"
+}

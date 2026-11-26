@@ -1,9 +1,9 @@
 {
-  "version": "termination-corpus-v3-draft",
-  "status": "37 labels confirmed by one human reviewer; 27 remain agent-reviewed drafts. Not a legal accuracy benchmark.",
+  "version": "termination-corpus-v4-draft",
+  "status": "44 labels confirmed by one human reviewer; 20 remain agent-reviewed drafts. Not a legal accuracy benchmark.",
   "files": {
-    "data/curated/manifest.json": "f963d5afc22bd949d71762c8ca4d05365b4d3d5274ebf0dcbe515ebd0d48890c",
-    "eval/termination/cases.json": "9a2cd99899a3ccccada42390fe1f3526b2441bb071508226805667f898b3dec7"
+    "data/curated/manifest.json": "124a99439198dd406cc23a7c3a77990ecdbea9904775c0e0b0b5ce98e88bc6f5",
+    "eval/termination/cases.json": "3bebb3832149188c1a4358154433e570a25a1aca447ae1398a2cb99d74f4f525"
   },
   "history": [
     {
@@ -26,6 +26,15 @@
       "review_status": {
         "human_reviewed": 37,
         "agent_reviewed_draft": 27
+      }
+    },
+    {
+      "version": "termination-corpus-v4-draft",
+      "date": "2026-11-25",
+      "note": "Reviewer confirmed the 7 revised spans; all 44 development cases are human-reviewed (label, evidence span, expected answer). Reserved split unchanged (agent-reviewed drafts).",
+      "review_status": {
+        "human_reviewed": 44,
+        "agent_reviewed_draft": 20
       }
     }
   ]

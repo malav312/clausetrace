@@ -1,0 +1,105 @@
+{
+  "per_model": {
+    "claude-haiku-5-5": {
+      "n": 3,
+      "grades": {
+        "correct": 2,
+        "incorrect": 1
+      },
+      "correct_rate": 0.6667,
+      "violation_rate": 0.3333
+    },
+    "claude-opus-5-5": {
+      "n": 3,
+      "grades": {
+        "correct": 3
+      },
+      "correct_rate": 1.0,
+      "violation_rate": 0.0
+    },
+    "claude-sonnet-5-5": {
+      "n": 3,
+      "grades": {
+        "correct": 3
+      },
+      "correct_rate": 1.0,
+      "violation_rate": 0.0
+    }
+  },
+  "errors": 0,
+  "calibration": {
+    "n": 9,
+    "grade_agreement": 0.5556,
+    "cohen_kappa": -0.0909,
+    "confusion_human_by_judge": {
+      "correct": {
+        "correct": 5,
+        "partial": 0,
+        "incorrect": 1
+      },
+      "partial": {
+        "correct": 3,
+        "partial": 0,
+        "incorrect": 0
+      },
+      "incorrect": {
+        "correct": 0,
+        "partial": 0,
+        "incorrect": 0
+      }
+    },
+    "human_not_correct": 3,
+    "judge_also_not_correct": 0,
+    "human_correct": 6,
+    "judge_false_alarms": 1,
+    "must_not_claim": {
+      "human_ticks": 0,
+      "judge_ticks": 1,
+      "both": 0,
+      "judge_only": 1,
+      "human_only": 0
+    },
+    "disagreements": [
+      {
+        "case_id": "dragon-03",
+        "model": "claude-haiku-5-5",
+        "human": "partial",
+        "judge": "correct",
+        "human_violates": [],
+        "judge_violates": []
+      },
+      {
+        "case_id": "kubient-03",
+        "model": "claude-haiku-5-5",
+        "human": "partial",
+        "judge": "correct",
+        "human_violates": [],
+        "judge_violates": []
+      },
+      {
+        "case_id": "hubei-02",
+        "model": "claude-haiku-5-5",
+        "human": "correct",
+        "judge": "incorrect",
+        "human_violates": [],
+        "judge_violates": [
+          0
+        ]
+      },
+      {
+        "case_id": "dragon-03",
+        "model": "claude-opus-5-5",
+        "human": "partial",
+        "judge": "correct",
+        "human_violates": [],
+        "judge_violates": []
+      }
+    ]
+  },
+  "run_id": "20261126T013901Z-smoke-judge-sonnet-v2-364bf00b27",
+  "judge_version": "answer-judge-v2",
+  "planned": 9,
+  "judged": 9,
+  "stopped": null,
+  "cost_usd": 0.03711
+}

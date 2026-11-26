@@ -1,0 +1,53 @@
+{
+  "per_model": {
+    "claude-haiku-5-5": {
+      "n": 5,
+      "grades": {
+        "correct": 5
+      },
+      "correct_rate": 1.0,
+      "violation_rate": 0.0
+    }
+  },
+  "errors": 0,
+  "calibration": {
+    "n": 5,
+    "grade_agreement": 1.0,
+    "cohen_kappa": null,
+    "confusion_human_by_judge": {
+      "correct": {
+        "correct": 5,
+        "partial": 0,
+        "incorrect": 0
+      },
+      "partial": {
+        "correct": 0,
+        "partial": 0,
+        "incorrect": 0
+      },
+      "incorrect": {
+        "correct": 0,
+        "partial": 0,
+        "incorrect": 0
+      }
+    },
+    "human_not_correct": 0,
+    "judge_also_not_correct": 0,
+    "human_correct": 5,
+    "judge_false_alarms": 0,
+    "must_not_claim": {
+      "human_ticks": 0,
+      "judge_ticks": 0,
+      "both": 0,
+      "judge_only": 0,
+      "human_only": 0
+    },
+    "disagreements": []
+  },
+  "run_id": "20261126T013054Z-smoke-judge-haiku-81eb91a50f",
+  "judge_version": "answer-judge-v1",
+  "planned": 5,
+  "judged": 5,
+  "stopped": null,
+  "cost_usd": 0.000918
+}

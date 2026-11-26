@@ -12,3 +12,4 @@ data/external/
 
 # Eval runs: model outputs quote CUAD text; configs, scores and summaries are committable.
 eval/runs/*/outputs.jsonl
+eval/judge/*/outputs.jsonl

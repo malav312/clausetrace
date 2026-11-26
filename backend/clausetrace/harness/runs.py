@@ -36,13 +36,13 @@ def is_replay(run: dict) -> bool:
     return bool(run["scores"]) and all(r.get("cached") for r in run["scores"])
 
 
-def current_run_ids(runs: list[dict], corpus_version: str | None = None) -> set[str]:
+def current_run_ids(runs: list[dict], corpus_version: str | None = None, split: str = "dev") -> set[str]:
     """Per model, the latest complete dev run on the current prompt and scorer, preferring runs scored
     against the current corpus version. A replay counts: it re-scores the same answers on newer labels."""
     best = {}
     for run in runs:
         c, s = run["config"], run["summary"]
-        if (c.get("split") == "dev" and not s.get("stopped")
+        if (c.get("split") == split and not s.get("stopped")
                 and c.get("prompt_version") == qa.PROMPT_VERSION
                 and s.get("scorer_version") == scorers.SCORER_VERSION
                 and s.get("cases") == s.get("planned_cases") and s.get("cases", 0) > 3):

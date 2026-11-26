@@ -1,0 +1,162 @@
+{
+  "per_model": {
+    "claude-haiku-5-5": {
+      "n": 44,
+      "grades": {
+        "correct": 42,
+        "partial": 1,
+        "incorrect": 1
+      },
+      "correct_rate": 0.9545,
+      "violation_rate": 0.0455
+    },
+    "claude-opus-5-5": {
+      "n": 44,
+      "grades": {
+        "correct": 44
+      },
+      "correct_rate": 1.0,
+      "violation_rate": 0.0
+    },
+    "claude-sonnet-5-5": {
+      "n": 44,
+      "grades": {
+        "correct": 40,
+        "partial": 4
+      },
+      "correct_rate": 0.9091,
+      "violation_rate": 0.0
+    }
+  },
+  "errors": 0,
+  "calibration": {
+    "n": 130,
+    "grade_agreement": 0.9308,
+    "cohen_kappa": -0.0317,
+    "confusion_human_by_judge": {
+      "correct": {
+        "correct": 121,
+        "partial": 4,
+        "incorrect": 1
+      },
+      "partial": {
+        "correct": 4,
+        "partial": 0,
+        "incorrect": 0
+      },
+      "incorrect": {
+        "correct": 0,
+        "partial": 0,
+        "incorrect": 0
+      }
+    },
+    "human_not_correct": 4,
+    "judge_also_not_correct": 0,
+    "human_correct": 126,
+    "judge_false_alarms": 5,
+    "must_not_claim": {
+      "human_ticks": 3,
+      "judge_ticks": 2,
+      "both": 0,
+      "judge_only": 2,
+      "human_only": 3
+    },
+    "disagreements": [
+      {
+        "case_id": "dragon-03",
+        "model": "claude-haiku-5-5",
+        "human": "partial",
+        "judge": "correct",
+        "human_violates": [],
+        "judge_violates": []
+      },
+      {
+        "case_id": "americas-04",
+        "model": "claude-haiku-5-5",
+        "human": "correct",
+        "judge": "partial",
+        "human_violates": [],
+        "judge_violates": [
+          0
+        ]
+      },
+      {
+        "case_id": "federated-03",
+        "model": "claude-haiku-5-5",
+        "human": "correct",
+        "judge": "correct",
+        "human_violates": [
+          0,
+          1
+        ],
+        "judge_violates": []
+      },
+      {
+        "case_id": "kubient-03",
+        "model": "claude-haiku-5-5",
+        "human": "partial",
+        "judge": "correct",
+        "human_violates": [],
+        "judge_violates": []
+      },
+      {
+        "case_id": "kubient-06",
+        "model": "claude-haiku-5-5",
+        "human": "partial",
+        "judge": "correct",
+        "human_violates": [
+          0
+        ],
+        "judge_violates": []
+      },
+      {
+        "case_id": "hubei-02",
+        "model": "claude-haiku-5-5",
+        "human": "correct",
+        "judge": "incorrect",
+        "human_violates": [],
+        "judge_violates": [
+          0
+        ]
+      },
+      {
+        "case_id": "opera-03",
+        "model": "claude-sonnet-5-5",
+        "human": "correct",
+        "judge": "partial",
+        "human_violates": [],
+        "judge_violates": []
+      },
+      {
+        "case_id": "federated-06",
+        "model": "claude-sonnet-5-5",
+        "human": "correct",
+        "judge": "partial",
+        "human_violates": [],
+        "judge_violates": []
+      },
+      {
+        "case_id": "kubient-05",
+        "model": "claude-sonnet-5-5",
+        "human": "correct",
+        "judge": "partial",
+        "human_violates": [],
+        "judge_violates": []
+      },
+      {
+        "case_id": "dragon-03",
+        "model": "claude-opus-5-5",
+        "human": "partial",
+        "judge": "correct",
+        "human_violates": [],
+        "judge_violates": []
+      }
+    ]
+  },
+  "run_id": "20261126T013525Z-judge-haiku-v2-c0decd1dd6",
+  "judge_version": "answer-judge-v2",
+  "planned": 132,
+  "judged": 132,
+  "stopped": null,
+  "cost_usd": 0.030183
+}

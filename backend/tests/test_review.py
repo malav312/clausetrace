@@ -125,6 +125,21 @@ def test_promotion_needs_a_current_confirmation_of_label_span_and_answer(tmp_pat
     assert review.review_statuses(cases, review.latest_decisions(path))["q1"] == "agent_reviewed_draft"
 
 
+def test_reserved_answers_stay_hidden_until_the_label_is_saved_blind(tmp_path):
+    manifest, cases, _ = corpus()
+    write_run(tmp_path, "res", "m-sonnet", [("r1", "not_found", False, 0.0)], split="reserved")
+    runs = review.latest_runs(tmp_path, "reserved")
+    path = tmp_path / "d.jsonl"
+    (r1,) = review.build_state(manifest, cases, runs, path, "reserved")["cases"]
+    assert r1["blind"] is True and r1["answers"] == [] and r1["reasons"] == [] and r1["priority"] == 0
+    record = review.validate_decision({**valid_payload(case_id="r1", grades=[]), "evidence": "ok"},
+                                      {c["id"]: c for c in cases}, {})
+    review.append_decision(path, record)
+    (r1,) = review.build_state(manifest, cases, runs, path, "reserved")["cases"]
+    assert r1["blind"] is False and [a["model"] for a in r1["answers"]] == ["m-sonnet"]
+    assert "1 of 1 models disagree with the label" in r1["reasons"]
+
+
 # --- server -----------------------------------------------------------------------
 
 def load_script():

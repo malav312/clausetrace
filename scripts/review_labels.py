@@ -92,7 +92,7 @@ def main():
     args = p.parse_args()
     manifest, cases, texts = load_corpus()
     # Reserved labels are reviewed blind: model answers there would bias the labels they are scored on.
-    runs = review.latest_runs(RUNS_DIR, args.split) if args.split == "dev" else []
+    runs = review.latest_runs(RUNS_DIR, args.split)
     server = ThreadingHTTPServer(("127.0.0.1", args.port),
                                  make_handler(manifest, cases, texts, runs, args.split, DECISIONS, args.port))
     print(f"Reviewing {args.split} split with {len(runs)} model run(s): "

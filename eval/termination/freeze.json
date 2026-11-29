@@ -1,9 +1,9 @@
 {
-  "version": "termination-corpus-v4-draft",
-  "status": "44 labels confirmed by one human reviewer; 20 remain agent-reviewed drafts. Not a legal accuracy benchmark.",
+  "version": "termination-corpus-v5-draft",
+  "status": "61 labels confirmed by one human reviewer; 3 remain agent-reviewed drafts. Not a legal accuracy benchmark.",
   "files": {
-    "data/curated/manifest.json": "124a99439198dd406cc23a7c3a77990ecdbea9904775c0e0b0b5ce98e88bc6f5",
-    "eval/termination/cases.json": "3bebb3832149188c1a4358154433e570a25a1aca447ae1398a2cb99d74f4f525"
+    "data/curated/manifest.json": "48ac54b9ba1c78cf11199dc2c63215c8d368552e41a01d5a35fb4ab76e98c5fc",
+    "eval/termination/cases.json": "618e8b97c9c6ff65cff860fde1c87e99c72f12f4eb3b927291b16d01b3979865"
   },
   "history": [
     {
@@ -35,6 +35,15 @@
       "review_status": {
         "human_reviewed": 44,
         "agent_reviewed_draft": 20
+      }
+    },
+    {
+      "version": "termination-corpus-v5-draft",
+      "date": "2026-11-29",
+      "note": "Blind human review of the 20 reserved questions confirmed every label and expected answer and 17 evidence spans; 3 spans marked too broad were narrowed to the sentences carrying each answer (ability-03, paxmedica-02, paxmedica-03; agent-drafted, pending confirmation).",
+      "review_status": {
+        "human_reviewed": 61,
+        "agent_reviewed_draft": 3
       }
     }
   ]

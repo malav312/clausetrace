@@ -1,0 +1,113 @@
+{
+  "scorer_version": "deterministic-v2",
+  "cases": 44,
+  "invalid_outputs": 0,
+  "metrics": {
+    "answerability_accuracy": {
+      "mean": 0.9773,
+      "low": 0.9318,
+      "high": 1.0,
+      "n": 44
+    },
+    "evidence_hit_rate": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 42
+    },
+    "evidence_recall": {
+      "mean": 0.5955,
+      "low": 0.4953,
+      "high": 0.6969,
+      "n": 42
+    },
+    "evidence_precision": {
+      "mean": 0.9208,
+      "low": 0.8656,
+      "high": 0.9695,
+      "n": 42
+    },
+    "citation_integrity": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 44
+    },
+    "citation_exact_rate": {
+      "mean": 0.9773,
+      "low": 0.9318,
+      "high": 1.0,
+      "n": 44
+    },
+    "overclaim_rate": {
+      "mean": 0.1429,
+      "low": 0.0,
+      "high": 0.4286,
+      "n": 7
+    }
+  },
+  "outcomes": {
+    "attempted": 37,
+    "correct_abstain": 6,
+    "overclaim": 1
+  },
+  "answerability_confusion": {
+    "answerable": {
+      "answerable": 36,
+      "ambiguous": 0,
+      "not_found": 0,
+      "needs_external_facts": 0,
+      "None": 0
+    },
+    "ambiguous": {
+      "answerable": 0,
+      "ambiguous": 1,
+      "not_found": 0,
+      "needs_external_facts": 0,
+      "None": 0
+    },
+    "not_found": {
+      "answerable": 1,
+      "ambiguous": 0,
+      "not_found": 2,
+      "needs_external_facts": 0,
+      "None": 0
+    },
+    "needs_external_facts": {
+      "answerable": 0,
+      "ambiguous": 0,
+      "not_found": 0,
+      "needs_external_facts": 4,
+      "None": 0
+    }
+  },
+  "answerability_accuracy_by_category": {
+    "ambiguity": 1.0,
+    "amendment": 1.0,
+    "breach": 1.0,
+    "convenience": 1.0,
+    "external_facts": 1.0,
+    "force_majeure": 1.0,
+    "missing_information": 0.6667,
+    "non_renewal": 1.0,
+    "notice": 1.0,
+    "payments": 1.0,
+    "renewal": 1.0,
+    "survival": 1.0,
+    "term": 1.0,
+    "transition": 1.0,
+    "triggers": 1.0
+  },
+  "run_id": "20261129T233626Z-dev-opus-c5-d3df8f11b6",
+  "config_hash": "d3df8f11b6",
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "split": "dev",
+  "planned_cases": 44,
+  "stopped": null,
+  "cost_usd": 1.746392,
+  "unknown_cost_cases": 0,
+  "mean_latency_ms": 4115,
+  "labels": "agent_reviewed_draft; not human-adjudicated. Not a legal accuracy claim.",
+  "finished_at": "2026-11-29T23:36:26.757509+00:00"
+}

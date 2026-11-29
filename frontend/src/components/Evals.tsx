@@ -77,8 +77,11 @@ export function Evals() {
     <div className="ev">
       <p className="ev-caveat">
         <AlertTriangle size={14} /> Scores measure agreement with the corpus labels on the development split, not
-        legal accuracy. {reviewed} of {devIds.length} of these labels are confirmed by one human reviewer; the rest
-        are agent drafts. Ranges are bootstrap 95% intervals.
+        legal accuracy.{" "}
+        {reviewed === devIds.length
+          ? `All ${reviewed} labels were confirmed by one human reviewer, without independent legal review.`
+          : `${reviewed} of ${devIds.length} labels were confirmed by one human reviewer; the rest are agent drafts.`}{" "}
+        Ranges are bootstrap 95% intervals.
       </p>
 
       <section className="ev-section">

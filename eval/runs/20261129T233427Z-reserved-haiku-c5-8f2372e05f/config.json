@@ -1,0 +1,40 @@
+{
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "settings": {
+    "effort": "low",
+    "max_tokens": 16000
+  },
+  "prompt_version": "termination-qa-v2",
+  "prompt_hash": "718d20223c089755bc0cf7879bce79881ff2b4abaf97ddb553668a4250a7684b",
+  "scorer_version": "deterministic-v2",
+  "split": "reserved",
+  "corpus_version": "termination-corpus-v5-draft",
+  "case_ids": [
+    "freecook-01",
+    "freecook-02",
+    "freecook-03",
+    "freecook-04",
+    "bnc-01",
+    "bnc-02",
+    "bnc-03",
+    "bnc-04",
+    "ability-01",
+    "ability-02",
+    "ability-03",
+    "ability-04",
+    "bangi-01",
+    "bangi-02",
+    "bangi-03",
+    "bangi-04",
+    "paxmedica-01",
+    "paxmedica-02",
+    "paxmedica-03",
+    "paxmedica-04"
+  ],
+  "max_usd": 1.0,
+  "pricing_date": "2026-11-18",
+  "run_id": "20261129T233427Z-reserved-haiku-c5-8f2372e05f",
+  "config_hash": "8f2372e05f",
+  "started_at": "2026-11-29T23:34:27.374449+00:00"
+}

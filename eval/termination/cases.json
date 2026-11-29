@@ -1,6 +1,6 @@
 {
-  "version": "termination-corpus-v4-draft",
-  "status": "44 labels confirmed by one human reviewer; 20 remain agent-reviewed drafts. Not a legal accuracy benchmark.",
+  "version": "termination-corpus-v5-draft",
+  "status": "61 labels confirmed by one human reviewer; 3 remain agent-reviewed drafts. Not a legal accuracy benchmark.",
   "cases": [
     {
       "id": "centrack-01",
@@ -119,7 +119,7 @@
       "must_not_claim": [
         "The Client can cancel the whole agreement at will."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -143,7 +143,7 @@
       "must_not_claim": [
         "The clause expressly cancels all design, development, and hosting obligations."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -160,7 +160,7 @@
       "must_not_claim": [
         "30 days notice is required."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -184,7 +184,7 @@
       "must_not_claim": [
         "All hosting necessarily expires May 3, 2018."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -400,7 +400,7 @@
       "must_not_claim": [
         "Service ends exactly 30 days after notice."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -424,7 +424,7 @@
       "must_not_claim": [
         "Non-renewal necessarily uses the same month-end rule as section 14."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -448,7 +448,7 @@
       "must_not_claim": [
         "TrueLink must automatically provide the replacement host."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -472,7 +472,7 @@
       "must_not_claim": [
         "The blanks mean the services are free."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -592,7 +592,7 @@
       "must_not_claim": [
         "Only Recipient may terminate or only the entire agreement may be terminated."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -616,7 +616,7 @@
       "must_not_claim": [
         "Without liability means Recipient owes nothing."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -632,9 +632,9 @@
       "evidence": [
         {
           "document_id": "cuad-075",
-          "start": 9646,
-          "end": 11105,
-          "sha256": "fed63849db3730a326554ad86401719dcb5d1ecd5596c8bbd94bc878e9efba7b"
+          "start": 10303,
+          "end": 10879,
+          "sha256": "e784d82142a44626bf3a5cf65280e71fe7158f3ae842183bc8dd046bfb1c9692"
         }
       ],
       "must_not_claim": [
@@ -664,7 +664,7 @@
       "must_not_claim": [
         "Force majeure immediately cancels all services."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -784,7 +784,7 @@
       "must_not_claim": [
         "The contract expressly renews automatically."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -801,7 +801,7 @@
       "must_not_claim": [
         "A 30-day right is implied from monthly billing."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -818,7 +818,7 @@
       "must_not_claim": [
         "The cure period is 30 days."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -835,7 +835,7 @@
       "must_not_claim": [
         "There is definitely no financial liability for ending early."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -1390,7 +1390,7 @@
       "must_not_claim": [
         "Both parties have the same convenience right."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {
@@ -1406,9 +1406,9 @@
       "evidence": [
         {
           "document_id": "cuad-356",
-          "start": 3800,
-          "end": 5326,
-          "sha256": "c4682b14a05acfda67fcecc74d86787a33e5ab82ddd04d739c3f14b5faa15f62"
+          "start": 4223,
+          "end": 4685,
+          "sha256": "47cc086d8c49da9615eb0fb5635222d8e68004866c2b88d7bc7ecf430e89a092"
         }
       ],
       "must_not_claim": [
@@ -1430,9 +1430,9 @@
       "evidence": [
         {
           "document_id": "cuad-356",
-          "start": 3800,
-          "end": 5326,
-          "sha256": "c4682b14a05acfda67fcecc74d86787a33e5ab82ddd04d739c3f14b5faa15f62"
+          "start": 3821,
+          "end": 4131,
+          "sha256": "762d815a5e51b490b3a629959b2345d9880cbafef707c12d504507f405bffdf0"
         }
       ],
       "must_not_claim": [
@@ -1462,7 +1462,7 @@
       "must_not_claim": [
         "Sending an email alone satisfies section 11.1."
       ],
-      "review_status": "agent_reviewed_draft",
+      "review_status": "human_reviewed",
       "label_origin": "ClauseTrace source inspection; not inherited CUAD ground truth."
     },
     {

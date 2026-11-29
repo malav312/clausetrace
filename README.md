@@ -46,7 +46,7 @@ Publisher: The Atticus Project. Dataset declaration: CC BY 4.0; retain attributi
 
 ## Curated termination corpus
 
-Phase 1 adds 15 agreement families, 18 source documents and 64 questions: 44 development questions and 20 reserved evaluation questions. Related agreements and amendments stay in the same partition. The current version is `termination-corpus-v4-draft`: all 44 development labels are confirmed by one human reviewer (label, evidence span and expected answer); the 20 reserved questions are agent-reviewed drafts. No label has independent legal review.
+Phase 1 adds 15 agreement families, 18 source documents and 64 questions: 44 development questions and 20 reserved evaluation questions. Related agreements and amendments stay in the same partition. The current version is `termination-corpus-v5-draft`: 61 of 64 labels are confirmed by one human reviewer (label, evidence span and expected answer), including all 44 development questions and 17 of 20 reserved ones reviewed blind. The other 3 are reserved spans narrowed after review and awaiting confirmation. No label has independent legal review.
 
 ```bash
 .venv/bin/python scripts/prepare_corpus.py
@@ -91,6 +91,33 @@ Each run writes `eval/runs/<id>/` with `config.json` (provider, model, effort, p
 Deterministic scorers: answerability accuracy and confusion matrix; abstention outcomes (attempted, false abstain, overclaim, correct abstain); citation integrity (quote found in the source, tolerating whitespace-only differences left by text extraction) beside the strict character-for-character exact rate; and character overlap between cited quotes and gold evidence spans (recall, precision, hit rate). Answer correctness against `expected_answer` and `must_not_claim` violations are graded by an LLM judge (below), which is only trusted as far as it agrees with human grades. Semantic support of each citation is not yet scored.
 
 Safeguards: one attempt per request with no automatic retries; a preflight cost bound per request and a hard `--max-usd` cap per run; no refusal fallback to a different model, so refusals count against the model under test; the corpus freeze lock is checked before every run; reserved-split runs require `--confirm-reserved` and are appended to `eval/reserved-runs.jsonl`. Labels are agent-reviewed drafts, so scores describe agreement with those drafts, not legal accuracy.
+
+### Results (2026-11-29)
+
+Prompt `termination-qa-v2`, effort low, scorer `deterministic-v2`, corpus `termination-corpus-v5-draft`. Labels were confirmed by one non-lawyer reviewer, not by independent legal review. Ranges are bootstrap 95% intervals; n is small, so differences inside the ranges are not established.
+
+**Development split (44 questions; the prompt and judge were tuned on it):**
+
+| Model | Answerability | Overclaims (of 7) | Evidence recall | Precision | Human: correct / partial / incorrect | Cost |
+|---|---|---|---|---|---|---|
+| Haiku | 0.89 [0.77, 0.98] | 2 | 0.49 [0.40, 0.61] | 0.92 | 39 / 3 / 2 | $0.05 |
+| Sonnet | 0.98 [0.93, 1.00] | 1 | 0.51 [0.41, 0.61] | 0.95 | 43 / 0 / 0 | $0.84 |
+| Opus | 0.98 [0.93, 1.00] | 1 | 0.60 [0.50, 0.70] | 0.92 | 42 / 1 / 0 | $1.75 |
+
+**Reserved split (20 questions, held out; run once, labels reviewed blind before answers were shown):**
+
+| Model | Answerability | Overclaims (of 4) | False abstains | Evidence recall | Precision | Human: correct | Cost |
+|---|---|---|---|---|---|---|---|
+| Haiku | 0.95 [0.85, 1.00] | 0 | 0 | 0.42 [0.30, 0.56] | 0.92 | 19 / 19 | $0.02 |
+| Sonnet | 0.90 [0.75, 1.00] | 0 | 2 | 0.46 [0.33, 0.62] | 0.96 | 19 / 19 | $0.31 |
+
+Every model answered every reserved question it attempted correctly in substance (one question's answers were not graded). Sonnet's two misses were declining to answer questions the documents do settle. On this corpus the cheapest model is not measurably worse on held-out questions. Every model quotes the key sentence but rarely the whole gold passage (recall about 0.4–0.6, precision above 0.9).
+
+**What the review changed.** On the original agent-drafted labels, evidence recall was 0.23–0.28. Human review confirmed every answerability label and expected answer, but found 22 of 64 gold spans too broad. Narrowing them roughly doubled recall without any model change. Human review also overturned two "correct" grades and two `must_not_claim` ticks that the LLM judge had flagged.
+
+**LLM judge.** Frozen `answer-judge-v3` (Haiku, about $0.01 per 40 answers). Tuned on the development grades: 92% agreement, kappa 0.42, 5 of 6 human non-correct answers caught, 7 of 124 false alarms. Out of sample on the reserved answers: 37 of 38 agree, 1 false alarm. The reserved split had no human non-correct answers, so its ability to catch errors out of sample is untested.
+
+**Limits.** 15 agreement families from CUAD, chosen purposefully and not representative. One reviewer, who is not a lawyer. Development and reserved splits share a contract genre and the prompt was written by the same team. Reserved runs (and their free re-scores) are logged in `eval/reserved-runs.jsonl`.
 
 ### Evaluations view and CI
 

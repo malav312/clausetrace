@@ -1,6 +1,21 @@
 # ClauseTrace
 
-An evidence-backed termination review workbench for commercial agreements. Inspect contract findings beside exact source passages, record reviewer decisions, and keep an auditable history.
+An evidence-backed termination review workbench for commercial agreements, and the evaluation harness that measures how well language models answer termination questions from contract text.
+
+![Termination review: findings beside the cited source passages](docs/screenshots/review.jpg)
+
+## What this project demonstrates
+
+- **A question-level eval harness.** 64 termination questions over 18 public contracts (CUAD), split 44 / 20 into development and held-out sets by contract family. Deterministic scorers cover answer type, abstention and overclaiming, citation integrity and evidence overlap, with bootstrap 95% intervals. Runs are versioned, text-free in git, replayable for free from a response cache, and checked in CI.
+- **Human review of the labels.** A local review page shows each question beside the contract with the gold evidence highlighted. A reviewer confirmed all 64 labels, the held-out ones blind before seeing any model answer. Review found 22 of 64 gold evidence spans too broad. Fixing them roughly doubled measured evidence recall (0.23–0.28 → 0.42–0.60) with no change to any model: the "weak models" were partly weak labels.
+- **An LLM judge calibrated against those human grades.** It grades answer correctness and forbidden claims. It was tuned in-sample (92% agreement, κ 0.42) and then frozen. On held-out answers it agreed with the human on 37 of 38. It also caught grading slips the reviewer then corrected.
+- **A held-out result, run once.** On 20 unseen questions, Claude Haiku and Claude Sonnet answered every question they attempted correctly in substance. Haiku was no worse at about 1/20 of the cost. Total model spend for the whole project was about $4.
+
+![Evaluations view: three models compared with 95% intervals](docs/screenshots/evaluations.jpg)
+
+Details, tables and limits are in [Results](#results-2026-11-29). The corpus is small and was chosen deliberately rather than at random; one reviewer checked the labels, with no independent legal review; and the held-out questions turned out too easy to separate the models.
+
+## The app
 
 **Current increment:** local evidence review plus optional structured AI termination drafts. The Northstar scenario is a curated synthetic reference. Uploaded documents can use the keyword baseline or an explicitly requested AI review. Exact quotations are validated against supplied passages; semantic support and legal correctness remain unverified.
 
@@ -94,7 +109,7 @@ Safeguards: one attempt per request with no automatic retries; a preflight cost 
 
 ### Results (2026-11-29)
 
-Prompt `termination-qa-v2`, effort low, scorer `deterministic-v2`, corpus `termination-corpus-v5-draft`. Labels were confirmed by one non-lawyer reviewer, not by independent legal review. Ranges are bootstrap 95% intervals; n is small, so differences inside the ranges are not established.
+Prompt `termination-qa-v2`, effort low, scorer `deterministic-v2`, corpus `termination-corpus-v5-draft`. Labels were confirmed by one human reviewer, not by independent legal review. Ranges are bootstrap 95% intervals; n is small, so differences inside the ranges are not established.
 
 **Development split (44 questions; the prompt and judge were tuned on it):**
 
@@ -117,7 +132,7 @@ Every model answered every reserved question it attempted correctly in substance
 
 **LLM judge.** Frozen `answer-judge-v3` (Haiku, about $0.01 per 40 answers). Tuned on the development grades: 92% agreement, kappa 0.42, 5 of 6 human non-correct answers caught, 7 of 124 false alarms. Out of sample on the reserved answers: 37 of 38 agree, 1 false alarm. The reserved split had no human non-correct answers, so its ability to catch errors out of sample is untested.
 
-**Limits.** 15 agreement families from CUAD, chosen purposefully and not representative. One reviewer, who is not a lawyer. Development and reserved splits share a contract genre and the prompt was written by the same team. Reserved runs (and their free re-scores) are logged in `eval/reserved-runs.jsonl`.
+**Limits.** 15 agreement families from CUAD, chosen purposefully and not representative. One reviewer and no independent legal review. Development and reserved splits share a contract genre and the prompt was written by the same team. Reserved runs (and their free re-scores) are logged in `eval/reserved-runs.jsonl`.
 
 ### Evaluations view and CI
 
@@ -185,10 +200,9 @@ After configuring the key and starting the app, execute it explicitly:
 
 The pilot checks imported source hashes, uses only development families, and stops on its first failed/incomplete job. Reports are saved under ignored `.runtime/ai-pilot-*.json`. Reference labels are included for subsequent manual inspection, never in model prompts. The committed `eval/pilot-plan.json` is an offline plan, not a live result. Live model behavior and legal quality still require validation with a configured key and human review.
 
-## Next milestones
+## Future work
 
-1. Run and adjudicate the development pilot, then implement separate claim-support verification (Phase 3).
-2. Independently review the frozen draft labels and evaluate on the reserved agreement families.
-3. Compare full-bundle review with retrieval for larger documents; retain complexity only if measured results improve.
-4. Acquire original PDFs, add coordinate highlighting, and strengthen revision-aware amendment handling.
-5. Validate time saved and willingness to pay with actual reviewers before building paid organization features.
+1. **A harder question set.** The held-out questions did not separate the models, and no held-out answer was wrong, so the judge's error-catching was not tested out of sample. Target amendments that override earlier clauses, cross-references across documents, deadline arithmetic, and near-miss wording.
+2. **Put the result into the product.** The app's AI review still uses a different, unevaluated model and prompt. Evaluate that pipeline with the harness, then consider the cheaper evaluated configuration.
+3. **Independent legal review** of the labels, and a second reviewer to measure inter-annotator agreement.
+4. **Claim-support verification** for each citation, original PDFs with coordinate highlighting, and revision-aware amendment handling.

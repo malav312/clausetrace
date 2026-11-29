@@ -49,7 +49,7 @@ it("compares current runs cheapest first and lists only missed questions by defa
   await user.click(screen.getByRole("button", { name: /Is a cure period stated/ }));
   expect(screen.getByText("Yes.")).toBeInTheDocument();
   expect(screen.getAllByText("compared")).toHaveLength(2);
-  expect(screen.getByText(/1 of 2 of these labels are confirmed by one human reviewer/)).toBeInTheDocument();
+  expect(screen.getByText(/1 of 2 labels were confirmed by one human reviewer/)).toBeInTheDocument();
   expect(screen.getAllByText("human reviewed")).toHaveLength(1);
 });
 

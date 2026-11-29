@@ -56,7 +56,6 @@ export function Findings({
     <section className="findings" aria-label="Review findings">
       <div className="section-heading">
         <div>
-          <span className="eyebrow">THE REVIEW</span>
           <h2>
             Findings <span className="count">{findings.length}</span>
           </h2>

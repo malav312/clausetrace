@@ -76,7 +76,6 @@ export function Evidence({
     <aside className="evidence-column" aria-label="Evidence inspector">
       <div className="section-heading">
         <div>
-          <span className="eyebrow">THE SOURCE</span>
           <h2>
             <BookOpen size={19} /> Evidence inspector
           </h2>
@@ -153,7 +152,6 @@ export function Evidence({
       </section>
       {finding ? (
         <section className="review-panel">
-          <span className="eyebrow">REVIEWER’S DESK</span>
           <h3>{bundle.review?.mode === "model" ? "AI evidence rationale · unverified" : "What the evidence establishes"}</h3>
           <p>{finding.explanation}</p>
           {finding.answerability ? <p className="muted">AI assessment: {finding.answerability.replaceAll("_", " ")}</p> : null}

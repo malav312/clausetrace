@@ -226,18 +226,8 @@ export default function App() {
       </a>
       <aside className="sidebar">
         <a className="brand" href="/" aria-label="ClauseTrace home">
-          <span className="brand-mark">
-            <Layers size={21} />
-          </span>
-          ClauseTrace<span className="brand-dot">.</span>
+          ClauseTrace
         </a>
-        <div className="workspace-label">
-          <span className="avatar">MD</span>
-          <div>
-            Personal workspace<small>Local development</small>
-          </div>
-          <ChevronRight size={14} />
-        </div>
         <p className="nav-label">WORKSPACE</p>
         <nav aria-label="Main navigation">
           <button
@@ -297,32 +287,12 @@ export default function App() {
           ) : null}
         </div>
         <div className="sidebar-bottom">
-          <div className="sidebar-note">
-            <ShieldCheck size={20} />
-            <strong>Evidence before conclusions.</strong>
-            <p>Every finding deserves a source you can inspect.</p>
-          </div>
-          <div className="version">
-            <span className="live-dot" />
-            Local prototype<span>v0.1</span>
-          </div>
+          <div className="version">Local prototype · synthetic and public documents only</div>
         </div>
       </aside>
       <div className="main-shell">
         <header className="topbar">
-          <div>
-            <span>Workspace</span>
-            <ChevronRight size={13} />
-            <strong>
-              {view === "review"
-                ? "Contract review"
-                : view === "documents"
-                  ? "Source library"
-                  : view === "evals"
-                    ? "Evaluations"
-                    : "Decision history"}
-            </strong>
-          </div>
+          <div />
           <div className="topbar-right">
             <div className="compact-navigation">
               <select
@@ -339,20 +309,11 @@ export default function App() {
                 Reviews
               </button>
             </div>
-            <span className="private-label">
-              <ShieldCheck size={13} />
-              Local workspace
-            </span>
-            <span className="avatar small-avatar">MD</span>
           </div>
         </header>
         <main id="main">
           <div className="page-heading">
             <div>
-              <div className="eyebrow">
-                CONTRACT INTELLIGENCE <span className="tiny-line" /> EVIDENCE
-                WORKSPACE
-              </div>
               <h1>
                 {view === "review"
                   ? "Termination review"
@@ -368,7 +329,7 @@ export default function App() {
                   : view === "documents"
                     ? "Original documents, extraction status, and traceable passages."
                     : view === "evals"
-                      ? "How models answer the frozen termination questions, scored against the draft labels."
+                      ? "How models answer the frozen termination questions, scored against human-reviewed labels."
                       : "Your review decisions, preserved alongside the original findings."}
               </p>
             </div>
@@ -413,9 +374,6 @@ export default function App() {
           ) : bundle ? (
             <>
               <div className="matter-bar">
-                <span className="matter-icon">
-                  <FileText size={21} />
-                </span>
                 <div>
                   <h2>{bundle.title}</h2>
                   <p>
@@ -433,14 +391,11 @@ export default function App() {
               {view === "review" ? (
                 <>
                   <div className="mode-banner">
-                    <div className="mode-icon">
-                      <ShieldCheck size={19} />
-                    </div>
                     <div>
                       <strong>
                         {bundle.sample
                           ? "A reference review. An inspectable evidence trail."
-                          : bundle.review?.mode === "model" ? "AI draft. Review every conclusion." : "Start with evidence. Assess every conclusion."}
+                          : bundle.review?.mode === "model" ? "Model-generated draft. Review every conclusion." : "Rule-based candidates. Assess every conclusion."}
                       </strong>
                       <p>
                         {bundle.sample
@@ -457,9 +412,6 @@ export default function App() {
                   ) : null}
                   <div className="stats">
                     <div>
-                      <span className="stat-icon">
-                        <FileText size={19} />
-                      </span>
                       <div>
                         <strong>
                           {findings.length.toString().padStart(2, "0")}
@@ -468,9 +420,6 @@ export default function App() {
                       </div>
                     </div>
                     <div>
-                      <span className="stat-icon green">
-                        <Check size={19} />
-                      </span>
                       <div>
                         <strong>
                           {findings
@@ -486,9 +435,6 @@ export default function App() {
                       </div>
                     </div>
                     <div>
-                      <span className="stat-icon amber">
-                        <AlertTriangle size={18} />
-                      </span>
                       <div>
                         <strong>
                           {findings
@@ -504,9 +450,6 @@ export default function App() {
                       </div>
                     </div>
                     <div>
-                      <span className="stat-icon">
-                        <ShieldCheck size={19} />
-                      </span>
                       <div>
                         <strong>
                           {accepted}

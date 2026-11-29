@@ -11,7 +11,8 @@ if [[ -z "${DATABASE_URL:-}" ]]; then
     initdb -D .runtime/postgres --auth-local=trust --auth-host=reject --no-locale -E UTF8
   fi
   if ! pg_ctl -D .runtime/postgres status >/dev/null 2>&1; then
-    pg_ctl -D .runtime/postgres -l .runtime/postgres.log -o "-k /private/tmp -p 55439 -h ''" start
+    # macOS Postgres refuses to start without a valid locale in the environment.
+    LC_ALL="${LC_ALL:-en_US.UTF-8}" pg_ctl -D .runtime/postgres -l .runtime/postgres.log -o "-k /private/tmp -p 55439 -h ''" start
   fi
   export DATABASE_URL='postgresql:///clausetrace?host=/private/tmp&port=55439'
   if ! psql -h /private/tmp -p 55439 -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='clausetrace'" | grep -q 1; then

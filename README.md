@@ -2,7 +2,7 @@
 
 An evidence-backed termination review workbench for commercial agreements, and the evaluation harness that measures how well language models answer termination questions from contract text.
 
-![Termination review: findings beside the cited source passages](docs/screenshots/review.jpg)
+![Termination review: findings beside the cited source passages](docs/screenshots/review.webp)
 
 ## What this project demonstrates
 
@@ -11,7 +11,7 @@ An evidence-backed termination review workbench for commercial agreements, and t
 - **An LLM judge calibrated against those human grades.** It grades answer correctness and forbidden claims. It was tuned in-sample (92% agreement, κ 0.42) and then frozen. On held-out answers it agreed with the human on 37 of 38. It also caught grading slips the reviewer then corrected.
 - **A held-out result, run once.** On 20 unseen questions, Claude Haiku and Claude Sonnet answered every question they attempted correctly in substance. Haiku was no worse at about 1/20 of the cost. Total model spend for the whole project was about $4.
 
-![Evaluations view: three models compared with 95% intervals](docs/screenshots/evaluations.jpg)
+![Evaluations view: three models compared with 95% intervals](docs/screenshots/evaluations.webp)
 
 Details, tables and limits are in [Results](#results-2026-11-29). The corpus is small and was chosen deliberately rather than at random; one reviewer checked the labels, with no independent legal review; and the held-out questions turned out too easy to separate the models.
 

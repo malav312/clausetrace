@@ -224,93 +224,45 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to review
       </a>
-      <aside className="sidebar">
-        <a className="brand" href="/" aria-label="ClauseTrace home">
+      <header className="site-header">
+        <a className="brand" href="/">
           ClauseTrace
         </a>
-        <p className="nav-label">WORKSPACE</p>
         <nav aria-label="Main navigation">
-          <button
-            className={view === "review" ? "active" : ""}
-            onClick={() => setView("review")}
-          >
-            <LayoutDashboard size={17} />
-            Review workspace
-          </button>
-          <button
-            className={view === "documents" ? "active" : ""}
-            onClick={() => setView("documents")}
-          >
-            <Files size={17} />
-            Source library<span>{bundle?.documents.length || 0}</span>
-          </button>
-          <button
-            className={view === "history" ? "active" : ""}
-            onClick={() => setView("history")}
-          >
-            <History size={17} />
-            Decision history
-          </button>
-          <button
-            className={view === "evals" ? "active" : ""}
-            onClick={() => setView("evals")}
-          >
-            <FlaskConical size={17} />
-            Evaluations
-          </button>
-        </nav>
-        <div className="reviews-nav">
-          <div className="nav-label">
-            YOUR REVIEWS
-            <button aria-label="Create review" onClick={() => setModal("new")}>
-              <Plus size={14} />
-            </button>
-          </div>
-          {bundles.slice(0, 7).map((b) => (
+          {[
+            ["review", "Review"],
+            ["documents", "Sources"],
+            ["history", "History"],
+            ["evals", "Evaluations"],
+          ].map(([key, name]) => (
             <button
-              key={b.id}
-              onClick={() => {
-                setId(b.id);
-                setView("review");
-              }}
-              className={`bundle-link ${id === b.id ? "active" : ""}`}
+              key={key}
+              className={view === key ? "active" : ""}
+              aria-current={view === key ? "page" : undefined}
+              onClick={() => setView(key)}
             >
-              <span className={`bundle-dot ${b.sample ? "sample" : ""}`} />
-              <span>{b.title}</span>
-              {b.sample ? <small>DEMO</small> : null}
+              {name}
             </button>
           ))}
-          {bundles.length > 7 ? (
-            <button className="text-button" onClick={() => setModal("reviews")}>
-              View all reviews ({bundles.length})
-            </button>
-          ) : null}
-        </div>
-        <div className="sidebar-bottom">
-          <div className="version">Local prototype · synthetic and public documents only</div>
-        </div>
-      </aside>
+        </nav>
+        {bundles.length > 1 ? (
+          <select
+            aria-label="Open review"
+            value={id}
+            onChange={(e) => {
+              setId(e.target.value);
+              setView("review");
+            }}
+          >
+            {bundles.map((b) => (
+              <option key={b.id} value={b.id}>
+                {b.title}
+              </option>
+            ))}
+          </select>
+        ) : null}
+      </header>
       <div className="main-shell">
-        <header className="topbar">
-          <div />
-          <div className="topbar-right">
-            <div className="compact-navigation">
-              <select
-                aria-label="Workspace section"
-                value={view}
-                onChange={(e) => setView(e.target.value)}
-              >
-                <option value="review">Review</option>
-                <option value="documents">Sources</option>
-                <option value="history">History</option>
-                <option value="evals">Evaluations</option>
-              </select>
-              <button className="btn" onClick={() => setModal("reviews")}>
-                Reviews
-              </button>
-            </div>
-          </div>
-        </header>
         <main id="main">
           <div className="page-heading">
             <div>
@@ -373,92 +325,35 @@ export default function App() {
             </div>
           ) : bundle ? (
             <>
-              <div className="matter-bar">
-                <div>
-                  <h2>{bundle.title}</h2>
-                  <p>
-                    {bundle.description || "Public document review"}
-                    <span>•</span>
-                    {bundle.documents.length} documents
-                  </p>
-                </div>
-                <span
-                  className={`matter-tag ${bundle.sample ? "" : "neutral"}`}
-                >
-                  {bundle.sample ? "SYNTHETIC SAMPLE" : "LOCAL REVIEW"}
-                </span>
+              <div className="matter">
+                <h2>{bundle.title}</h2>
+                <p>
+                  {bundle.description || "Public document review"} ·{" "}
+                  {bundle.documents.length} documents
+                  {bundle.sample ? " · synthetic sample" : ""}
+                </p>
               </div>
               {view === "review" ? (
                 <>
-                  <div className="mode-banner">
-                    <div>
-                      <strong>
-                        {bundle.sample
-                          ? "A reference review. An inspectable evidence trail."
-                          : bundle.review?.mode === "model" ? "Model-generated draft. Review every conclusion." : "Rule-based candidates. Assess every conclusion."}
-                      </strong>
-                      <p>
-                        {bundle.sample
-                          ? "Curated findings on synthetic documents. These labels illustrate the workflow; they are not AI-generated results."
-                          : bundle.review?.mode === "model" ? "Generated from the supplied documents. Quotations match source passages; semantic support has not been independently verified." : "Keyword extraction finds candidate passages. Run AI review to generate a structured draft."}
-                      </p>
-                    </div>
-                  </div>
+                  <p className="note">
+                    {bundle.sample
+                      ? "Curated findings on synthetic documents, illustrating the workflow. They are not model output."
+                      : bundle.review?.mode === "model"
+                        ? "Model-generated draft. Quotations match the source; whether they support each conclusion is not verified."
+                        : "Keyword candidates. Run a model review for a structured draft."}
+                  </p>
                   {bundle.review_stale ? (
                     <div className="error-banner">
                       Documents changed since this report. Run review again
                       before reviewing findings.
                     </div>
                   ) : null}
-                  <div className="stats">
-                    <div>
-                      <div>
-                        <strong>
-                          {findings.length.toString().padStart(2, "0")}
-                        </strong>
-                        <span>Findings to inspect</span>
-                      </div>
-                    </div>
-                    <div>
-                      <div>
-                        <strong>
-                          {findings
-                            .filter((f) => f.status === "supported")
-                            .length.toString()
-                            .padStart(2, "0")}
-                        </strong>
-                        <span>
-                          {bundle.sample
-                            ? "Reference-supported"
-                            : "Supported findings"}
-                        </span>
-                      </div>
-                    </div>
-                    <div>
-                      <div>
-                        <strong>
-                          {findings
-                            .filter((f) =>
-                              ["contradicted", "insufficient"].includes(
-                                f.status,
-                              ),
-                            )
-                            .length.toString()
-                            .padStart(2, "0")}
-                        </strong>
-                        <span>Need closer review</span>
-                      </div>
-                    </div>
-                    <div>
-                      <div>
-                        <strong>
-                          {accepted}
-                          <small> / {findings.length}</small>
-                        </strong>
-                        <span>Accepted by you</span>
-                      </div>
-                    </div>
-                  </div>
+                  <p className="summary">
+                    {findings.length} findings ·{" "}
+                    {findings.filter((f) => f.status === "supported").length} supported ·{" "}
+                    {findings.filter((f) => ["contradicted", "insufficient"].includes(f.status)).length} need review ·{" "}
+                    {accepted} of {findings.length} accepted
+                  </p>
                   {bundle.jobs.find((j) => j.kind === "review")?.state ===
                   "failed" ? (
                     <div className="error-banner" role="alert">
